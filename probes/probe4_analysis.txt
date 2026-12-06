@@ -1,0 +1,10 @@
+m0 = 0.02 (DTM range on the grid: 0.053 .. 1.258)
+   k=   50  MSE=8.23e-03  bound sqrt(MSE/m0)=0.6416  sup error (k-means, weighted)=0.1460  sup error (random subsample)=0.8767  mass per cluster / m0 = 1.00
+   k=  200  MSE=2.26e-03  bound sqrt(MSE/m0)=0.3364  sup error (k-means, weighted)=0.0356  sup error (random subsample)=0.1638  mass per cluster / m0 = 0.25
+   k=  800  MSE=4.94e-04  bound sqrt(MSE/m0)=0.1572  sup error (k-means, weighted)=0.0067  sup error (random subsample)=0.0550  mass per cluster / m0 = 0.06
+   k= 3200  MSE=6.63e-05  bound sqrt(MSE/m0)=0.0576  sup error (k-means, weighted)=0.0009  sup error (random subsample)=0.0470  mass per cluster / m0 = 0.02
+m0 = 0.005 (DTM range on the grid: 0.023 .. 0.932)
+   k=   50  MSE=8.23e-03  bound sqrt(MSE/m0)=1.2833  sup error (k-means, weighted)=0.1586  sup error (random subsample)=0.5700  mass per cluster / m0 = 4.00
+   k=  200  MSE=2.26e-03  bound sqrt(MSE/m0)=0.6728  sup error (k-means, weighted)=0.0491  sup error (random subsample)=0.5539  mass per cluster / m0 = 1.00
+   k=  800  MSE=4.94e-04  bound sqrt(MSE/m0)=0.3144  sup error (k-means, weighted)=0.0114  sup error (random subsample)=0.2739  mass per cluster / m0 = 0.25
+   k= 3200  MSE=6.63e-05  bound sqrt(MSE/m0)=0.1152  sup error (k-means, weighted)=0.0017  sup error (random subsample)=0.2013  mass per cluster / m0 = 0.06

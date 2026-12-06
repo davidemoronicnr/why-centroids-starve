@@ -1,0 +1,41 @@
+Block 3, spacev: n = 1,000,000, k = 16,384, T = 3; seeds [1, 2, 3, 4, 5]; NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB
+run 2026-11-24T17:03:38 on laptop; code at git e992bd9 (dirty: False); faiss 1.16.0, torch 2.15.0+cu132; data check {'file': True, 'paper_train_rows': True}
+D (k = 16,384, Lloyd 25, seed 1): plug-in >= 200 rows 50.97, U-statistic >= 20 rows 63.83 -> E1 applies
+
+Medians over the seeds (range). starved = clusters below 5 % of the mean size, % of k
+arm       n            starved end   upd 1   upd 4  revivals    train MSE  held-out MSE  run s
+lloyd25   5   0.38 ( 0.31 to  0.46)       -       -         0      6934.14       7530.98   71.4
+L_rev     5   0.02 ( 0.01 to  0.07)   25.44   29.72      9966      6912.82       7497.66   45.8
+L_norev   5  36.46 (35.86 to 36.63)   25.44   29.72         0      7146.73       7680.89   45.8
+H_norev   5   0.00 ( 0.00 to  0.00)   25.44    0.06         0      6885.54       7486.69   47.8
+H_rev     5   0.00 ( 0.00 to  0.00)   25.44    0.06        26      6885.76       7485.74   47.9
+
+Per-seed relative differences, % (median, range)
+  L_rev    vs lloyd25  train     -0.307 (-0.331 to -0.287)
+  L_rev    vs lloyd25  held-out  -0.426 (-0.490 to -0.399)
+  L_norev  vs lloyd25  train     +3.064 (+3.013 to +3.110)
+  L_norev  vs lloyd25  held-out  +2.000 (+1.937 to +2.075)
+  H_norev  vs lloyd25  train     -0.701 (-0.711 to -0.682)
+  H_norev  vs lloyd25  held-out  -0.586 (-0.639 to -0.577)
+  H_rev    vs lloyd25  train     -0.702 (-0.715 to -0.674)
+  H_rev    vs lloyd25  held-out  -0.598 (-0.655 to -0.587)
+  H_norev  vs L_rev    train     -0.396 (-0.407 to -0.369)
+  H_norev  vs L_rev    held-out  -0.178 (-0.187 to -0.096)
+  H_rev    vs L_rev    train     -0.388 (-0.412 to -0.372)
+  H_rev    vs L_rev    held-out  -0.188 (-0.193 to -0.109)
+  H_norev  vs L_norev  train     -3.652 (-3.696 to -3.587)
+  H_norev  vs L_norev  held-out  -2.531 (-2.598 to -2.527)
+
+Time course: median starved, % of k (start; u = update; closing)
+  L_rev    start:0.48  1:25.44  2:28.05  3:29.04  4:29.72  6:2.98  8:3.80  12:1.12  16:0.31  24:0.47  32:0.01  48:0.00  closing:0.02
+  L_norev  start:0.48  1:25.44  2:28.05  3:29.04  4:29.72  6:31.10  8:32.56  12:35.25  16:36.41  24:38.77  32:37.52  48:36.51  closing:36.46
+  H_norev  start:0.48  1:25.44  2:4.03  3:0.39  4:0.06  6:0.04  8:0.03  12:0.01  16:0.00  24:0.00  32:0.00  48:0.00  closing:0.00
+  H_rev    start:0.48  1:25.44  2:4.03  3:0.39  4:0.06  6:0.02  8:0.03  12:0.01  16:0.00  24:0.00  32:0.00  48:0.00  closing:0.00
+
+E1  (applies: True) L_norev starved 36.46 % >= 15: True; H_norev 0.00 % <= 0.5: True; H_norev vs L_rev train median -0.396 % <= 0: True; H_rev / L_rev revivals 0.0026 < 0.01: True -> HOLDS
+E2  (applies: False) L_norev - lloyd25 starved 36.08 points <= 3 -> FAILS
+E3  (applies: False) H_norev 0.00 % <= a fifth of L_norev's 36.46 % -> HOLDS
+Decision: Confirms (E1 applies and holds; contradiction clause: False)
+E5  excess starvation 36.08 > 3 points: H_norev below L_norev in train in every seed: 5 of 5 -> HOLDS
+E6  L_rev median train 6912.82 below lloyd25's 6934.14: HOLDS
+E4  not yet read (needs both new sets' main runs): DEEP D 43.6 excess 28.21, spacev D 63.8 excess 36.08

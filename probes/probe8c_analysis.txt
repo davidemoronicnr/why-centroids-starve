@@ -1,0 +1,41 @@
+line5 layout (five blobs on a line, lighter middle blob, k = 5, n = 6000): the most frequent stuck solution of Lloyd
+constant-window measurements: rate = kappa * alpha * exp(-(W/2) * Lambda)   [W = (2-alpha) B / alpha]
+
+D = 6.0: trap [2, 1, 0, 1, 1] (loss 2.09 x best), 20 of the 33 stuck Lloyd runs end exactly there
+   alpha  sampling   B (exits out of 200 runs within 300 updates)
+   0.3    indep.    16: 180  24: 185  32: 165  48: 155  64: 123  96: 105  128: 75  192: 61
+   0.8    indep.    48: 200  64: 200  96: 199  128: 198  192: 192  256: 181  384: 168  512: 138
+   0.8    epochs    48: 200  64: 200  96: 200  128: 198  192: 193  256: 183  384: 100  512: 24
+   independent batches, both alpha:  Lambda = 0.0046 +- 0.0002, kappa = 0.026
+      alpha = 0.3 alone: Lambda = 0.0043 +- 0.0003, kappa = 0.027;   alpha = 0.8 alone: Lambda = 0.0048 +- 0.0002, kappa = 0.025
+   shuffled epochs (alpha = 0.8): Lambda = 0.0086 +- 0.0003 with the window W/rho (1.77 x the independent value); 0.0096 with the nominal window (2.00 x)
+   upper bound from the straight segment (probe 8b, up to 8 stuck solutions): median 0.0259, range 0.0001-0.0266
+   schedule of probe 8b (alpha0 = 0.81, B = 256, cosine, 575 updates; peak window 377 points, exponent at the peak (W0/2) Lambda = 0.86)
+      healed, independent batches: predicted 82%   observed 94% (31/33)
+      healed, shuffled epochs:     predicted 79% with W/rho, 48% with the measured epoch factor;   observed 64% (21/33)
+
+D = 6.5: trap [1, 1, 0, 1, 2] (loss 2.43 x best), 18 of the 86 stuck Lloyd runs end exactly there
+   alpha  sampling   B (exits out of 200 runs within 300 updates)
+   0.3    indep.    16: 187  24: 175  32: 164  48: 173  64: 167  96: 153  128: 159  192: 167
+   0.8    indep.    48: 198  64: 200  96: 198  128: 199  192: 197  256: 197  384: 198  512: 199
+   0.8    epochs    48: 200  64: 200  96: 200  128: 199  192: 199  256: 200  384: 200  512: 200
+   independent batches, both alpha:  Lambda = 0.0008 +- 0.0001, kappa = 0.024
+      alpha = 0.3 alone: Lambda = 0.0009 +- 0.0002, kappa = 0.025;   alpha = 0.8 alone: Lambda = 0.0008 +- 0.0002, kappa = 0.023
+   shuffled epochs (alpha = 0.8): Lambda = 0.0007 +- 0.0002 with the window W/rho (0.95 x the independent value); 0.0008 with the nominal window (1.10 x)
+   upper bound from the straight segment (probe 8b, up to 8 stuck solutions): median 0.0334, range 0.0000-0.0707
+   schedule of probe 8b (alpha0 = 0.81, B = 256, cosine, 575 updates; peak window 377 points, exponent at the peak (W0/2) Lambda = 0.15)
+      healed, independent batches: predicted 99%   observed 92% (79/86)
+      healed, shuffled epochs:     predicted 99% with W/rho, 99% with the measured epoch factor;   observed 70% (60/86)
+
+D = 7.0: trap [1, 1, 0, 1, 2] (loss 2.66 x best), 16 of the 87 stuck Lloyd runs end exactly there
+   alpha  sampling   B (exits out of 200 runs within 300 updates)
+   0.3    indep.    16: 149  24: 123  32: 106  48: 56  64: 45  96: 18  128: 3  192: 0
+   0.8    indep.    48: 198  64: 191  96: 172  128: 132  192: 81  256: 48  384: 8  512: 1
+   0.8    epochs    48: 198  64: 194  96: 160  128: 124  192: 35  256: 4  384: 1  512: 0
+   independent batches, both alpha:  Lambda = 0.0157 +- 0.0005, kappa = 0.027
+      alpha = 0.3 alone: Lambda = 0.0129 +- 0.0008, kappa = 0.026;   alpha = 0.8 alone: Lambda = 0.0177 +- 0.0007, kappa = 0.028
+   shuffled epochs (alpha = 0.8): Lambda = 0.0272 +- 0.0011 with the window W/rho (1.54 x the independent value); 0.0289 with the nominal window (1.63 x)
+   upper bound from the straight segment (probe 8b, up to 8 stuck solutions): median 0.0577, range 0.0512-0.0678
+   schedule of probe 8b (alpha0 = 0.81, B = 256, cosine, 575 updates; peak window 377 points, exponent at the peak (W0/2) Lambda = 2.96)
+      healed, independent batches: predicted 14%   observed 5% (4/87)
+      healed, shuffled epochs:     predicted 11% with W/rho, 2% with the measured epoch factor;   observed 0% (0/87)

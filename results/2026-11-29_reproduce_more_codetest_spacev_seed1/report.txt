@@ -1,0 +1,15 @@
+Tier 3 options: ['spacev'], seeds [1]; NVIDIA GeForce RTX 3050 Ti Laptop GPU; torch 2.15.0+cu132
+spacev  seed 1 lloyd25  train         6934.14 stored      6934.14 diff   +0.0000 % tol 0.002 ok
+spacev  seed 1 lloyd25  aux           7531.58 stored      7531.58 diff   +0.0000 % tol 0.01 ok
+spacev  seed 1 lloyd25  starved            63 stored           63 diff   +0.0000 tol 5 ok
+spacev  seed 1 L_norev  train         7149.78 stored      7149.78 diff   +0.0000 % tol 0.11 ok
+spacev  seed 1 L_norev  aux           7687.87 stored      7687.87 diff   +0.0000 % tol 0.17 ok
+spacev  seed 1 L_norev  starved          6001 stored         6001 diff   +0.0000 tol 210 ok
+spacev  seed 1 H_norev  train         6885.54 stored      6885.54 diff   +0.0000 % tol 0.04 ok
+spacev  seed 1 H_norev  aux           7488.11 stored      7488.11 diff   +0.0000 % tol 0.17 ok
+spacev  seed 1 H_norev  starved             0 stored            0 diff   +0.0000 tol 16 ok
+spacev  seed 1 F1 L_norev starves >= 10 %: HOLDS
+spacev  seed 1 F2 H_norev starves < 0.1 %: HOLDS
+spacev  seed 1 F3 H_norev train below lloyd25: HOLDS
+spacev  seed 1 F4 L_norev train above lloyd25: HOLDS
+Numbers within tolerance of the stored laptop runs: PASS; claims: PASS

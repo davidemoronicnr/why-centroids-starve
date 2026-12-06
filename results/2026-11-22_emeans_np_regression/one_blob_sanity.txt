@@ -1,0 +1,7 @@
+Sanity check of the Hartigan rules in emeans_np.emeans (not a registered experiment): one isotropic Gaussian blob,
+n = 2,000 in R^128, k = 2 started at two random points, B = 8, constant alpha 0.5, one epoch (250 updates), no
+revival, the paper's choices (defaults); 60 seeds. Expected from probe 11 (the same kind of setup in
+probes/emeans_theory.py, 100 updates): L starves nearly always, H-kish and H-count almost never.
+nearest         starved (lighter share < 0.05) in 60/60 runs; share quantiles 5/25/50/75/95 %: 0.000 0.000 0.001 0.001 0.002
+hartigan_kish   starved (lighter share < 0.05) in 1/60 runs; share quantiles 5/25/50/75/95 %: 0.142 0.291 0.346 0.417 0.472
+hartigan_count  starved (lighter share < 0.05) in 0/60 runs; share quantiles 5/25/50/75/95 %: 0.306 0.392 0.430 0.467 0.493

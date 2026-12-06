@@ -1,0 +1,34 @@
+{
+ "script": "at_scale/s4_synthetic_window.py",
+ "profile": "codetest",
+ "d": 96,
+ "C": 256,
+ "m": 2000,
+ "n": 512000,
+ "k": 512,
+ "B": 512,
+ "T": 3,
+ "D": [
+  4,
+  32
+ ],
+ "w": [
+  2,
+  32
+ ],
+ "seeds": [
+  99
+ ],
+ "started": "2026-11-23T03:49:22",
+ "host": "laptop",
+ "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB",
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "faiss": "1.16.0",
+  "torch": "2.15.0+cu132",
+  "triton": "3.9.0"
+ },
+ "git_commit": "70b552e",
+ "git_dirty": false
+}

@@ -1,0 +1,4 @@
+Set-up checks, 2026-11-21T15:52:35+01:00, laptop, 11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz, 8 logical CPUs
+python 3.12.3 | numpy 2.5.5
+git commit of the code: 8603496 plus the uncommitted change to probes/test_theory.py (output path only)
+probes/test_theory.py: exit 0, 188 s | at_scale/emeans_np.py: exit 0, 164 s

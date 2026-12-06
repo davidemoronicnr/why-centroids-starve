@@ -1,0 +1,152 @@
+S-N: T = 2, seeds [1, 2, 3, 4, 5]; the authors' GPU class (FP32) on NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB; run 2026-11-23T03:37:29; code at git 604f6f6
+  shuttle: n = 38,000, d = 9, test 10,000; archive SHA-256 a03e1f23755093ef..., train f587ae0aa5831dca...
+  kddcup99: n = 125,584, d = 116, test 10,000; archive SHA-256 8045aca0d84e70e6..., train face562c909c361a...
+  covertype: n = 561,012, d = 54, test 10,000; archive SHA-256 89a975c2457cd48e..., train 6eada0958a5ccfa1...
+
+covertype, k = 256: B = 16,384 (B/k = 64.00), alpha0 = 0.9567, window per centroid 69.8 rows
+  D over clusters with 200+ rows (253): plugin 4.983553085001523, gauss 4.990704559761506, ustat 5.012123444641367
+  D over clusters with 20+ rows (255): plugin 4.9691860908019025, gauss 4.975655907716197, ustat 4.9834842773744965
+  arm       n starved u1 starved end revivals      train       test test/lloyd          dup    calib
+  lloyd25   5       nan%       1.95%        0     3.9579     22.643     +0.00%                      
+  L_rev     5      3.12%       0.78%       33     6.6972     26.048    +15.09%        1/160     0.07
+  L_norev   5      3.12%       3.91%        0     3.2903     3.3267    -85.31%                      
+  H_rev     5      3.12%       1.17%       26     6.5602     25.811    +14.08%        1/127     0.08
+  H_norev   5      3.12%       3.52%        0     3.2862     3.3166    -85.35%                      
+
+covertype, k = 1,024: B = 16,384 (B/k = 16.00), alpha0 = 0.5045, window per centroid 47.4 rows
+  D over clusters with 200+ rows (945): plugin 4.823636337427866, gauss 4.865306437081046, ustat 4.868501192844856
+  D over clusters with 20+ rows (1013): plugin 4.745281075591455, gauss 4.7932108023120845, ustat 4.7914084478969885
+  arm       n starved u1 starved end revivals      train       test test/lloyd          dup    calib
+  lloyd25   5       nan%       1.17%        0     1.6657     1.7084     +0.00%                      
+  L_rev     5      1.27%       0.10%       33     2.3329     20.818  +1114.06%        4/175     0.03
+  L_norev   5      1.27%       1.46%        0     1.6644     1.6988     -0.10%                      
+  H_rev     5      1.27%       0.20%       32     2.3134      20.62  +1111.86%        1/175     0.04
+  H_norev   5      1.27%       1.76%        0     1.6625     1.7001     +0.05%                      
+
+covertype, k = 4,096: B = 16,384 (B/k = 4.00), alpha0 = 0.2660, window per centroid 26.1 rows
+  D over clusters with 200+ rows (547): plugin 4.8042339879668035, gauss 4.910454693702695, ustat 4.913893482757984
+  D over clusters with 20+ rows (4075): plugin 4.263287104019103, gauss 4.439396115609861, ustat 4.432756312393754
+  arm       n starved u1 starved end revivals      train       test test/lloyd          dup    calib
+  lloyd25   5       nan%       0.29%        0    0.76718    0.80733     +0.00%                      
+  L_rev     5      0.15%       0.05%      108     1.4317     19.122  +2261.43%       20/537     0.03
+  L_norev   5      0.15%       0.12%        0    0.77285    0.81028     +0.52%                      
+  H_rev     5      0.15%       0.05%       42     1.3997     18.462  +2179.95%        4/212     0.03
+  H_norev   5      0.15%       0.10%        0    0.76836    0.80947     -0.04%                      
+
+kddcup99, k = 256: B = 4,096 (B/k = 16.00), alpha0 = 0.5384, window per centroid 43.4 rows
+  D over clusters with 200+ rows (130): plugin 4.053264758414196, gauss 4.095321166807974, ustat 4.257559444923993
+  D over clusters with 20+ rows (207): plugin 3.1867746702752515, gauss 3.216774326831585, ustat 3.4957808649524353
+  arm       n starved u1 starved end revivals      train       test test/lloyd          dup    calib
+  lloyd25   5       nan%      16.80%        0     22.803     15.937     +0.00%                      
+  L_rev     5     11.33%       5.47%      131     27.616     19.268    +22.46%       39/657     0.15
+  L_norev   5     11.33%      16.41%        0     9.3737     5.8129    -62.49%                      
+  H_rev     5     11.33%       4.30%      100     30.498     21.332    +30.44%       33/483     0.17
+  H_norev   5     11.33%      16.41%        0     7.5776     5.2724    -70.12%                      
+
+kddcup99, k = 1,024: B = 4,096 (B/k = 4.00), alpha0 = 0.2839, window per centroid 24.2 rows
+  D over clusters with 200+ rows (167): plugin 3.9546055441486665, gauss 3.9837717174743017, ustat 4.131817015918606
+  D over clusters with 20+ rows (705): plugin 3.6607192902195935, gauss 3.8128172062478476, ustat 3.9935634428661357
+  arm       n starved u1 starved end revivals      train       test test/lloyd          dup    calib
+  lloyd25   5       nan%      26.66%        0     8.0714     4.3085     +0.00%                      
+  L_rev     5      3.42%       1.17%      144     14.785     7.7248    +29.19%       38/738     0.08
+  L_norev   5      3.42%       5.18%        0     4.9578     3.2132    -34.00%                      
+  H_rev     5      3.42%       0.88%      151     14.181     6.4023    +17.08%       25/762     0.08
+  H_norev   5      3.42%       7.23%        0     2.7575     2.2431    -51.67%                      
+
+kddcup99, k = 4,096: B = 4,096 (B/k = 1.00), alpha0 = 0.1497, window per centroid 12.4 rows
+  D over clusters with 200+ rows (1): plugin 2.800313671455026, gauss 2.834716860632141, ustat 2.828267462263204
+  D over clusters with 20+ rows (2918): plugin 3.2094803635061186, gauss 3.6016278646433078, ustat 3.759565374854651
+  arm       n starved u1 starved end revivals      train       test test/lloyd          dup    calib
+  lloyd25   5       nan%       4.05%        0     2.9845     1.5706     +0.00%                      
+  L_rev     5      0.61%       0.34%      556     5.9574      1.583     +6.00%     458/2755     0.09
+  L_norev   5      0.61%       1.88%        0     2.0809      1.351     -7.63%                      
+  H_rev     5      0.61%       0.34%      347      5.034      1.467     -0.89%     191/1724     0.07
+  H_norev   5      0.61%       1.20%        0     1.3654     1.1795    -26.91%                      
+
+shuttle, k = 256: B = 1,024 (B/k = 4.00), alpha0 = 0.2646, window per centroid 26.2 rows
+  D over clusters with 200+ rows (70): plugin 3.481829461156914, gauss 3.5409169199581294, ustat 3.579801083592658
+  D over clusters with 20+ rows (230): plugin 3.1283622175478882, gauss 3.2449918733038956, ustat 3.294247318030603
+  arm       n starved u1 starved end revivals      train       test test/lloyd          dup    calib
+  lloyd25   5       nan%       8.20%        0    0.25125    0.73849     +0.00%                      
+  L_rev     5      0.78%       1.17%       41     1.9445     2.1042   +184.94%        9/205     0.09
+  L_norev   5      0.78%       7.03%        0    0.23527    0.75366     +2.05%                      
+  H_rev     5      0.78%       2.34%       37     1.6933     2.1161   +186.34%        4/196     0.09
+  H_norev   5      0.78%       6.64%        0    0.22719    0.69309     -5.65%                      
+
+shuttle, k = 1,024: B = 2,048 (B/k = 2.00), alpha0 = 0.2604, window per centroid 13.4 rows
+  D over clusters with 200+ rows (0): plugin None, gauss None, ustat None
+  D over clusters with 20+ rows (777): plugin 2.6836697439413713, gauss 2.9200156688160415, ustat 2.9892858149851915
+  arm       n starved u1 starved end revivals      train       test test/lloyd          dup    calib
+  lloyd25   5       nan%       0.39%        0    0.20202    0.70461     +0.00%                      
+  L_rev     5      0.29%       0.29%       95     0.5054     1.1109    +58.00%       33/461     0.06
+  L_norev   5      0.29%       0.88%        0    0.23498    0.71016     +0.79%                      
+  H_rev     5      0.29%       0.39%       61    0.51754      1.098    +55.58%       14/314     0.05
+  H_norev   5      0.29%       0.39%        0    0.19994    0.70257     -0.67%                      
+
+Predictions (medians over seeds; paired differences of test MSE in %)
+N1  covertype: D (plugin, clusters with 200+ rows, k = 256) = 4.983553085001523 -> below 8
+N1  kddcup99: D (plugin, clusters with 200+ rows, k = 256) = 4.053264758414196 -> below 8
+N1  shuttle: D (plugin, clusters with 200+ rows, k = 256) = 3.481829461156914 -> below 8
+-> N1 HOLDS
+N2  covertype k = 256: L_norev starved at the end 3.91 %
+N2  covertype k = 1024: L_norev starved at the end 1.46 %
+N2  covertype k = 4096: L_norev starved at the end 0.12 %
+N2  kddcup99 k = 256: L_norev starved at the end 16.41 %
+N2  kddcup99 k = 1024: L_norev starved at the end 5.18 %
+N2  kddcup99 k = 4096: L_norev starved at the end 1.88 %
+N2  shuttle k = 256: L_norev starved at the end 7.03 %
+N2  shuttle k = 1024: L_norev starved at the end 0.88 %
+-> N2 FAILS; kill (more than 10 % starved on a data set with D below 8) TRIGGERED
+N2' covertype k = 256: excess of L_norev's starved fraction over lloyd25's (median per seed) +1.56 % of k (lloyd25 itself 1.95 %)
+N2' covertype k = 1024: excess of L_norev's starved fraction over lloyd25's (median per seed) +0.29 % of k (lloyd25 itself 1.17 %)
+N2' covertype k = 4096: excess of L_norev's starved fraction over lloyd25's (median per seed) -0.24 % of k (lloyd25 itself 0.29 %)
+N2' kddcup99 k = 256: excess of L_norev's starved fraction over lloyd25's (median per seed) +0.39 % of k (lloyd25 itself 16.80 %)
+N2' kddcup99 k = 1024: excess of L_norev's starved fraction over lloyd25's (median per seed) -20.80 % of k (lloyd25 itself 26.66 %)
+N2' kddcup99 k = 4096: excess of L_norev's starved fraction over lloyd25's (median per seed) -1.95 % of k (lloyd25 itself 4.05 %)
+N2' shuttle k = 256: excess of L_norev's starved fraction over lloyd25's (median per seed) -1.56 % of k (lloyd25 itself 8.20 %)
+N2' shuttle k = 1024: excess of L_norev's starved fraction over lloyd25's (median per seed) +0.39 % of k (lloyd25 itself 0.39 %)
+-> N2' HOLDS; kill' (excess above 10 % on a data set with D below 8) not triggered
+N3  covertype k = 256: duplicates 0.01 of the revived (calibration 0.07) -> HOLDS
+N3  covertype k = 1024: duplicates 0.02 of the revived (calibration 0.03) -> HOLDS
+N3  covertype k = 4096: duplicates 0.04 of the revived (calibration 0.03) -> HOLDS
+N3  kddcup99 k = 256: duplicates 0.06 of the revived (calibration 0.15) -> HOLDS
+N3  kddcup99 k = 1024: duplicates 0.05 of the revived (calibration 0.08) -> HOLDS
+N3  kddcup99 k = 4096: duplicates 0.17 of the revived (calibration 0.09) -> HOLDS
+N3  shuttle k = 256: duplicates 0.04 of the revived (calibration 0.09) -> HOLDS
+N3  shuttle k = 1024: duplicates 0.07 of the revived (calibration 0.06) -> HOLDS
+-> N3 HOLDS (8 configurations testable)
+N4  kddcup99 k = 256: L_norev against L_rev, test -69.49 (-75.21 to -53.75) % (below -5 %?) -> HOLDS
+N4  kddcup99 k = 1024: L_norev against L_rev, test -58.50 (-64.39 to -41.69) % (below -5 %?) -> HOLDS
+N4  kddcup99 k = 4096: L_norev against L_rev, test -12.86 (-54.50 to +6.97) % (below -5 %?) -> HOLDS
+N4  shuttle k = 256: L_norev against L_rev, test -64.18 (-69.69 to -49.83) % (below -5 %?) -> HOLDS
+N4  shuttle k = 1024: L_norev against L_rev, test -34.84 (-52.35 to -17.05) % (below -5 %?) -> HOLDS
+N4  covertype k = 256: L_norev against L_rev, test -87.15 (-88.11 to -87.03) % (below -5 %?) -> HOLDS
+N4  covertype k = 1024: L_norev against L_rev, test -91.89 (-92.03 to -91.75) % (within 1 %?) -> FAILS
+N4  covertype k = 4096: L_norev against L_rev, test -95.74 (-95.89 to -95.59) % (within 1 %?) -> FAILS
+-> N4 FAILS
+N5/N6  covertype k = 256: starved H_norev 9, L_norev 10; H_norev against L_norev, test +0.00 (-1.11 to +33.17) %
+N5/N6  covertype k = 1024: starved H_norev 18, L_norev 15; H_norev against L_norev, test +0.08 (+0.01 to +0.55) %
+N5/N6  covertype k = 4096: starved H_norev 4, L_norev 5; H_norev against L_norev, test -0.64 (-0.95 to +0.12) %
+N5/N6  kddcup99 k = 256: starved H_norev 42, L_norev 42; H_norev against L_norev, test -25.56 (-35.60 to -3.91) %
+N5/N6  kddcup99 k = 1024: starved H_norev 74, L_norev 53; H_norev against L_norev, test -28.57 (-48.39 to -20.58) %
+N5/N6  kddcup99 k = 4096: starved H_norev 49, L_norev 77; H_norev against L_norev, test -6.85 (-28.51 to +2.93) %
+N5/N6  shuttle k = 256: starved H_norev 17, L_norev 18; H_norev against L_norev, test -3.85 (-25.63 to -0.85) %
+N5/N6  shuttle k = 1024: starved H_norev 4, L_norev 9; H_norev against L_norev, test -0.79 (-13.18 to +0.53) %
+-> N5 FAILS; N6 FAILS
+N7  kddcup99 k = 256: H_norev against H_rev, test -75.28 (-79.51 to -74.69) % (below -5 %?) -> HOLDS
+N7  kddcup99 k = 1024: H_norev against H_rev, test -66.80 (-67.48 to -50.70) % (below -5 %?) -> HOLDS
+N7  kddcup99 k = 4096: H_norev against H_rev, test -14.92 (-42.80 to -2.69) % (below -5 %?) -> HOLDS
+N7  shuttle k = 256: H_norev against H_rev, test -66.56 (-71.28 to -62.46) % (below -5 %?) -> HOLDS
+N7  shuttle k = 1024: H_norev against H_rev, test -37.98 (-51.83 to +7.27) % (below -5 %?) -> HOLDS
+N7  covertype k = 256: H_norev against H_rev, test -87.04 (-87.47 to -82.84) % (below -5 %?) -> HOLDS
+-> N7 HOLDS
+
+Reported without prediction: H_rev against L_rev, test MSE, %
+  covertype k = 256: -0.97 (-4.70 to -0.06)
+  covertype k = 1024: -0.44 (-3.66 to +0.08)
+  covertype k = 4096: -3.45 (-17.83 to +0.67)
+  kddcup99 k = 256: +7.89 (-3.62 to +17.72)
+  kddcup99 k = 1024: -9.79 (-38.95 to -6.99)
+  kddcup99 k = 4096: +0.58 (-62.34 to +13.14)
+  shuttle k = 256: +1.45 (-8.95 to +11.98)
+  shuttle k = 1024: -4.50 (-39.74 to +4.20)

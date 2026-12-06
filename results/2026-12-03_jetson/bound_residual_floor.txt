@@ -1,0 +1,14 @@
+as the library runs (48 steps): line1 F 4.3e-11 | line2 F 1.7e-09 L 1.3e-15 | line3 F 6.2e-10 L 6.0e-16
+steps 36 bracket 3.0e-08: line1 F 4.2e-11 | line2 F 1.7e-09 | line3 F 6.0e-10
+steps 40 bracket 4.4e-09: line1 F 4.3e-11 | line2 F 1.7e-09 | line3 F 6.2e-10
+steps 44 bracket 6.4e-10: line1 F 4.3e-11 | line2 F 1.7e-09 | line3 F 6.2e-10
+steps 48 bracket 9.3e-11: line1 F 4.3e-11 | line2 F 1.7e-09 | line3 F 6.2e-10
+steps 52 bracket 1.4e-11: line1 F 4.3e-11 | line2 F 1.7e-09 | line3 F 6.2e-10
+steps 56 bracket 2.0e-12: line1 F 4.3e-11 | line2 F 1.7e-09 | line3 F 6.2e-10
+steps 60 bracket 2.9e-13: line1 F 4.3e-11 | line2 F 1.7e-09 | line3 F 6.2e-10
+steps 70 bracket 2.3e-15: line1 F 4.3e-11 | line2 F 1.7e-09 | line3 F 6.2e-10
+steps 80 bracket 1.9e-17: line1 F 4.3e-11 | line2 F 1.7e-09 | line3 F 6.2e-10
+48 steps, comparisons perturbed by up to 1e-16 relative, worst of 20 draws: line1 F 2.6e-10 | line2 F 3.5e-09 | line3 F 1.0e-09
+48 steps, comparisons perturbed by up to 4e-16 relative, worst of 20 draws: line1 F 5.1e-10 | line2 F 3.9e-09 | line3 F 2.2e-09
+48 steps, comparisons perturbed by up to 1e-15 relative, worst of 20 draws: line1 F 6.0e-10 | line2 F 6.4e-09 | line3 F 4.3e-09
+48 steps, comparisons perturbed by up to 1e-14 relative, worst of 20 draws: line1 F 2.2e-09 | line2 F 2.5e-08 | line3 F 1.4e-08

@@ -1,0 +1,6 @@
+Effective dimension D from the high-resolution law MSE ~ k^(-2/D), if a run without revival is a codebook
+that has lost the fraction f of its centroids: D = 2 ln(1/(1-f)) / ln(MSE ratio). Derived, not measured.
+reduced configuration, library (ref_norev against ref, train MSE ratio 1.02787, mean of per-seed ratios):
+  f = 25.44 % (clusters under 5 % of the mean size): D = 21.4
+  f = 28.25 % (clusters under ten points): D = 24.2
+the paper (Table 1: train +2.97 %; Table 14: 26.3 % of the clusters under ten points): D = 20.9

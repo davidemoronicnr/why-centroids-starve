@@ -1,0 +1,18 @@
+verify.py, label pc-mari, 2026-12-05T201000Z UTC
+machine: Windows 11 (native), Intel64 Family 6 Model 140 Stepping 1, GenuineIntel, 8 logical CPUs; GPU: none visible; Python 3.13.0; packages {'numpy': '2.5.5', 'scipy': '1.18.1', 'torch': None, 'faiss': None, 'triton': None, 'pytest': '9.2.0'}
+
+== tier 2
+  downloading data\deep1b\base.1B.fbin ...
+  tier 2 lloyd25  train 0.404735  starved    10  (103.1 s)
+  tier 2 L_norev  train 0.415531  starved  1126  (14.4 s)
+  tier 2 H_norev  train 0.402075  starved     0  (21.3 s)
+  lloyd25  against the laptop's reference: train +0.00000 %, starved +0
+  L_norev  against the laptop's reference: train +0.00000 %, starved +0
+  H_norev  against the laptop's reference: train +0.00000 %, starved +0
+  C1 L_norev starves >= 25 %: HOLDS
+  C2 H_norev starves < 0.1 %: HOLDS
+  C3 H_norev train >= 0.6 % below lloyd25: HOLDS
+  C4 L_norev train >= 2 % above lloyd25: HOLDS
+tier 2: PASS [209.8 s]
+
+summary: tier 2 PASS

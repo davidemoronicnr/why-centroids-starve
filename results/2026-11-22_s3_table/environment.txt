@@ -1,0 +1,4 @@
+faiss.__version__ = 1.16.0; wheel from the package index (PyPI), installed by pip; not built from source
+python 3.12.3, numpy 2.5.5, torch 2.15.0+cu132 (CUDA 13.2), triton 3.9.0
+Environment of .venv/ installed on 21 Nov 2026 and unchanged since (requirements.lock.txt). Runs in this folder that used faiss used this version; see meta.json, where present, for what each run used.
+Written by at_scale/write_environment.py on 2026-11-22T12:19:22.

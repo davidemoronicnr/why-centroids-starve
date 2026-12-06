@@ -1,0 +1,41 @@
+== 4.7, cost-based revival on the further sets (printed: 0.021; 11,461 and 6,794; at most three; SPACEV 0.355 (0.324 to 0.362), 0.490 (0.444 to 0.528); SIFT1M 0.035 (0.016 to 0.066), +0.085 (0.004 to 0.135), HK lower in every seed; DEEP1M 0.20)
+spacev: control C_none vs stored L_norev, train, largest |diff| 0.021084 %; C_none vs R_none largest 0.0e+00; moves median 11461; starved max 1
+  C_cost vs H_norev train median -0.355054 (range -0.361843 to -0.323541); held-out median -0.490463 (range -0.527594 to -0.443798); HK lower on held-out in every seed: False
+sift1m: control C_none vs stored L_norev, train, largest |diff| 0.016286 %; C_none vs R_none largest 0.0e+00; moves median 6794; starved max 3
+  C_cost vs H_norev train median -0.034763 (range -0.065952 to -0.015903); held-out median +0.085112 (range +0.003647 to +0.135418); HK lower on held-out in every seed: True
+deep1m: C_cost vs H_norev aux median -0.202225 (range -0.264372 to -0.140137)
+
+== 4.7, the rule of 25 November (printed: same number of moves, errors differ by less than 0.0001 %)
+deep1m: largest |difference| in train and held-out error 0.000e+00 %; same moves in every seed: True
+spacev: largest |difference| in train and held-out error 0.000e+00 %; same moves in every seed: True
+sift1m: largest |difference| in train and held-out error 0.000e+00 %; same moves in every seed: True
+
+== 4.8, cost-based revival on the tabular data (printed: cross-path failure 0.15 to 9 %; mass-based raises in every configuration; Shuttle and KDD: cost lowers by 46 to 79 %, mass raises by 19 to 227 %; Covertype factors 6.7, 12, 16, at least one seed without increase at k = 1,024 and 4,096; 39 to 77 % below HK on Shuttle and KDD; KDD k = 256 with b14b3d69: 71 in place of 69)
+covertype k=256   cross-path 0.8311 %; test, medians: C_cost/C_none +572.183 % (min +556.0), factor 6.7218; R_mass/R_none +677.347 %; C_mass/C_none +677.750 %; C_cost/H_norev +571.609 %; C_cost_head/C_none_head +572.183 %
+covertype k=1024  cross-path 0.4458 %; test, medians: C_cost/C_none +1119.202 % (min -12.0), factor 12.1920; R_mass/R_none +1129.598 %; C_mass/C_none +1128.086 %; C_cost/H_norev +1122.442 %; C_cost_head/C_none_head +1119.202 %
+covertype k=4096  cross-path 0.3656 %; test, medians: C_cost/C_none +1530.674 % (min -7.0), factor 16.3067; R_mass/R_none +2251.307 %; C_mass/C_none +2251.037 %; C_cost/H_norev +1539.217 %; C_cost_head/C_none_head +1530.674 %
+kddcup99  k=256   cross-path 9.0631 %; test, medians: C_cost/C_none -69.116 % (min -81.0), factor 0.3088; R_mass/R_none +227.030 %; C_mass/C_none +257.030 %; C_cost/H_norev -63.165 %; C_cost_head/C_none_head -71.125 %
+kddcup99  k=1024  cross-path 0.1468 %; test, medians: C_cost/C_none -78.981 % (min -84.1), factor 0.2102; R_mass/R_none +102.203 %; C_mass/C_none +126.239 %; C_cost/H_norev -69.376 %; C_cost_head/C_none_head -78.981 %
+kddcup99  k=4096  cross-path 6.4612 %; test, medians: C_cost/C_none -67.985 % (min -69.8), factor 0.3202; R_mass/R_none +18.896 %; C_mass/C_none +18.196 %; C_cost/H_norev -61.819 %; C_cost_head/C_none_head -67.985 %
+shuttle   k=256   cross-path 2.4459 %; test, medians: C_cost/C_none -45.993 % (min -55.0), factor 0.5401; R_mass/R_none +187.155 %; C_mass/C_none +197.016 %; C_cost/H_norev -39.214 %; C_cost_head/C_none_head -45.993 %
+shuttle   k=1024  cross-path 6.3062 %; test, medians: C_cost/C_none -77.267 % (min -80.1), factor 0.2273; R_mass/R_none +51.615 %; C_mass/C_none +51.331 %; C_cost/H_norev -77.274 %; C_cost_head/C_none_head -77.267 %
+cross-path range over the configurations: 0.1468 to 9.0631 %
+
+== Ten corrected places
+C5 seeds at T = 3: {'wl_rev': 5, 'mb_rev': 5} common [1, 2, 3, 4, 5]
+C5 (line 775, 'at three epochs ... at least as much'), own seeds: train_mse vs lloyd25 wl_rev -0.4682 mb_rev -0.3944 -> True
+C5 (line 775, 'at three epochs ... at least as much'), own seeds: test_mse vs lloyd25 wl_rev -0.4476 mb_rev -0.4213 -> True
+C5 revivals at T = 3, own seeds: wl_rev 2466 mb_rev 6875
+C5 (line 775, 'at three epochs ... at least as much'), common seeds: train_mse vs lloyd25 wl_rev -0.4682 mb_rev -0.3944 -> True
+C5 (line 775, 'at three epochs ... at least as much'), common seeds: test_mse vs lloyd25 wl_rev -0.4476 mb_rev -0.4213 -> True
+C5 revivals at T = 3, common seeds: wl_rev 2466 mb_rev 6875
+A1 (line 813, 30.9): 30.948638916015625
+A2 (line 947, 0.20): -0.19528059193294478
+A3 (line 1070, 0.55 to 0.90): W_c(32)/32 and W_c(64)/64 from the analysis's 17.71 and 57.28: 0.5534375 0.895 (full precision in results/2026-11-29_text_numbers/agents/C)
+B2 (lines 553-554, 2.27 bf16, 2.30 single precision): bf16 2.26749858045473
+B2 (lines 553-554, 2.27 bf16, 2.30 single precision): fp32 2.30028077694171
+C1 (line 1477, at most 0.018): largest d_L 0.017684391846939818
+C2 (line 1486, 0.018 to 2.3): smallest and largest decrease 0.01832941728844295 2.3183109610412367 all negative True
+C4 (line 1472, at most 9.4e-7 F): largest first-move barrier of Hartigan 25 9.342886253088835e-07
+C3 (line 1113, never more than 0.06): largest median HK vs Lloyd, test 0.05165789891963257
+B1 (line 733): cold-start sweep 10 seeds per point, sweep without cold start 5 per point (counted in the agents' check of the afternoon); the plotted recipe point 8.65 is the five-seed median

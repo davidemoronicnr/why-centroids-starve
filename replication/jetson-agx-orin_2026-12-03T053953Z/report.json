@@ -1,0 +1,38 @@
+{
+ "label": "jetson-agx-orin",
+ "utc": "2026-12-03T053953Z",
+ "environment": {
+  "os": "Linux 5.15.199-tegra",
+  "machine": "aarch64",
+  "wsl": false,
+  "python": "3.10.12",
+  "cpu": "ARMv8 Processor rev 1 (v8l)",
+  "cpu_count": 8,
+  "packages": {
+   "numpy": "2.2.6",
+   "scipy": "1.15.3",
+   "torch": "2.11.0",
+   "faiss": "1.16.0",
+   "triton": null,
+   "pytest": "9.2.0"
+  },
+  "gpu": "Orin",
+  "cuda_runtime_of_torch": "12.6",
+  "nvidia_driver": "540.5.0"
+ },
+ "tiers": {
+  "3": {
+   "status": "FAIL",
+   "reason": "a run ended with a non-zero exit (see runs)",
+   "runs": [
+    {
+     "run": "reproduce_central.sh (seed 1, DEEP1M)",
+     "exit": 127,
+     "report": null,
+     "stderr_tail": "./reproduce_central.sh: line 39: curl: command not found\n"
+    }
+   ],
+   "seconds": 3.4
+  }
+ }
+}

@@ -1,0 +1,6 @@
+4 threads: faiss.knn 1.48 s = 133 GFLOP/s; emeans_np.assign 3.74 s = 53 GFLOP/s   (n = 250,000, k = 4,096, d = 96: 1.97e+11 flop per pass; numpy 2.5.5, faiss 1.16.0)
+8 threads: faiss.knn 1.71 s = 115 GFLOP/s; emeans_np.assign 4.28 s = 46 GFLOP/s   (n = 250,000, k = 4,096, d = 96: 1.97e+11 flop per pass; numpy 2.5.5, faiss 1.16.0)
+2 threads: faiss.knn 1.88 s = 105 GFLOP/s; emeans_np.assign 4.14 s = 48 GFLOP/s   (n = 250,000, k = 4,096, d = 96: 1.97e+11 flop per pass; numpy 2.5.5, faiss 1.16.0)
+1 threads: faiss.knn 2.66 s = 74 GFLOP/s; emeans_np.assign 4.88 s = 40 GFLOP/s   (n = 250,000, k = 4,096, d = 96: 1.97e+11 flop per pass; numpy 2.5.5, faiss 1.16.0)
+8 threads: faiss.knn 2.23 s = 88 GFLOP/s; emeans_np.assign 4.20 s = 47 GFLOP/s   (n = 250,000, k = 4,096, d = 96: 1.97e+11 flop per pass; numpy 2.5.5, faiss 1.16.0)
+4 threads: faiss.knn 1.69 s = 116 GFLOP/s; emeans_np.assign 3.82 s = 52 GFLOP/s   (n = 250,000, k = 4,096, d = 96: 1.97e+11 flop per pass; numpy 2.5.5, faiss 1.16.0)

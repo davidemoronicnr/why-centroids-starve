@@ -1,0 +1,18 @@
+Tier 3 options: ['deep'], seeds [2]; NVIDIA GeForce RTX 3050 Ti Laptop GPU; torch 2.15.0+cu132
+deep    seed 2 lloyd25  train        0.362094 stored     0.362094 diff   -0.0000 % tol 0.002 ok
+deep    seed 2 lloyd25  paper         0.38962 stored      0.38962 diff   +0.0000 % tol 0.03 ok
+deep    seed 2 lloyd25  aux          0.385726 stored     0.385726 diff   -0.0000 % tol 0.01 ok
+deep    seed 2 lloyd25  starved            85 stored           85 diff   +0.0000 tol 5 ok
+deep    seed 2 L_norev  train        0.371576 stored     0.371576 diff   +0.0000 % tol 0.11 ok
+deep    seed 2 L_norev  paper        0.396068 stored     0.396068 diff   -0.0000 % tol 0.25 ok
+deep    seed 2 L_norev  aux          0.392913 stored     0.393017 diff   -0.0265 % tol 0.17 ok
+deep    seed 2 L_norev  starved          4736 stored         4736 diff   +0.0000 tol 210 ok
+deep    seed 2 H_norev  train        0.359513 stored     0.359513 diff   -0.0000 % tol 0.04 ok
+deep    seed 2 H_norev  paper        0.387183 stored     0.387183 diff   -0.0000 % tol 0.51 ok
+deep    seed 2 H_norev  aux          0.383827 stored     0.383827 diff   -0.0000 % tol 0.17 ok
+deep    seed 2 H_norev  starved             0 stored            0 diff   +0.0000 tol 16 ok
+deep    seed 2 C1 L_norev starves >= 25 %: HOLDS
+deep    seed 2 C2 H_norev starves < 0.1 %: HOLDS
+deep    seed 2 C3 H_norev train >= 0.6 % below lloyd25: HOLDS
+deep    seed 2 C4 L_norev train >= 2 % above lloyd25: HOLDS
+Numbers within tolerance of the stored laptop runs: PASS; claims: PASS

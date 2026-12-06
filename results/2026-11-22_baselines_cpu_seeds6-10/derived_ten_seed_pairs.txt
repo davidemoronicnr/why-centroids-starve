@@ -1,0 +1,12 @@
+Derived on 2026-11-22T18:19:05 from runs.jsonl of results/2026-11-22_baselines_cpu/ (seeds 1-5, registered)
+and of results/2026-11-22_baselines_cpu_seeds6-10/ (seeds 6-10, exploratory), with results/2026-11-22_sh_paper/runs.jsonl
+(H_norev, L_rev; seeds 1-10, the same starts). Paired relative differences per seed, %: median (range).
+
+pisces against H_norev     train +0.013 (-0.008 to +0.025); below 0 in 3 of 10
+pisces against H_norev     test  -0.227 (-0.531 to -0.046); below 0 in 10 of 10
+pisces against emeans_cpu  train -0.320 (-0.337 to -0.293); below 0 in 10 of 10
+pisces against emeans_cpu  test  -0.324 (-0.733 to -0.155); below 0 in 10 of 10
+pisces against emeans_cpu  aux   -0.291 (-0.326 to -0.265); below 0 in 10 of 10
+emeans_cpu against L_rev   train -0.002 (-0.029 to +0.038); below 0 in 6 of 10
+emeans_cpu against L_rev   test  -0.055 (-0.346 to +0.152); below 0 in 6 of 10
+H_norev against L_rev      test  -0.176 (-0.475 to +0.142); below 0 in 9 of 10   (S-H alone, for reference)

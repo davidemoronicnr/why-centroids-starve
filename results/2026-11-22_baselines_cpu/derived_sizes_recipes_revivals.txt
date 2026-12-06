@@ -1,0 +1,8 @@
+Derived from runs.jsonl of this folder on 2026-11-22T18:00:21 by a short script (medians over seeds 1-5 of the fields named), for FINDINGS_baselines_cpu_2026-11-22.md.
+k = 16,384; lt10 = clusters with fewer than 10 rows; imbalance = k sum(n_j^2) / n^2; splits = revivals (faiss: empty-cluster splits).
+
+method      imbalance  lt10  lt10 % starved empty  splits  recipe
+faiss25        1.2322   225   1.37%      72     0       0  {}
+emeans_cpu     1.1864    30   0.18%       1     0    6867  {'batch_size': 65536, 'alpha0': 0.3608988199706412, 'unused_threshold': 0.1}
+pisces         1.1920     1   0.01%       0     0   14444  {'batch_size': 65536, 'alpha0': 0.5052583479588977, 'unused_threshold': 0.2}
+hmeans         1.2558     1   0.01%       0     0    1783  {'batch_size': 32768, 'alpha0': 0.20182780779805568, 'tau': 0.1, 'ema_epochs': 2.0, 'tail_epochs': 1.0, 'passes_spent': 3.0973}

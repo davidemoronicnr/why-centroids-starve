@@ -1,0 +1,17 @@
+verify.py, label pc-yourname, 2026-12-02T205353Z UTC
+machine: Windows 11 (native), Intel64 Family 6 Model 140 Stepping 1, GenuineIntel, 8 logical CPUs; GPU: none visible; Python 3.12.3; packages {'numpy': '2.5.5', 'scipy': '1.18.1', 'torch': '2.15.0+cpu', 'faiss': None, 'triton': None, 'pytest': '9.2.0'}
+
+== tier 1
+  PASS    test_kish.test_kish_recursion_matches_explicit_weights (0.0 s)
+  PASS    test_kish.test_kish_weight_formula (0.0 s)
+  PASS    test_identities.test_hartigan_factor (0.3 s)
+  PASS    test_identities.test_new_row (0.3 s)
+  PASS    test_identities.test_row_in_centroid (0.3 s)
+  PASS    test_section5.test_certificate_never_below_exact_merge_level (64.4 s)
+  PASS    test_section5.test_lemma1_and_deletion_cost (0.0 s)
+  PASS    test_section5.test_tie_example_merges_at_two_ninths (0.8 s)
+  SKIPPED test_two_implementations.test_two_implementations (0.0 s): needs an NVIDIA GPU (CUDA)
+  PASS    probes/test_theory.py, output identical to the stored one: True (381.5 s)
+tier 1: PASS (1 skipped: test_two_implementations.test_two_implementations (needs an NVIDIA GPU (CUDA))) [447.6 s]
+
+summary: tier 1 PASS

@@ -1,0 +1,14 @@
+Output of time_paper_scale.py (this folder), run on 23 Nov 2026 at about 15:58 on the laptop GPU (RTX 3050 Ti), with
+at_scale/landscape_certificate.py at git dbec3d4 minus the batched sequential levels (the per-move dist64 timed here
+is what that change replaced). Nothing saved. Codebook: centroids/2026-11-22_sh_decompose/lloyd25_seed1.npy.
+
+exact2 3.66 s; F 0.3621162419443017 reranked 4 lowgap 13
+analyse 17.64 s
+dist64 per move 28.6 ms
+gd.lloyd 1 iteration 2.84 s
+theta 1e-07 pairs 0 0.0 s
+theta 1e-06 pairs 9 0.01 s
+theta 1e-05 pairs 669 0.02 s
+theta 0.0001 pairs 669 0.01 s
+theta 0.001 pairs 669 0.01 s
+peak GPU GiB 2.4692163467407227

@@ -1,0 +1,15 @@
+HTTP/2 200 
+x-cloud-trace-context: de8ec077c41871768e434d57505409d7
+via: 1.1 google, 1.1 varnish, 1.1 varnish, 1.1 varnish
+server: Google Frontend
+content-type: application/atom+xml; charset=utf-8
+accept-ranges: bytes
+age: 0
+date: Sat, 05 Dec 2026 08:47:04 GMT
+x-served-by: cache-lga-kjfk8660052-LGA, cache-lga-kjfk8660052-LGA, cache-lga-kjfk8660052-LGA, cache-lin1730021-LIN
+x-cache: MISS, MISS, MISS
+x-cache-hits: 0, 0, 0
+x-timer: S1796460425.680388,VS0,VE244
+strict-transport-security: max-age=300
+content-length: 27533
+

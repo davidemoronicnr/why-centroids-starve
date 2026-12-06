@@ -1,0 +1,9 @@
+How many of the k starting rows are in the first batch of the library, by seed (n = 250,000, k = 4,096, B = 16,384).
+The library takes the starts from RandomState(seed).permutation(n)[:k] and the shuffle of epoch e from
+RandomState((seed*1000003 + e) % 2**32): for seed 0 and epoch 0 these are the same permutation.
+seed  starts in first batch  expected by chance | ref_norev: <10 pts  train MSE | ours_norev: <10 pts  train MSE | ref: revived
+   0                  4,096                 268 |              1,034   0.413018 |               1,182   0.415253 |        1,496
+   1                    282                 268 |              1,210   0.415311 |               1,179   0.415287 |        1,642
+   2                    230                 268 |              1,159   0.414502 |               1,148   0.414629 |        1,561
+   3                    272                 268 |              1,194   0.415007 |               1,183   0.414929 |        1,640
+   4                    259                 268 |              1,189   0.414772 |               1,180   0.414845 |        1,620

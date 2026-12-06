@@ -1,0 +1,145 @@
+{
+ "script": "at_scale/s1b_cold_start.py",
+ "profile": "paper",
+ "n": 1000000,
+ "k": 16384,
+ "T": 3,
+ "d": 96,
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "variants": [
+  "epoch",
+  "warm",
+  "warm_lloyd",
+  "wl_alpha_x0.25",
+  "wl_alpha_x0.5",
+  "wl_alpha_x2",
+  "wl_alpha_x4",
+  "wl_batch_x0.25",
+  "wl_batch_x0.5",
+  "wl_batch_x2",
+  "wl_batch_x4"
+ ],
+ "sweep_seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "law": {
+  "B": 65536,
+  "alpha0": 0.3608988199706412
+ },
+ "settings": {
+  "epoch": {
+   "B": 65536,
+   "alpha0": 0.3608988199706412
+  },
+  "warm": {
+   "B": 65536,
+   "alpha0": 0.3608988199706412
+  },
+  "warm_lloyd": {
+   "B": 65536,
+   "alpha0": 0.3608988199706412
+  },
+  "wl_alpha_x0.25": {
+   "B": 65536,
+   "alpha0": 0.9365795813213541,
+   "factor": 0.25,
+   "path": "alpha"
+  },
+  "wl_batch_x0.25": {
+   "B": 16384,
+   "alpha0": 0.3608988199706412,
+   "factor": 0.25,
+   "path": "batch"
+  },
+  "wl_alpha_x0.5": {
+   "B": 65536,
+   "alpha0": 0.6114600370296753,
+   "factor": 0.5,
+   "path": "alpha"
+  },
+  "wl_batch_x0.5": {
+   "B": 32768,
+   "alpha0": 0.3608988199706412,
+   "factor": 0.5,
+   "path": "batch"
+  },
+  "wl_alpha_x2": {
+   "B": 65536,
+   "alpha0": 0.19834503198272144,
+   "factor": 2.0,
+   "path": "alpha"
+  },
+  "wl_batch_x2": {
+   "B": 131072,
+   "alpha0": 0.3608988199706412,
+   "factor": 2.0,
+   "path": "batch"
+  },
+  "wl_alpha_x4": {
+   "B": 65536,
+   "alpha0": 0.1043466772504958,
+   "factor": 4.0,
+   "path": "alpha"
+  },
+  "wl_batch_x4": {
+   "B": 262144,
+   "alpha0": 0.3608988199706412,
+   "factor": 4.0,
+   "path": "batch"
+  }
+ },
+ "checkpoints": [
+  1,
+  2,
+  3,
+  4,
+  6,
+  8,
+  12,
+  16,
+  24,
+  32,
+  48,
+  64,
+  96,
+  128
+ ],
+ "starved_threshold_rows": 3.0517578125,
+ "nj_max": 16,
+ "started": "2026-11-22T00:43:24",
+ "host": "laptop",
+ "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB, capability 8.6",
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "faiss": "1.16.0",
+  "torch": "2.15.0+cu132",
+  "triton": "3.9.0"
+ },
+ "git_commit": "41460c7",
+ "git_dirty": true,
+ "data": {
+  "file": "data/deep1b/base.1B.fbin",
+  "fingerprints_match": {
+   "val": true,
+   "test": true,
+   "train_rows": true
+  },
+  "n_test": 5000
+ }
+}

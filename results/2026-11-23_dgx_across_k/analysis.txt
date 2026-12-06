@@ -1,0 +1,7 @@
+DGX steps side by side (A100; medians over seeds; paired differences per seed, then their median and range)
+step           n        k   seeds L_norev starved H_norev starved  gain L_rev/lloyd         H/L train          H/L test           H/L aux  ms/upd L  ms/upd H peak GiB
+D1     1,000,000   16,384     1-5          28.68%          0.000%    0.387 (0.367,0.398) -0.329 (-0.335,-0.321) -0.068 (-0.083,+0.081) -0.133 (-0.178,-0.027)      31.6      38.1     2.57
+D2     3,997,696   65,536     1-5          30.09%          0.000%    0.393 (0.385,0.407) -0.360 (-0.375,-0.354) -0.185 (-0.264,-0.000) -0.107 (-0.180,-0.092)     489.0     589.2     4.00
+D3    15,990,784  262,144     1-3          30.95%          0.001%    0.389 (0.383,0.392) -0.404 (-0.404,-0.402) -0.333 (-0.434,-0.273) -0.123 (-0.175,-0.081)    7813.9    9427.6    15.42
+
+D1 uses the laptop's starts and 'full' measurements; D2 and D3 the A100's own starts and 'light' / 'epochs'.

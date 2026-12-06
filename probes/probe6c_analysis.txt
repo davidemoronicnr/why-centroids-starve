@@ -1,0 +1,35 @@
+family A: 12 minima kept out of 31 spurious minima scanned in 320 data sets
+family B: 12 minima kept out of 24 spurious minima scanned in 235 data sets
+minima: 24; Lambda_exit from 0.0055 to 0.0992
+cheap proxies relative to the exact exit action Lambda_exit:
+   Lambda_segment / Lambda_exit: median 1.08, quartiles 1.05-1.14, range 1.01-1.77
+   Lambda_frozen  / Lambda_exit: median 8.06, quartiles 5.31-12.87, range 2.91-25.93
+   (pers/birth)   / Lambda_exit: median 0.90, quartiles 0.61-0.98, range 0.35-1.51
+
+Arrhenius fits log rate = c - (Lambda_fit/2) W: 72 groups (minimum x alpha x sampling) with at least 15 exits
+Lambda_fit / Lambda_exit
+   independent batches, alpha=0.1: n=18  median 1.09, quartiles 0.96-1.15, range 0.74-1.25
+   independent batches, alpha=0.3: n=24  median 1.10, quartiles 1.07-1.17, range 0.63-1.31
+   shuffled epochs, window W/rho, alpha=0.1: n=11  median 1.37, quartiles 1.11-1.48, range 0.92-2.25
+   shuffled epochs, window W/rho, alpha=0.3: n=19  median 1.36, quartiles 1.22-1.63, range 0.63-2.51
+   shuffled epochs, nominal window W (no correction), alpha=0.1: n=11  median 1.81, quartiles 1.45-2.31, range 1.18-3.48
+   shuffled epochs, nominal window W (no correction), alpha=0.3: n=19  median 1.69, quartiles 1.43-2.07, range 0.70-3.53
+other references (independent batches, both alpha)
+   Lambda_fit / Lambda_exit        median 1.10, quartiles 1.03-1.16; scatter (sd of log ratio) 0.15
+   Lambda_fit / Lambda_segment     median 1.00, quartiles 0.86-1.08; scatter (sd of log ratio) 0.18
+   Lambda_fit / Lambda_frozen      median 0.14, quartiles 0.09-0.17; scatter (sd of log ratio) 0.53
+   Lambda_fit / persistence/birth  median 1.29, quartiles 1.10-2.05; scatter (sd of log ratio) 0.37
+   median relative standard error of one fitted slope: 0.09
+
+pooled fit, log rate = c(group) - s * (W/2rho) * Lambda: s = 1 means the exponent is exactly the predicted one
+   reference            independent batches: s, NLL      shuffled epochs with W/rho: s, NLL      shuffled epochs, nominal W: s
+   Lambda_exit          1.053    -21633.2             1.238    -11705.0                    1.483
+   Lambda_segment       0.934    -21591.2             1.127    -11697.8                    1.351
+   Lambda_frozen        0.123    -20861.1             0.207    -11437.7                    0.248
+   persistence/birth    1.330    -21257.1             1.790    -11544.3                    2.136
+   Lambda_exit, alpha=0.1: independent s = 1.010 (1411 exits); epochs with W/rho s = 1.293 (505 exits)
+   Lambda_exit, alpha=0.3: independent s = 1.063 (5429 exits); epochs with W/rho s = 1.231 (3148 exits)
+
+prefactor exp(c)/alpha (independent batches): median 0.10, quartiles 0.07-0.12  (one-dimensional Kramers at x=4: sqrt(x/pi) = 1.13)
+
+raw counts at the same (alpha, B): independent batches 6840 exits in 17257974 run-updates at risk; shuffled epochs 3653 exits in 17933556

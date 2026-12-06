@@ -1,0 +1,89 @@
+== every report in replication/
+jetson-agx-orin_2026-12-03T053831Z: machine aarch64, cpu 'ARMv8 Processor rev 1 (v8l)', gpu 'Orin', python 3.10.12, numpy 2.2.6, torch 2.11.0
+   tiers: 3 FAIL
+   tier 3 reason: a run ended with a non-zero exit (see runs)
+   tier 3 run: exit 127, claims None
+jetson-agx-orin_2026-12-03T053953Z: machine aarch64, cpu 'ARMv8 Processor rev 1 (v8l)', gpu 'Orin', python 3.10.12, numpy 2.2.6, torch 2.11.0
+   tiers: 3 FAIL
+   tier 3 reason: a run ended with a non-zero exit (see runs)
+   tier 3 run: exit 127, claims None
+jetson-agx-orin_2026-12-03T054242Z: no report.json (0 files)
+jetson-agx-orin_2026-12-03T054332Z: machine aarch64, cpu 'ARMv8 Processor rev 1 (v8l)', gpu 'Orin', python 3.10.12, numpy 2.2.6, torch 2.11.0
+   tiers: 0 PASS, 1 FAIL, 2 PASS, 3 PASS
+   tier 1 reason: 1 test(s) failed
+   tier 2 train (6 decimals): ('0.404735', '0.415531', '0.402075'); claims [True, True, True, True]
+   tier 3 run: exit 0, claims None; NC starved 4754 (29.0161 %), HK starved 0, HK vs Lloyd -0.7089 %, NC vs Lloyd +2.6316 %; train Lloyd 0.362108941, NC 0.371638160, HK 0.359541857
+jetson-agx-orin_2026-12-03T095821Z: machine aarch64, cpu 'ARMv8 Processor rev 1 (v8l)', gpu 'Orin', python 3.10.12, numpy 2.2.6, torch 2.11.0
+   tiers: 0 PASS, 1 PASS, 2 PASS, 3 PASS
+   tier 2 train (6 decimals): ('0.404735', '0.415531', '0.402075'); claims [True, True, True, True]
+   tier 3 run: exit 0, claims {'C1 L_norev starves >= 25 %': True, 'C2 H_norev starves < 0.1 %': True, 'C3 H_norev train >= 0.6 % below lloyd25': True, 'C4 L_norev train >= 2 % above lloyd25': True}; NC starved 4673 (28.5217 %), HK starved 0, HK vs Lloyd -0.7183 %, NC vs Lloyd +2.5769 %; train Lloyd 0.362108133, NC 0.371439356, HK 0.359506963
+laptop-clean_2026-11-29T1043Z: machine x86_64, cpu '11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz', gpu 'NVIDIA GeForce RTX 3050 Ti Laptop GPU', python 3.12.3, numpy 2.5.5, torch 2.15.0+cu132
+   tiers: 0 FAIL, 1 PASS, 2 PASS, 3 PASS
+   tier 0 reason: 4 table cells and 1 abstract numbers differ from the paper (listed)
+   tier 2 train (6 decimals): ('0.404735', '0.415531', '0.402075'); claims [True, True, True, True]
+   tier 3 run: exit 0, claims None; NC starved 4630 (28.2593 %), HK starved 0, HK vs Lloyd -0.7175 %, NC vs Lloyd +2.5631 %; train Lloyd 0.362116182, NC 0.371397414, HK 0.359517974
+laptop-clean_2026-11-29T160107Z: machine x86_64, cpu '11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz', gpu 'NVIDIA GeForce RTX 3050 Ti Laptop GPU', python 3.12.3, numpy 2.5.5, torch 2.15.0+cu132
+   tiers: 0 PASS, 1 PASS, 2 PASS, 3 PASS
+   tier 2 train (6 decimals): ('0.404735', '0.415531', '0.402075'); claims [True, True, True, True]
+   tier 3 run: exit 0, claims None; NC starved 4636 (28.2959 %), HK starved 0, HK vs Lloyd -0.7174 %, NC vs Lloyd +2.5629 %; train Lloyd 0.362116173, NC 0.371396724, HK 0.359518512
+laptop-clean_2026-11-29T205915Z: machine x86_64, cpu '11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz', gpu 'NVIDIA GeForce RTX 3050 Ti Laptop GPU', python 3.12.3, numpy 2.5.5, torch 2.15.0+cu132
+   tiers: 0 PASS, 1 PASS, 2 PASS, 3 PASS
+   tier 2 train (6 decimals): ('0.404735', '0.415531', '0.402075'); claims [True, True, True, True]
+   tier 3 run: exit 0, claims None; NC starved 4636 (28.2959 %), HK starved 0, HK vs Lloyd -0.7175 %, NC vs Lloyd +2.5628 %; train Lloyd 0.362116242, NC 0.371396724, HK 0.359517974
+laptop-clean_2026-12-03T094807Z: machine x86_64, cpu '11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz', gpu 'NVIDIA GeForce RTX 3050 Ti Laptop GPU', python 3.12.3, numpy 2.5.5, torch 2.15.0+cu132
+   tiers: 0 PASS, 1 PASS, 2 PASS, 3 PASS
+   tier 2 train (6 decimals): ('0.404735', '0.415531', '0.402075'); claims [True, True, True, True]
+   tier 3 run: exit 0, claims {'C1 L_norev starves >= 25 %': True, 'C2 H_norev starves < 0.1 %': True, 'C3 H_norev train >= 0.6 % below lloyd25': True, 'C4 L_norev train >= 2 % above lloyd25': True}; NC starved 4630 (28.2593 %), HK starved 0, HK vs Lloyd -0.7173 %, NC vs Lloyd +2.5631 %; train Lloyd 0.362116089, NC 0.371397414, HK 0.359518512
+laptop-windows-native_2026-11-29T1054Z: machine AMD64, cpu 'Intel64 Family 6 Model 140 Stepping 1, GenuineIntel', gpu None, python 3.12.8, numpy 2.1.3, torch 2.6.0+cpu
+   tiers: 0 FAIL
+   tier 0 reason: 4 table cells and 1 abstract numbers differ from the paper (listed)
+laptop-windows-native_2026-11-29T105523Z: machine AMD64, cpu 'Intel64 Family 6 Model 140 Stepping 1, GenuineIntel', gpu None, python 3.12.8, numpy 2.1.3, torch 2.6.0+cpu
+   tiers: 1 FAIL
+   tier 1 reason: 1 test(s) failed
+laptop-windows-native_2026-11-29T111145Z: machine AMD64, cpu 'Intel64 Family 6 Model 140 Stepping 1, GenuineIntel', gpu None, python 3.12.8, numpy 2.1.3, torch 2.6.0+cpu
+   tiers: 1 PASS
+nvidia-a100_2026-12-03T102006Z: machine x86_64, cpu 'AMD EPYC 7742 64-Core Processor', gpu 'NVIDIA A100-SXM4-40GB', python 3.12.3, numpy 2.5.5, torch 2.15.0+cu132
+   tiers: 0 PASS, 1 PASS, 2 PASS, 3 PASS
+   tier 2 train (6 decimals): ('0.404735', '0.415531', '0.402075'); claims [True, True, True, True]
+   tier 3 run: exit 0, claims {'C1 L_norev starves >= 25 %': True, 'C2 H_norev starves < 0.1 %': True, 'C3 H_norev train >= 0.6 % below lloyd25': True, 'C4 L_norev train >= 2 % above lloyd25': True}; NC starved 4680 (28.5645 %), HK starved 0, HK vs Lloyd -0.7088 %, NC vs Lloyd +2.5752 %; train Lloyd 0.362106819, NC 0.371431631, HK 0.359540077
+pc-yourname_2026-12-02T202646Z: machine AMD64, cpu 'Intel64 Family 6 Model 140 Stepping 1, GenuineIntel', gpu None, python 3.12.3, numpy 2.5.5, torch None
+   tiers: 0 PASS
+pc-yourname_2026-12-02T202700Z: no report.json (0 files)
+pc-yourname_2026-12-02T205353Z: machine AMD64, cpu 'Intel64 Family 6 Model 140 Stepping 1, GenuineIntel', gpu None, python 3.12.3, numpy 2.5.5, torch 2.15.0+cpu
+   tiers: 1 PASS
+pc-yourname_2026-12-02T210154Z: machine AMD64, cpu 'Intel64 Family 6 Model 140 Stepping 1, GenuineIntel', gpu None, python 3.12.3, numpy 2.5.5, torch 2.15.0+cpu
+   tiers: 2 PASS
+   tier 2 train (6 decimals): ('0.404735', '0.415531', '0.402075'); claims [True, True, True, True]
+
+== tier 2: the same three training errors to six decimals?
+  jetson-agx-orin_2026-12-03T054332Z: ('0.404735', '0.415531', '0.402075')
+  jetson-agx-orin_2026-12-03T095821Z: ('0.404735', '0.415531', '0.402075')
+  laptop-clean_2026-11-29T1043Z: ('0.404735', '0.415531', '0.402075')
+  laptop-clean_2026-11-29T160107Z: ('0.404735', '0.415531', '0.402075')
+  laptop-clean_2026-11-29T205915Z: ('0.404735', '0.415531', '0.402075')
+  laptop-clean_2026-12-03T094807Z: ('0.404735', '0.415531', '0.402075')
+  nvidia-a100_2026-12-03T102006Z: ('0.404735', '0.415531', '0.402075')
+  pc-yourname_2026-12-02T210154Z: ('0.404735', '0.415531', '0.402075')
+  distinct triples: [('0.404735', '0.415531', '0.402075')]
+
+== tier 3: every run, claims
+  jetson-agx-orin_2026-12-03T053831Z: exit 127, all four claims held: None
+  jetson-agx-orin_2026-12-03T053953Z: exit 127, all four claims held: None
+  jetson-agx-orin_2026-12-03T054332Z: exit 0, all four claims held: None
+  jetson-agx-orin_2026-12-03T095821Z: exit 0, all four claims held: True
+  laptop-clean_2026-11-29T1043Z: exit 0, all four claims held: None
+  laptop-clean_2026-11-29T160107Z: exit 0, all four claims held: None
+  laptop-clean_2026-11-29T205915Z: exit 0, all four claims held: None
+  laptop-clean_2026-12-03T094807Z: exit 0, all four claims held: True
+  nvidia-a100_2026-12-03T102006Z: exit 0, all four claims held: True
+
+== the two Jetson runs of NC without revival (seed 1)
+  train: first 0.3716381596245255, second 0.37143935646747467
+  (first - second) / second = 0.05352 %;  (first - second) / first = 0.05349 %;  over the mean = 0.05351 %
+  starved: first 4754, second 4673, difference 81
+
+== the convention of at_scale/repeat_compare.py (the 0.013 % of the same limitation)
+  7: 2. the A100 code test (results/2026-11-23_dgx_codetest/, seed 99, n = 250,000, k = 4,096): 'full' against 'light';
+  35: def pct(a, b):
+  36: return 100.0 * (a / b - 1.0)
+  79: s = (f"  {a:<8} {ms:<5} against shp_s3_codetest/sh_paper: train {pct(r['train_mse'], lp[a]['train_mse']):+.4f} %, "

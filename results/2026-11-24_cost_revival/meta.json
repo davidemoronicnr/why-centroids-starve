@@ -1,0 +1,41 @@
+{
+ "script": "at_scale/cost_revival.py",
+ "profile": "main",
+ "n": 1000000,
+ "k": 16384,
+ "T": 3,
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "arms": [
+  "C_cost",
+  "C_mass",
+  "C_none",
+  "R_mass",
+  "R_none"
+ ],
+ "audit": false,
+ "pinned_commit": "6074b69e98a736f5be370c69043b346370a1b3be",
+ "started": "2026-11-24T18:34:41",
+ "host": "laptop",
+ "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB",
+ "fingerprints": {
+  "val": true,
+  "test": true,
+  "train_rows": true
+ },
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "faiss": "1.16.0",
+  "torch": "2.15.0+cu132",
+  "torch_cuda": "13.2",
+  "triton": "3.9.0"
+ },
+ "git_commit": "b78793d",
+ "git_dirty": false
+}

@@ -1,0 +1,40 @@
+
+two_sizes: k=8, spacing D=6.0, n=6000, 200 starts; best loss 1.6217, its centroids-per-blob (7, 1);  blog: Lloyd 26%, e-means 3.5%
+   method                 alpha0   worse>1%   basin>1%   occupancy   median loss/best (stuck runs)   most frequent stuck occupancy
+   lloyd                  -         39.5%      39.5%      24.5%       1.105                         (6, 2) x37
+   em_T25                 0.65      25.0%      25.0%      24.5%       1.105                         (6, 2) x39
+   em_T5                  0.78      37.0%      34.0%      25.0%       1.105                         (6, 2) x39
+   em_T25_norev           0.65      26.5%      26.5%      24.0%       1.105                         (6, 2) x37
+   em_T25_iid_norev       0.65      28.5%      27.0%      24.5%       1.105                         (6, 2) x36
+   em_T25_cold_norev      0.65      37.0%      35.5%      24.5%       1.105                         (6, 2) x38
+   em_T25_full_norev      0.65      40.5%      40.5%      24.5%       1.105                         (6, 2) x37
+
+grid9: k=10, spacing D=6.0, n=6000, 200 starts; best loss 1.9102, its centroids-per-blob (1, 1, 2, 1, 1, 1, 1, 1, 1);  blog: Lloyd 43%, e-means 4%
+   method                 alpha0   worse>1%   basin>1%   occupancy   median loss/best (stuck runs)   most frequent stuck occupancy
+   lloyd                  -         45.0%      45.0%      44.5%       1.591                         (3, 1, 1, 1, 0, 1, 1, 1, 1) x10
+   em_T25                 0.59      21.5%      21.5%      21.5%       1.030                         (1, 1, 1, 1, 1, 2, 1, 1, 1) x9
+   em_T5                  0.70      39.5%      36.0%      36.0%       1.582                         (1, 1, 1, 1, 1, 2, 1, 1, 1) x10
+   em_T25_norev           0.59      22.0%      22.0%      22.0%       1.030                         (1, 2, 1, 1, 1, 1, 1, 1, 1) x7
+   em_T25_iid_norev       0.59      23.5%      23.0%      23.0%       1.029                         (1, 1, 1, 1, 1, 2, 1, 1, 1) x12
+   em_T25_cold_norev      0.59      41.0%      40.0%      40.0%       1.588                         (1, 1, 1, 1, 1, 2, 1, 1, 1) x10
+   em_T25_full_norev      0.59      46.0%      46.0%      46.0%       1.591                         (3, 1, 1, 1, 0, 1, 1, 1, 1) x10
+
+square5: k=5, spacing D=6.5, n=6000, 200 starts; best loss 1.9533, its centroids-per-blob (1, 1, 1, 1, 1);  blog: Lloyd 15.5%, e-means 0%
+   method                 alpha0   worse>1%   basin>1%   occupancy   median loss/best (stuck runs)   most frequent stuck occupancy
+   lloyd                  -         13.5%      13.5%      13.5%       4.524                         (1, 1, 1, 2, 0) x7
+   em_T25                 0.81       2.5%       2.5%       2.5%       4.524                         (1, 1, 0, 2, 1) x2
+   em_T5                  0.97       5.5%       5.0%       5.0%       4.555                         (1, 2, 1, 1, 0) x3
+   em_T25_norev           0.81       4.0%       4.0%       4.0%       4.522                         (1, 1, 1, 2, 0) x4
+   em_T25_iid_norev       0.81       0.0%       0.0%       0.0%         nan                         -
+   em_T25_cold_norev      0.81      14.5%      14.0%      14.0%       4.524                         (1, 1, 1, 2, 0) x7
+   em_T25_full_norev      0.81      14.5%      14.5%      14.5%       4.524                         (1, 1, 1, 2, 0) x7
+
+line5: k=5, spacing D=7.0, n=6000, 200 starts; best loss 1.9916, its centroids-per-blob (1, 1, 1, 1, 1);  blog: Lloyd 46%, e-means 0%
+   method                 alpha0   worse>1%   basin>1%   occupancy   median loss/best (stuck runs)   most frequent stuck occupancy
+   lloyd                  -         47.5%      47.5%      47.5%       2.522                         (1, 1, 0, 1, 2) x54
+   em_T25                 0.81      48.5%      48.5%      48.5%       2.518                         (1, 1, 0, 1, 2) x56
+   em_T5                  0.97      47.5%      47.5%      47.5%       2.520                         (1, 1, 0, 1, 2) x53
+   em_T25_norev           0.81      45.5%      45.5%      45.5%       2.518                         (1, 1, 0, 1, 2) x54
+   em_T25_iid_norev       0.81      45.5%      45.5%      45.5%       2.518                         (1, 1, 0, 1, 2) x55
+   em_T25_cold_norev      0.81      47.0%      47.0%      47.0%       2.522                         (1, 1, 0, 1, 2) x53
+   em_T25_full_norev      0.81      47.5%      47.5%      47.5%       2.522                         (1, 1, 0, 1, 2) x54

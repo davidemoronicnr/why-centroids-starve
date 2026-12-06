@@ -1,0 +1,23 @@
+{
+ "run": {
+  "train_mse": 0.3595179742524181,
+  "test_mse_paper": 0.387799728960186,
+  "test_mse_aux": 0.3835241322664032,
+  "starved": 0,
+  "kish_m_median": 91.60663110049823
+ },
+ "stored": {
+  "train_mse": 0.35951851160318793,
+  "test_mse_paper": 0.387805854892383,
+  "test_mse_aux": 0.3835190224742546,
+  "starved": 0,
+  "kish_m_median": 91.55094710131998
+ },
+ "diff_pct": {
+  "train_mse": -0.0001494640060162311,
+  "test_mse_paper": -0.0015796389146061074,
+  "test_mse_aux": 0.0013323438601942073
+ },
+ "git_commit": "02944f5",
+ "pass": false
+}

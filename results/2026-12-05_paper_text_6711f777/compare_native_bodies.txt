@@ -1,0 +1,8 @@
+== faiss/utils/distances.cpp
+  accumulate_cluster_sums: 1 definition(s) at b14b3d69, 1 at v1.16.1; identical: True; lines 22
+  accumulate_removal_stats: 1 definition(s) at b14b3d69, 1 at v1.16.1; identical: True; lines 31
+  update_removal_axes: 1 definition(s) at b14b3d69, 1 at v1.16.1; identical: True; lines 27
+== faiss/utils/distances.h
+  accumulate_cluster_sums: 1 declaration(s) at b14b3d69, 1 at v1.16.1; identical: True; lines 30
+  accumulate_removal_stats: 1 declaration(s) at b14b3d69, 1 at v1.16.1; identical: True; lines 38
+  update_removal_axes: 1 declaration(s) at b14b3d69, 1 at v1.16.1; identical: True; lines 31

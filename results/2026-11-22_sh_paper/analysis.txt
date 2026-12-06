@@ -1,0 +1,47 @@
+S-H at the paper's setting: DEEP*, n = 1,000,000, k = 16,384, T = 3; the authors' GPU class (FP32) on NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB; seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+run 2026-11-22T09:00:37 on laptop; torch 2.15.0+cu132, faiss 1.16.0 (PyPI wheel faiss-cpu, not built from source); code at git 6adb147; data fingerprints match: {'val': True, 'test': True, 'train_rows': True}
+
+Medians over the seeds (range). starved = clusters below 5 % of the mean size, % of k
+variant  seeds         starved at end  revivals  train MSE  test MSE  train +20  test +20  audit r    r_P  1st-order gain
+L_rev       10    0.00 (0.00 to 0.01)      6877   0.360685  0.388037   0.359417  0.387713      782    268         0.00168
+L_norev     10 28.66 (28.22 to 28.91)         0   0.371518  0.396653   0.369506  0.395521     5330   4928         0.02312
+H_rev       10    0.00 (0.00 to 0.00)        14   0.359518  0.387521   0.358786  0.387374      318    100         0.00072
+H_norev     10    0.00 (0.00 to 0.01)         0   0.359515  0.387438   0.358792  0.387305      316    100         0.00071
+lloyd25     10    0.45 (0.34 to 0.52)         0   0.362077  0.389472   0.361865  0.389370      995    468         0.00229
+relative to lloyd25 from the same starts, per seed: median (range)
+    L_rev    train_mse          -0.384 (-0.403 to -0.340) %
+    L_rev    test_mse           -0.360 (-0.560 to -0.028) %
+    L_rev    train_mse_after20  -0.679 (-0.694 to -0.637) %
+    L_rev    test_mse_after20   -0.473 (-0.662 to -0.088) %
+    L_norev  train_mse          2.611 (2.564 to 2.638) %
+    L_norev  test_mse           1.827 (1.655 to 1.957) %
+    L_norev  train_mse_after20  2.105 (2.062 to 2.134) %
+    L_norev  test_mse_after20   1.563 (1.381 to 1.763) %
+    H_rev    train_mse          -0.713 (-0.721 to -0.695) %
+    H_rev    test_mse           -0.526 (-0.684 to -0.299) %
+    H_rev    train_mse_after20  -0.852 (-0.868 to -0.832) %
+    H_rev    test_mse_after20   -0.526 (-0.722 to -0.319) %
+    H_norev  train_mse          -0.712 (-0.717 to -0.684) %
+    H_norev  test_mse           -0.514 (-0.803 to -0.258) %
+    H_norev  train_mse_after20  -0.853 (-0.863 to -0.819) %
+    H_norev  test_mse_after20   -0.495 (-0.839 to -0.288) %
+
+1   H without revival at most a fifth of L's starved fraction: H 0.00 %, L 28.66 % -> HOLDS
+Kill  H without revival at least half of L's: not killed
+2   H with revival at most a third of L's revivals: H 14, L 6877 -> HOLDS
+3   cost of removing revival (train MSE, per seed): H 0.001 (-0.010 to 0.011) %, L 3.012 (2.918 to 3.048) %; H at most a third of L's -> HOLDS
+5   H_rev against L_rev: train -0.329 (-0.367 to -0.306) % (below 0?), test -0.142 (-0.356 to -0.031) % (within 0.1 %?) -> FAILS
+    (no prediction) H_norev against L_rev: train -0.327 (-0.362 to -0.314) %, test -0.176 (-0.475 to 0.142) %
+
+Time course: median starved, % of k (start; u = update; closing = closing means)
+  L_rev    start:0.72  1:22.57  2:24.53  3:25.12  4:25.42  6:1.26  8:1.62  12:0.42  16:0.12  24:0.16  32:0.00  48:0.00  closing:0.00
+  L_norev  start:0.72  1:22.57  2:24.53  3:25.12  4:25.42  6:26.06  8:26.90  12:28.39  16:29.21  24:30.47  32:29.65  48:28.71  closing:28.66
+  H_rev    start:0.72  1:22.57  2:4.60  3:0.56  4:0.12  6:0.02  8:0.01  12:0.00  16:0.00  24:0.00  32:0.00  48:0.00  closing:0.00
+  H_norev  start:0.72  1:22.57  2:4.60  3:0.56  4:0.12  6:0.02  8:0.01  12:0.01  16:0.00  24:0.00  32:0.00  48:0.00  closing:0.00
+
+Revivals of L_rev per check (median where the check revived any): 5:4962  10:922  15:471  20:222  25:166  30:78  35:24  40:5  45:2; first check, share with n_j <= 1: 0.869
+Revivals of H_rev per check (median where the check revived any): 5:7  10:5  15:2  20:2  40:1; first check, share with n_j <= 1: 0.571
+Kish effective size at the end, L_rev: median 94.9, 10 % quantile 47.2
+Kish effective size at the end, L_norev: median 97.3, 10 % quantile 1.5
+Kish effective size at the end, H_rev: median 91.3, 10 % quantile 56.7
+Kish effective size at the end, H_norev: median 91.3, 10 % quantile 56.7

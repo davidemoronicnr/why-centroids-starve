@@ -1,0 +1,244 @@
+516: \paragraph{Data.} DEEP1M as used by \citet{bessa2026emeans}: the first $10^6$ rows of Deep1B
+517: \citep{babenko2016efficient}, 96 dimensions, with the e-means paper's 5{,}000 test rows (the
+518: published fingerprints match). To assess differences of 0.1--0.3\,\% beyond those 5{,}000 rows,
+519: we also evaluate on 100{,}000 further held-out rows of the same file (``auxiliary rows'').
+520: Section~\ref{sec:sets} uses two further sets of the same size. SPACEV-1M is the first $10^6$
+521: rows of Microsoft's SPACEV1B, document embeddings of a web search engine in 100 dimensions,
+522: stored as 8-bit integers \citep{simhadri2022results}. It is one of the data sets of
+524: held-out rows are 100{,}000 later rows of the same file, not those of that paper. SIFT1M is the
+525: base set of $10^6$ SIFT descriptors in 128 dimensions of \citet{jegou2011product}, with its
+526: 100{,}000 learning vectors as held-out rows; it is not a data set of the e-means paper at this
+530: For DEEP1M, the 10{,}000 rows immediately following the training prefix are permuted with seed
+531: 1234 and divided equally into validation and test sets; we use the latter. The auxiliary set
+532: contains rows 1{,}010{,}000--1{,}109{,}999 of the same file, with zero-based indexing. Larger
+534: 1{,}110{,}000, excluding validation, test and auxiliary rows. SPACEV-1M uses the same held-out index range as
+539: \paragraph{Implementation.} We use the e-means GPU class in Faiss 1.16.0 in single precision,
+546: without revival the test error is 2.27\,\% above that
+547: of the full algorithm (30 seeds), against the published 2.24\,\%. Section~\ref{sec:others} also
+550: \paragraph{Setting.} $k = 16{,}384$, $T = 3$ and the laws' recipe, unless stated. Paired variants of
+552: Lloyd's algorithm at 25 iterations from the same starts, which agrees with Faiss's $k$-means
+553: within 0.005\,\% in training error. This fixed iteration reference is not assumed to be a
+557: A cluster is \emph{starved} if it holds fewer than 5\,\% of the mean
+558: size (at most 3 rows here) in an exact assignment of the training set.
+581: \paragraph{Machines.} A laptop GPU (4\,GB) for $n = 10^6$, on the three data sets; an NVIDIA
+582: A100 for the replication and for larger $k$.
+589: \caption{DEEP1M, $k = 16{,}384$, $T = 3$, ten seeds; medians over seeds. Starved clusters at the end, revivals per run,
+590: and error relative to Lloyd's algorithm at 25 iterations from the same starts (training error
+591: 0.36208, test error 0.38947 on the paper's 5{,}000 rows). $^\dagger$Ratio of medians of two runs
+594: \setlength{\tabcolsep}{4.5pt}
+651: \caption{Starved clusters along a run (medians over ten seeds; DEEP1M, $k = 16{,}384$, $T = 3$,
+652: 48 updates). The first update leaves 22.6\,\% of clusters below the starvation threshold under
+660: \paragraph{The full-data control.} Without revival the published update leaves 28.7\,\% of
+661: the clusters starved (28.2 to 28.9 over the seeds). With the same starts, schedule and number of
+662: updates but full-data statistics, 0.45\,\% are starved, as after 25 Lloyd iterations
+667: \paragraph{The first update does most of it.} After the first of 48 updates 22.6\,\% of the
+668: clusters are starved (Figure~\ref{fig:timecourse}), and 71\,\% of the clusters starved at the
+670: batch. Its mean is four, but 13.6\,\% of the centroids receive none and 16.8\,\% one, because the
+671: cells of random starting rows differ widely in size. Of these, 83\,\% and 71\,\% end starved.
+672: For $n_j = 2, 3, 4$ the fractions are 28\,\%, 8\,\% and 1.4\,\%, and from $n_j = 6$ on at most
+673: 0.1\,\%. The batch size chosen by the laws is close to the largest effect observed in this sweep: with 1,
+674: 2, 4, 8 and 16 rows per centroid per batch the first update starves 12.0, 23.5, 22.6, 12.6 and
+675: 5.2\,\% of the clusters.
+678: 8.7\,\% of the clusters starved, and they accumulate over the first epoch and a half
+680: Section~\ref{sec:mechanism} (Figure~\ref{fig:window}): it falls below 1\,\% at an interpolated
+681: peak-step window of 55
+682: to 56 rows per centroid, whether the window is enlarged through the step or through the batch.
+683: Estimates of the participation ratio of the within-cluster covariance of DEEP1M span 31 to 44,
+684: using different estimators and minimum cluster sizes, so the corresponding window is about 1.3
+685: to 1.8\,$D$. The plug-in estimate uses a small subset of large clusters; the U-statistic covers
+688: the same sweep never goes below 4.9\,\%: the initial loss of occupancy can obscure the window
+689: dependence. The recipe's own window at the peak step is 18 rows per centroid.
+725: assignment without revival (medians over five seeds; ten at the recipe, which is at 18.2). Without the cold start the two ways of changing the window agree, and starvation
+726: falls below 1\,\% (dashed line) at an interpolated 55--56 rows. Interpolation is linear in
+737: \caption{DEEP1M, $k = 16{,}384$, five seeds; medians over seeds. Error relative to Lloyd's algorithm at 25 iterations
+760: With full-data statistics revival fires 188 times and the run stays above
+761: Lloyd, and 0.77\,\% ($T=3$) and 1.19\,\% ($T=5$) above e-means in training error. Revival
+767: end above Lloyd, against our prediction, although 20 further Lloyd iterations bring them below
+768: Lloyd at 45 iterations. The sampling protocol therefore affects the final loss in these tests.
+774: would still lower the error of a final codebook gives 468 for Lloyd, 268 for e-means and 100
+775: for \HK{} at $T=3$ (ten seeds); their report gives 282 for e-means and 45 for PISCES. This is
+784: starting centroids are single rows with equal weights, and leaves 22.6\,\% of the clusters
+785: starved. Under \HK{} 4.6, 0.56, 0.12 and 0.02\,\% remain after updates 2, 3, 4 and 6
+787: fires 14 times per run instead of 6{,}877. Switching it off changes the training error of \HK{}
+788: by $+0.001\,\%$ ($-0.010$ to $+0.011$), against $+3.0\,\%$ for \NC{}.
+790: \HK{} ends below the mass-based e-means baseline in every seed: by 0.33\,\% in training error (0.31 to 0.37), by
+791: 0.14\,\% on the paper's test rows (0.03 to 0.36), and, in a second run of the same seeds without
+792: revival, by 0.12\,\% on the auxiliary rows (0.05 to 0.17). Against Lloyd at 25 iterations it gains
+793: 0.71\,\% in training error where e-means gains 0.38\,\%. At five epochs \HK{} with revival is
+794: 0.25\,\% below e-means in training error and 0.12\,\% on the test rows (Table~\ref{tab:2x2}).
+796: \paragraph{Replication and scale.} On an A100, from the laptop's starts (five seeds), \NC{}
+797: without revival starves 28.68\,\% of the clusters and \HK{} none, and every median training
+798: error is within 0.013\,\% of the laptop's. The paper's 5{,}000 test rows are less stable: for
+799: \HK{} without revival their error differs by 0.11\,\% between the machines, above the 0.1\,\%
+800: we had set as tolerance, while the error on the auxiliary rows differs by 0.003\,\%.
+802: Table~\ref{tab:scale} then increases $k$ and $n$ in approximately fourfold steps, twice, at about 61 rows per
+804: 28.7 to 31.0\,\%. Under \HK{} at most three clusters of 262{,}144 starve. The gain of e-means
+805: over Lloyd's algorithm stays at 0.39\,\%, and \HK{} without revival stays below e-means, by
+806: 0.33 to 0.40\,\% in training error and 0.11 to 0.13\,\% on the auxiliary rows. The four
+808: $k = 262{,}144$, 89\,\% of the clusters revived at the first check had received at most one
+813: \caption{Scale. Deep1B rows, approximately 61 per cluster, $T = 3$, the laws' recipe, on an A100; five seeds,
+815: against Lloyd's algorithm at 25 iterations in training error; \HK{} without revival against
+819: \setlength{\tabcolsep}{4.5pt}
+836: We repeated the comparison on SPACEV-1M and SIFT1M with the setting of Table~\ref{tab:main} and
+838: of the new sets was measured, in three cases. If $D \ge 30$ by both estimators used for DEEP1M:
+839: at least 15\,\% of the clusters starve under \NC{} without revival and at most 0.5\,\% under
+841: fires less than one hundredth as often. If $D \le 10$ by both: \NC{} without revival starves at
+842: most 3\,\% of $k$ more than Lloyd's algorithm. Otherwise no level is predicted, and \HK{}
+849: \caption{Three embedding sets at $n = 10^6$, $k = 16{,}384$, $T = 3$, five seeds, in the order of
+850: the participation ratio $D$ of Lloyd's clusters (plug-in estimate on clusters of at least 200
+851: rows; U-statistic on clusters of at least 20). Starved clusters at the end (\% of $k$) for
+852: Lloyd's algorithm at 25 iterations and for \NC{} and \HK{} without revival; revivals per run
+854: revival against e-means in training error and on 100{,}000 held-out rows (medians of per-seed
+855: differences, \%). The row of DEEP1M is that of Table~\ref{tab:scale}, run on the A100; the other
+873: The two participation-ratio estimates span 51 to 64 on SPACEV-1M and 23 to 31 on SIFT1M,
+874: against 31 to 44 on DEEP1M. The first case therefore applied to SPACEV-1M and the third to
+875: SIFT1M, and both held. Without revival 36.5\,\% of the clusters starve on SPACEV-1M (35.9 to
+876: 36.6 over the seeds) and 13.6\,\% on SIFT1M (13.6 to 14.1), where Lloyd's algorithm leaves 0.38
+877: and 0.28\,\%. With DEEP1M between them, the three sets are ordered as $D$, as predicted. SIFT1M,
+878: whose estimates of $D$ straddle 30, stays just below the 15\,\% threshold of the first case,
+882: Under \HK{} no cluster starves on either set in any seed. Revival, when enabled, fires 26 and
+883: 24 times per run against 9{,}966 and 5{,}334. \HK{} without revival ends below e-means in every
+884: seed: by 0.40\,\% (0.37 to 0.41) and 0.32\,\% (0.30 to 0.34) in training error, and by 0.18\,\%
+885: (0.10 to 0.19) and 0.16\,\% (0.06 to 0.20) on the held-out rows.
+887: The new sets show a time course resembling Figure~\ref{fig:timecourse}. The first update starves 25.4\,\% of the
+888: clusters on SPACEV-1M and 12.2\,\% on SIFT1M under either rule, and under \HK{} 0.06 and
+889: 0.12\,\% remain after the fourth update. Under \NC{} the sets differ after the cold start.
+890: Between updates 4 and 24 the starved fraction rises from 29.7 to 38.8\,\% on SPACEV-1M and from
+891: 25.4 to 30.5\,\% on DEEP1M, and stays between 15.4 and 15.7\,\% on SIFT1M. The accumulation
+902: \caption{DEEP1M, $k = 16{,}384$, $T = 3$; ten seeds, or five ($\ddagger$). Variants of the weighted rule
+903: and Hartigan's exact algorithm. Starved clusters after update 4 and at the end; error relative to
+904: Lloyd at 25 iterations on the training set and on the 100{,}000 auxiliary rows.}
+931: After update 4, 0.12\,\% of the clusters are starved under the
+932: effective size and 9.4\,\% under the decayed count. The population-based rule, which as in
+938: ends 0.19\,\% below it on the auxiliary rows in each of five seeds. The derivation motivates
+942: start is repaired but 4.0\,\% of the clusters starve again under nearest-centroid assignment, and
+943: the run ends above e-means. Applied through the first epoch, the weights keep 70\,\% of the
+948: conditions than Lloyd's algorithm. Run on the full data in blocked form, it gains 1.67\,\% over Lloyd
+949: with 25 passes, more than any mini-batch variant, and 0.17\,\% with 3 passes, a quarter of what
+950: \HK{} gains with 3. These comparisons use data passes, not matched computational costs.
+959: \caption{DEEP1M, $k = 16{,}384$, three passes (25 iterations for Faiss $k$-means), from the same
+961: Public implementations on CPU, seeds 1--5, ratios of medians; cost-based revival with the
+962: library's main branch (commit 6074b69e) on GPU, seeds 1--5, ratios of medians; \HK{} on GPU, ten
+979: machine the gain it reports over e-means ($-0.28\,\%$ on the test rows, five of five seeds).
+980: Paired with \HK{} by start, it differs in training error by $+0.01\,\%$ and is lower on the test
+981: rows by 0.19\,\% (five registered seeds; 0.23\,\% over ten, in every seed). h-means has the lowest
+989: 1.16.0 does not have, so we ran its full-precision GPU class against the installed release,
+990: through the library's own training routine, from the starts of seeds 1 to 5. The control was
+992: class on the same path within a relative difference of at most $1.1\times10^{-16}$ in
+993: training error, agrees with our runs of \NC{} without revival within 0.053\,\% in training
+994: error, and starves 28.9\,\% of the clusters (4{,}609 to 4{,}764 of 16{,}384). Substantial endpoint
+998: reports ratios of medians against Faiss. With its default the newer code moves 8{,}558 centroids
+999: per run, against 6{,}930 for the mass-based rule on the same path, leaves no cluster starved at
+1000: the end, and ends 0.86\,\% below Lloyd's
+1001: algorithm in training error (0.82 to 0.87) and 0.67\,\% on the auxiliary rows (0.66 to 0.76).
+1003: 0.15\,\% in training error (0.12 to 0.16), by 0.23\,\% on the test rows (0.04 to 0.37) and by
+1004: 0.20\,\% on the auxiliary rows (0.14 to 0.26). Against PISCES it is 0.15\,\% lower in training
+1005: error and differs on held-out rows by $+0.01\,\%$ on the test rows and $-0.02\,\%$ on the auxiliary
+1008: ends 0.09\,\% lower in training error than with the old one, in every seed.
+1011: more than 3{,}000 revivals and fewer than 0.5\,\% of the clusters starved; errors against
+1012: Lloyd's algorithm between $-0.9$ and $-0.4\,\%$ in training and between $-0.8$ and $-0.4\,\%$
+1013: on the auxiliary rows; a difference from \HK{} within 0.2\,\% in training error, and of 0 to
+1014: 0.3\,\% in favour of cost-based revival on the auxiliary rows. We had placed its training error
+1020: differs from cost-based revival on the auxiliary rows by $-0.005\,\%$ ($-0.01$ to $+0.03$ over the five seeds)
+1021: and is 0.50\,\% above it in training error. On the 5{,}000 test rows the difference, 0.11\,\% in
+1034: \paragraph{Synthetic mixtures of known $D$.} 256 well-separated Gaussian components in dimension
+1035: 96 with participation ratio $D$ between 2 and 64, two centroids per component, no cold start,
+1037: starved for $D \le 8$ at any tested window, down to one row; at $D = 16$ at most 0.4\,\% of the centroids do.
+1038: At $D = 32$ and $64$ starvation is substantial below a critical window and absent above it
+1039: (Table~\ref{tab:synthetic}): the 1\,\% crossing is at 17.7 rows ($0.55\,D$) and 57.3 rows
+1040: ($0.90\,D$). We had predicted a crossing between $D$ and $2D$; the observed crossings fall below
+1041: that band. The coefficients differ: 0.5 to 0.9 here and 1.3 to 1.8 on DEEP1M. These controls
+1063: \paragraph{Tabular data.} Covertype, KDD Cup~99 (the 10\,\% file) and Shuttle
+1070: A permutation with seed 1234 reserves 20{,}000 rows, whose second half forms the test set;
+1072: The participation ratio of their clusters is 3.5 to 5.0 (clusters of at least
+1073: 200 rows, $k = 256$). Nearest-centroid
+1074: assignment without revival leaves a median excess of at most 1.6\,\% of $k$ over Lloyd's
+1079: at $k = 1{,}024$ and $4{,}096$ the damage is carried by about ten test rows that lose their
+1080: centroid and account for 92 to 96\,\% of the test error with revival; at $k = 256$ Lloyd's
+1081: algorithm also has large errors on these rows, accounting for the $-85\,\%$ of the runs without revival. On Shuttle ten
+1082: rows dominate the test error of every method, and on KDD Cup~99 the damage is spread over the
+1084: is never above Lloyd by more than 0.05\,\%. On KDD
+1085: Cup~99 it is also 7 to 29\,\% below nearest-centroid assignment without revival, which the bias
+1101: \caption{Tabular data, $T = 2$, five seeds. Participation ratio $D$ of Lloyd's clusters with at
+1102: least 200 rows ($^\ast$with at least 20); starved clusters of \NC{} without revival in excess of
+1103: Lloyd's (\% of $k$); test error relative to Lloyd at 25 iterations (\%, medians of per-seed
+1138: Let $F(C) = \frac1n\sum_{i=1}^{n}\min_j \lVert x_i - c_j\rVert^2$ be the training error of a
+1163: $Q_a(C) = \frac1n\sum_i \lVert x_i - c_{a(i)}\rVert^2$, a convex quadratic in $C$. Since
+1202: \Bigl(\lVert x_i - c_{a_2(i)}\rVert^2 - \lVert x_i - c_j\rVert^2\Bigr) \;\ge\; 0
+1223: Let $C_0, C_1, \dots, C_r$ be codebooks such that each $C_{s+1}$ is obtained from $C_s$ either
+1228: \begin{enumerate}[label=(\alph*),leftmargin=*,itemsep=1pt,topsep=2pt]
+1236: By Lemma~\ref{lem:di} each step is a path from $C_s$ to $C_{s+1}$ inside the sublevel set at
+1272: The thresholds are $\theta = 10^{-7}, 10^{-6}, \dots, 10^{-3}$
+1275: $10^{-9}F$. A round is accepted only if its final loss is below its starting loss; otherwise
+1281: most 50 deletion candidates and searches among the 200 donors of largest gain. It moves the
+1297: Section~\ref{sec:sublevel}. We ran it in 3{,}113 cases: $k = 3$ with 600 points on 400 data
+1298: sets and $k = 5$ with 60 points on 60, started from Lloyd endpoints and from selected spurious
+1304: The bound is loose. Over the 630 chains that made at least one move, the exact
+1305: level at which start and end merge lay above the start by a median 14\,\% ($k=3$) and 20\,\%
+1306: ($k=5$) of the certified barrier, and the exact persistence of the spurious minima was a
+1307: median 6 to 7\,\% of its bound. A first test with $k = 3$ only had exercised the chain on 3 of
+1308: 40 data sets, too few, and was expanded to this one before the run at scale. The toy data
+1316: \caption{DEEP1M, $k = 16{,}384$, seeds 1--5; each method's final codebook after 20 further
+1320: $10^{-7}F(C_0)$, in which the term of one median row in \eqref{eq:delta} is 1.4 and the mean
+1321: error of one cluster, $F/k$, is 610. Depth: relative training-loss reduction from $C_0$ to the
+1323: moves. Aux.: relative error change from start to end on the 100{,}000 auxiliary rows; negative
+1394: (DEEP1M, $k = 16{,}384$, seven methods, five seeds). Every point lies below the line on which
+1395: the barrier would equal the depth, by a factor of at least 4.6. Diamonds: Hartigan endpoints,
+1402: \paragraph{Set-up.} Seven codebooks per seed, for seeds 1 to 5, from the runs of
+1403: Sections~\ref{sec:hk}--\ref{sec:others}: Lloyd's algorithm at 25 iterations, \NC{} without
+1404: revival, e-means, \HK{} without revival, Hartigan's exact algorithm at 25 passes, PISCES and
+1405: h-means. Each is first brought close to a Lloyd fixed point by 20 Lloyd iterations, and $C_0$
+1406: is the result. The run also processed the 35 codebooks as they were, without those
+1407: iterations. In all it comprises 735 rounds and 73{,}477 moves, the largest round moving
+1408: 4{,}705 centroids. Every assertion held and no round had to be undone.
+1412: from seed 1 after 20 further iterations, it agrees with a full double-precision assignment
+1413: on every row, and a repeated Lloyd step reproduces the loss to $10^{-13}F$, against a smallest
+1415: $6.5\times10^{-8}F$. Two scales help to read the numbers: the term of one median row in
+1416: \eqref{eq:delta} is $1.4\times10^{-7}F$, and the mean error of one cluster, $F/k$, is
+1417: $6.1\times10^{-5}F$.
+1419: \paragraph{The barriers are small.} Every certified path stays within $1.6\times10^{-4}F$
+1420: above its start, which is 2.6 times the mean error of one cluster (Table~\ref{tab:depth},
+1423: $9.3\times10^{-7}F$:
+1424: the terms of seven median rows, or 1.5\,\% of the mean error of one cluster. For comparison,
+1425: the training errors of the seven methods differ by 0.07 to 3.8\,\%.
+1427: \paragraph{What lies below.} The paths end 0.06 to 3.2\,\% below their starts. Lloyd
+1428: iterations alone, in the same number, gain at most 0.016\,\%, so those iterations do not
+1432: Lloyd's algorithm the path covers 89\,\% (83 to 92) of the distance to that of e-means. From
+1433: the codebook of \NC{} without revival, after about 5{,}000 moves, it ends 0.42\,\% below that
+1434: of e-means in training error and 0.21\,\% on the auxiliary rows. This last comparison is
+1437: auxiliary rows is lower at the endpoint of every path, by 0.025 to 2.3\,\%; monotonicity along
+1439: 20 Lloyd iterations give nearly the same depths once the Lloyd descent they had not yet made
+1447: the two nearest squared distances of a row is $5\times10^{-6}$, for a mean squared distance of
+1448: 0.36. With nonempty clusters, the exact cluster-mean codebook is a strict local minimum of $F$
+1453: $3\times10^{-14}F$ below $C_0$. Under this numerically supported identification,
+1455: and associated bar length below $9.4\times10^{-7}F$ in each
+1457: to codebooks 0.078 to 0.097\,\% lower, which is 13 to 16 times the mean error of one cluster.
+1458: The other codebooks have not been verified as minima: 50 to 674 rows change cluster at the
+1471: to cost at least three times that from Lloyd's. It costs 1.3 and 1.2 times as much. We had also expected the
+1472: cluster deleted by that move to be among the 1\,\% smallest. It is so in 8 of 35 codebooks,
+1474: holds 22 to 77 rows in the median, for a mean cluster size of 61: its low deletion cost reflects
+1481: to about $10^{-4}F$ at the threshold $\theta = 10^{-5}$, and for e-means, in three seeds of
+1482: five, to between $8\times10^{-6}$ and $7\times10^{-5}F$. At that threshold a round moves
+1493: certified loss increase. Each is joined, at a certified level between $6\times10^{-8}$ and
+1494: $1.6\times10^{-4}$ of the loss above it, to codebooks that are lower by amounts comparable to
+1530: \citep{aryan2026pisces,weiss2026revive}. In our reference DEEP1M runs, 87\,\% of the clusters
+1533: it: 8.7\,\% of the clusters still starve at the recipe's window. Across SIFT1M, DEEP1M and
+1534: SPACEV-1M, excess starvation follows the ordering of estimated effective dimension. This is
+1547: reach codebooks 0.6\,\% below Lloyd's endpoint. These small ceilings do not establish that the
+1555: certified barrier smaller than the term of two median rows, to codebooks 3\,\% lower.
+1568: \begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+1569: \item The three embedding data sets share one reference size ($n = 10^6$, $k = 16{,}384$).
+1573: SPACEV-1M are not those of the e-means paper. The evaluations concern quantisation of fixed
+1576: setting, e-means with published mass-based revival is 0.4\,\% below Lloyd at three epochs,
+1577: and \HK{} a further 0.3\,\% in training and 0.1\,\% in held-out error. The appeal of the
+1582: costs 20\,\% more per update than nearest-centroid assignment on the same code path; the
+1586: two executions of a seed differ by up to 0.013\,\% in training error and 0.27\,\% on the
+1587: 5{,}000 test rows. Comparisons of held-out error below 0.3\,\% are therefore interpreted
+1591: (31 to 44 on DEEP1M). This range combines estimates on different cluster subsets; it is
+1602: built. The certified barrier of about $10^{-4}F$ found for three methods may reflect the
+1621: $D$ to $2D$ on synthetic mixtures, expectations of little change where excess starvation
+1651: to 262{,}144 centroids, although the largest configuration retains a few starved centroids.
+1660: loss rises by at most $1.6\times10^{-4}$ of its initial value, with endpoint reductions
+1663: bars are shorter than $10^{-6}$ of the loss. These certificates establish the existence of
+1671: Cup~99 and Shuttle from the UCI repository \citep{kelly2023uci}. The scripts state where each
+1672: file comes from, and for the embedding sets they check SHA-256 values or the fingerprints

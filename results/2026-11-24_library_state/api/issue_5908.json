@@ -1,0 +1,88 @@
+{
+  "url": "https://api.github.com/repos/facebookresearch/faiss/issues/5908",
+  "repository_url": "https://api.github.com/repos/facebookresearch/faiss",
+  "labels_url": "https://api.github.com/repos/facebookresearch/faiss/issues/5908/labels{/name}",
+  "comments_url": "https://api.github.com/repos/facebookresearch/faiss/issues/5908/comments",
+  "events_url": "https://api.github.com/repos/facebookresearch/faiss/issues/5908/events",
+  "html_url": "https://github.com/facebookresearch/faiss/pull/5908",
+  "id": 6345092041,
+  "node_id": "PR_kwDOBNds_c8AAAABOlHiXw",
+  "number": 5908,
+  "title": "e-means: opt-in revival=\"auto\" / \"separation\" that keeps real small clusters (NumpyEmeans)",
+  "user": {
+    "login": "rzr1331",
+    "id": 17563124,
+    "node_id": "MDQ6VXNlcjE3NTYzMTI0",
+    "avatar_url": "https://avatars.githubusercontent.com/u/17563124?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/rzr1331",
+    "html_url": "https://github.com/rzr1331",
+    "followers_url": "https://api.github.com/users/rzr1331/followers",
+    "following_url": "https://api.github.com/users/rzr1331/following{/other_user}",
+    "gists_url": "https://api.github.com/users/rzr1331/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/rzr1331/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/rzr1331/subscriptions",
+    "organizations_url": "https://api.github.com/users/rzr1331/orgs",
+    "repos_url": "https://api.github.com/users/rzr1331/repos",
+    "events_url": "https://api.github.com/users/rzr1331/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/rzr1331/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+    {
+      "id": 534246448,
+      "node_id": "MDU6TGFiZWw1MzQyNDY0NDg=",
+      "url": "https://api.github.com/repos/facebookresearch/faiss/labels/CLA%20Signed",
+      "name": "CLA Signed",
+      "color": "009900",
+      "default": false,
+      "description": null,
+      "archived_at": null,
+      "archived_by": null
+    }
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-11-12T07:30:58Z",
+  "updated_at": "2026-11-17T05:36:22Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "NONE",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "active_lock_reason": null,
+  "draft": false,
+  "pull_request": {
+    "url": "https://api.github.com/repos/facebookresearch/faiss/pulls/5908",
+    "html_url": "https://github.com/facebookresearch/faiss/pull/5908",
+    "diff_url": "https://github.com/facebookresearch/faiss/pull/5908.diff",
+    "patch_url": "https://github.com/facebookresearch/faiss/pull/5908.patch",
+    "merged_at": null
+  },
+  "body": "## Summary\n\nAdds an opt-in `revival` argument to `NumpyEmeans` for data with few, real clusters of unequal\nsize (see #5907). The default, `\"mass\"`, is numerically unchanged.\n\nWith few clusters the mass threshold (0.1x the mean) is hundreds of rows, so a real small cluster\nstays below it and its centroid is overwritten.\n\n- `\"separation\"`: a low-mass centroid is revived only if its rows are not well separated (mean of\n  d2(second nearest) - d2(nearest) below the mean within-cluster squared distance). A centroid\n  with no row yet is revived only if another centroid is that close; otherwise it waits. Donors\n  are the clusters with the largest within-cluster error.\n- `\"auto\"`: applies the separation test only when the mass threshold is at least 10 rows (100 or\n  more rows per cluster) and keeps the mass rule otherwise.\n\n## Evidence\n\nTraining MSE against Lloyd from the same start, defaults. Code, per-seed records and limits:\nhttps://github.com/rzr1331/emeans-revival-proposal (its implementation is bit-identical to this\nbranch on 69 runs for each value).\n\n| | `\"mass\"` | `unused_threshold=0` | `\"separation\"` | `\"auto\"` |\n|---|---|---|---|---|\n| k-means++ starts, 63 synthetic runs: ended >= 1.2x Lloyd | 37 | 1 | 1 | 1 |\n| true-centre starts, 75 runs | 66 | 0 | 0 | 0 |\n| random rows, six clustered settings: MSE vs `\"mass\"` | — | +1% to +91% | -10% to -68% | -10% to -68% |\n| DEEP 1M, k=16384, CPU, 3 seeds: test MSE vs `\"mass\"` at 3 / 5 epochs | — | — | +0.15% / +0.14% | +0.00% / +0.02% |\n\nThe clustered settings were built to expose the mechanism. On DEEP 1M neither value improves on\nthe default, so both stay opt-in.\n\n## Cost and limits\n\n- Two nearest centroids per training row (also in `\"auto\"` when its test is off), a\n  nearest-centroid search for each centroid without a row at every revival check (up to k\n  searches early in a run), and six arrays of size k.\n- `NumpyEmeans` with Euclidean assignment only. Statistics must come from `accumulate`, and rows\n  are assumed shuffled. The other classes are untouched.\n- With scattered outliers the rule keeps centroids on isolated points (0.77x Lloyd against 0.69x\n  for `\"mass\"`).\n- The 10-row cutoff of `\"auto\"` is untested between the two regimes.\n\n## Tests\n\n- `tests/test_e_means.py`: 47 existing tests unchanged, 10 new.\n- Default path bit-identical to `main` (7767c63) on 69 runs, and on the same 69 with a fractional\n  budget.\n- `tests/torch_test_e_means*.py`: same result on `main` and this branch on CPU (89 passed, 90\n  skipped).\n- Not run: GPU tests and the internal test suite.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/facebookresearch/faiss/issues/5908/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/facebookresearch/faiss/issues/5908/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null
+}

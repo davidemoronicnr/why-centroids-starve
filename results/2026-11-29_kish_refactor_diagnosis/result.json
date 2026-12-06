@@ -1,0 +1,45 @@
+{
+ "error": null,
+ "runs": {
+  "H_norev_old_1": {
+   "train_mse": 0.4018571192012366,
+   "revivals": 0
+  },
+  "H_norev_old_2": {
+   "train_mse": 0.4018571192012366,
+   "revivals": 0
+  },
+  "H_norev_new_1": {
+   "train_mse": 0.4018571192012366,
+   "revivals": 0
+  },
+  "H_norev_new_2": {
+   "train_mse": 0.4018571192012366,
+   "revivals": 0
+  },
+  "H_rev_old_1": {
+   "train_mse": 0.4019015352491443,
+   "revivals": 4
+  },
+  "H_rev_old_2": {
+   "train_mse": 0.4019015352491443,
+   "revivals": 4
+  },
+  "H_rev_new_1": {
+   "train_mse": 0.4019015352491443,
+   "revivals": 4
+  },
+  "H_rev_new_2": {
+   "train_mse": 0.4019015352491443,
+   "revivals": 4
+  }
+ },
+ "H_norev_old_repeat_identical": true,
+ "H_norev_new_repeat_identical": true,
+ "H_norev_old_equals_new": true,
+ "H_norev_max_abs_old_new": 0.0,
+ "H_rev_old_repeat_identical": true,
+ "H_rev_new_repeat_identical": true,
+ "H_rev_old_equals_new": true,
+ "H_rev_max_abs_old_new": 0.0
+}

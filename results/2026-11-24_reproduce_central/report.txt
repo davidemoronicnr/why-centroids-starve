@@ -1,0 +1,20 @@
+Reproduction of seed 1 on NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB (faiss 1.16.0, torch 2.15.0+cu132)
+arm      measure    this run     laptop      diff     tol             A100      diff
+lloyd25  train      0.362114   0.362116  -0.0005%  0.002%   ok    0.362115  -0.0001%
+lloyd25  paper      0.389324   0.389297  +0.0071%   0.03%   ok    0.389334  -0.0026%
+lloyd25  aux        0.385540   0.385538  +0.0006%   0.01%   ok    0.385541  -0.0001%
+lloyd25  starved          72         72  +0.0000      5   ok          72  +0.0000
+L_norev  train      0.371397   0.371397  -0.0000%   0.11%   ok    0.371432  -0.0092%
+L_norev  paper      0.396794   0.396794  +0.0000%   0.25%   ok    0.396349  +0.1121%
+L_norev  aux        0.392391   0.392808* -0.1060%   0.17%   ok    0.392808  -0.1060%
+L_norev  starved        4630       4630  +0.0000    210   ok        4680 -50.0000
+H_norev  train      0.359519   0.359519  -0.0000%   0.04%   ok    0.359521  -0.0006%
+H_norev  paper      0.387806   0.387806  -0.0000%   0.51%   ok    0.387557  +0.0642%
+H_norev  aux        0.383519   0.383519  -0.0000%   0.17%   ok    0.383722  -0.0529%
+H_norev  starved           0          0  +0.0000     16   ok           0  +0.0000
+(* no laptop value: compared with the A100's run)
+C1 L_norev starves >= 25 %: HOLDS
+C2 H_norev starves < 0.1 %: HOLDS
+C3 H_norev train >= 0.6 % below lloyd25: HOLDS
+C4 L_norev train >= 2 % above lloyd25: HOLDS
+Numbers within tolerance of the laptop's runs: PASS; central claims: PASS

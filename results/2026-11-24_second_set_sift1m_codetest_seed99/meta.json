@@ -1,0 +1,37 @@
+{
+ "script": "at_scale/second_set.py",
+ "data": "sift1m",
+ "profile": "codetest",
+ "n": 250000,
+ "k": 4096,
+ "T": 3,
+ "seeds": [
+  99
+ ],
+ "arms": [
+  "lloyd25",
+  "L_rev",
+  "L_norev",
+  "H_norev",
+  "H_rev"
+ ],
+ "n_heldout": 100000,
+ "centroids_folder": "centroids/2026-11-24_second_set_sift1m_codetest_seed99",
+ "started": "2026-11-24T17:02:45",
+ "host": "laptop",
+ "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB",
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "faiss": "1.16.0",
+  "torch": "2.15.0+cu132",
+  "torch_cuda": "13.2",
+  "triton": "3.9.0"
+ },
+ "git_commit": "a3a8a30",
+ "git_dirty": false,
+ "data_check": {
+  "base": true,
+  "learn": true
+ }
+}

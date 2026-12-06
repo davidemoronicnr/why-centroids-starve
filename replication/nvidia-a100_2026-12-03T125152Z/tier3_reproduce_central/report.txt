@@ -1,0 +1,20 @@
+Reproduction of seed 1 on NVIDIA A100-SXM4-40GB, 39.49 GiB (faiss 1.16.0, torch 2.15.0+cu132)
+arm      measure    this run     laptop      diff     tol             A100      diff
+lloyd25  train      0.362100   0.362116  -0.0045%  0.002%  OUT    0.362115  -0.0040%
+lloyd25  paper      0.389324   0.389297  +0.0072%   0.03%   ok    0.389334  -0.0025%
+lloyd25  aux        0.385537   0.385538  -0.0003%   0.01%   ok    0.385541  -0.0011%
+lloyd25  starved          72         72  +0.0000      5   ok          72  +0.0000
+L_norev  train      0.371432   0.371397  +0.0092%   0.11%   ok    0.371432  -0.0000%
+L_norev  paper      0.396348   0.396794  -0.1122%   0.25%   ok    0.396349  -0.0002%
+L_norev  aux        0.392807   0.392808* -0.0000%   0.17%   ok    0.392808  -0.0000%
+L_norev  starved        4680       4630 +50.0000    210   ok        4680  +0.0000
+H_norev  train      0.359520   0.359519  +0.0005%   0.04%   ok    0.359521  -0.0002%
+H_norev  paper      0.387623   0.387806  -0.0473%   0.51%   ok    0.387557  +0.0169%
+H_norev  aux        0.383764   0.383519  +0.0639%   0.17%   ok    0.383722  +0.0109%
+H_norev  starved           0          0  +0.0000     16   ok           0  +0.0000
+(* no laptop value: compared with the A100's run)
+C1 L_norev starves >= 25 %: HOLDS
+C2 H_norev starves < 0.1 %: HOLDS
+C3 H_norev train >= 0.6 % below lloyd25: HOLDS
+C4 L_norev train >= 2 % above lloyd25: HOLDS
+Numbers within tolerance of the laptop's runs: FAIL; central claims: PASS

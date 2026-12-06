@@ -1,0 +1,5129 @@
+{
+ "label": "laptop-clean",
+ "utc": "2026-12-05T134708Z",
+ "environment": {
+  "os": "Linux 6.18.58.1-microsoft-standard-WSL2",
+  "machine": "x86_64",
+  "wsl": true,
+  "python": "3.12.3",
+  "cpu": "11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz",
+  "cpu_count": 8,
+  "packages": {
+   "numpy": null,
+   "scipy": null,
+   "torch": null,
+   "faiss": null,
+   "triton": null,
+   "pytest": null
+  },
+  "gpu": null,
+  "nvidia_driver": "621.14"
+ },
+ "tiers": {
+  "0": {
+   "status": "PASS",
+   "reason": null,
+   "info": {
+    "snapshot_of": "main_b1e3f9de.tex",
+    "snapshot_sha256": "b1e3f9deafa932c039cdcc6fd1ba96237e262126e76316c2315732a4c5e13bda"
+   },
+   "mismatches": [],
+   "abstract": [
+    {
+     "phrase": "Without revival, 13.6, 28.7 and 36.5\\%",
+     "in_abstract": true,
+     "printed": "13.6",
+     "recomputed": 13.6475,
+     "status": "MATCH",
+     "source": "Table 4, NC without revival, starved (SIFT1M): 13.6475 % rounds to 13.6"
+    },
+    {
+     "phrase": "Without revival, 13.6, 28.7 and 36.5\\%",
+     "in_abstract": true,
+     "printed": "28.7",
+     "recomputed": 28.6804,
+     "status": "MATCH",
+     "source": "Table 4, NC without revival, starved (DEEP1M): 28.6804 % rounds to 28.7"
+    },
+    {
+     "phrase": "Without revival, 13.6, 28.7 and 36.5\\%",
+     "in_abstract": true,
+     "printed": "36.5",
+     "recomputed": 36.4624,
+     "status": "MATCH",
+     "source": "Table 4, NC without revival, starved (SPACEV-1M): 36.4624 % rounds to 36.5"
+    },
+    {
+     "phrase": "versus under 0.5\\% for Lloyd",
+     "in_abstract": true,
+     "printed": "0.5",
+     "recomputed": 0.4395,
+     "status": "MATCH",
+     "source": "Table 4, Lloyd starved, largest 0.439 %"
+    },
+    {
+     "phrase": "losses are 0.3--0.4\\% lower in training",
+     "in_abstract": true,
+     "printed": "0.3--0.4",
+     "recomputed": [
+      0.3,
+      0.3,
+      0.4
+     ],
+     "status": "MATCH",
+     "source": "Table 4, HK vs e-means, train: [-0.324, -0.329, -0.396]"
+    },
+    {
+     "phrase": "0.1--0.2\\% on held-out data",
+     "in_abstract": true,
+     "printed": "0.1--0.2",
+     "recomputed": [
+      0.1,
+      0.2,
+      0.2
+     ],
+     "status": "MATCH",
+     "source": "Table 4, HK vs e-means, held-out: [-0.155, -0.133, -0.178]"
+    },
+    {
+     "phrase": "Gains persist on DEEP with 65,536 and 262,144 centroids",
+     "in_abstract": true,
+     "printed": "65,536; 262,144",
+     "recomputed": [
+      65536,
+      262144
+     ],
+     "status": "MATCH",
+     "source": "Table 3: HK below e-means in train and aux at both sizes"
+    },
+    {
+     "phrase": "0.06--3.2\\% lower",
+     "in_abstract": true,
+     "printed": "0.06--3.2",
+     "recomputed": [
+      0.0642,
+      3.1585
+     ],
+     "status": "MATCH",
+     "source": "Table 9, depth, smallest and largest median"
+    },
+    {
+     "phrase": "rising at most $1.6\\times10^{-4}$",
+     "in_abstract": true,
+     "printed": "1.6e-4",
+     "recomputed": 0.00015671842314285178,
+     "status": "MATCH",
+     "source": "Table 9, barrier, largest over methods and seeds"
+    },
+    {
+     "phrase": "persistence bound below $10^{-6}$",
+     "in_abstract": true,
+     "printed": "1e-6",
+     "recomputed": 9.342886253088835e-07,
+     "status": "MATCH",
+     "source": "Table 9, Hartigan 25, largest barrier; the fixed-point check of Section 5.4 is results/2026-11-24_lcert_fixed_point"
+    },
+    {
+     "phrase": "codebooks from seven methods",
+     "in_abstract": true,
+     "printed": "7",
+     "recomputed": 7,
+     "status": "MATCH",
+     "source": "Table 9 rows"
+    },
+    {
+     "phrase": "in under three passes",
+     "in_abstract": true,
+     "printed": "under three passes",
+     "recomputed": null,
+     "status": "NOT CHECKED",
+     "source": "quoted from the e-means paper (Bessa et al., both versions), not a result of this work"
+    }
+   ],
+   "near_boundary": [
+    {
+     "table": "tab:main",
+     "row": 3,
+     "col": 5,
+     "tex": "$+4.48$",
+     "printed": [
+      "+4.48"
+     ],
+     "recomputed": [
+      4.4756693924006274
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:main",
+     "row": 3,
+     "col": 6,
+     "tex": "$+3.11$",
+     "printed": [
+      "+3.11"
+     ],
+     "recomputed": [
+      3.1146198188194973
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:main",
+     "row": 4,
+     "col": 6,
+     "tex": "$+0.19$",
+     "printed": [
+      "+0.19"
+     ],
+     "recomputed": [
+      0.18540966588176389
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:main",
+     "row": 5,
+     "col": 5,
+     "tex": "$+0.25^\\dagger$",
+     "printed": [
+      "+0.25"
+     ],
+     "recomputed": [
+      0.2543700095859469
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:main",
+     "row": 6,
+     "col": 4,
+     "tex": "14",
+     "printed": [
+      "14"
+     ],
+     "recomputed": [
+      13.5
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:main",
+     "row": 7,
+     "col": 6,
+     "tex": "$-0.51$",
+     "printed": [
+      "-0.51"
+     ],
+     "recomputed": [
+      -0.5142563285433721
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:2x2",
+     "row": 0,
+     "col": 2,
+     "tex": "$-0.39$ / $-0.42$",
+     "printed": [
+      "-0.39",
+      "-0.42"
+     ],
+     "recomputed": [
+      -0.39443243384887916,
+      -0.42125933067591603
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:2x2",
+     "row": 1,
+     "col": 4,
+     "tex": "$+2.13$ / $+1.58$",
+     "printed": [
+      "+2.13",
+      "+1.58"
+     ],
+     "recomputed": [
+      2.125399669277228,
+      1.5787886233313397
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:2x2",
+     "row": 2,
+     "col": 2,
+     "tex": "$+0.38$ / $+0.13$",
+     "printed": [
+      "+0.38",
+      "+0.13"
+     ],
+     "recomputed": [
+      0.3756177722054055,
+      0.1257697482664133
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:2x2",
+     "row": 2,
+     "col": 4,
+     "tex": "$+0.14$ / $+0.03$",
+     "printed": [
+      "+0.14",
+      "+0.03"
+     ],
+     "recomputed": [
+      0.13644802780534704,
+      0.03438244273368252
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:2x2",
+     "row": 3,
+     "col": 2,
+     "tex": "$+0.43$ / $+0.19$",
+     "printed": [
+      "+0.43",
+      "+0.19"
+     ],
+     "recomputed": [
+      0.43446593538594147,
+      0.1851344585092729
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:2x2",
+     "row": 4,
+     "col": 4,
+     "tex": "$+1.06$ / $+0.48$",
+     "printed": [
+      "+1.06",
+      "+0.48"
+     ],
+     "recomputed": [
+      1.0645046489849541,
+      0.4796367960724801
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:2x2",
+     "row": 6,
+     "col": 2,
+     "tex": "$-0.72$ / $-0.61$",
+     "printed": [
+      "-0.72",
+      "-0.61"
+     ],
+     "recomputed": [
+      -0.71569649526112,
+      -0.6082293917512915
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:2x2",
+     "row": 6,
+     "col": 4,
+     "tex": "$-1.28$ / $-0.65$",
+     "printed": [
+      "-1.28",
+      "-0.65"
+     ],
+     "recomputed": [
+      -1.2752498323586825,
+      -0.6496924550669636
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:scale",
+     "row": 0,
+     "col": 6,
+     "tex": "$-0.133$ ($-0.178$, $-0.027$)",
+     "printed": [
+      "-0.133",
+      "-0.178",
+      "-0.027"
+     ],
+     "recomputed": [
+      -0.13323473362281124,
+      -0.1784960000459579,
+      -0.026690433706078043
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:scale",
+     "row": 1,
+     "col": 2,
+     "tex": "30.09",
+     "printed": [
+      "30.09"
+     ],
+     "recomputed": [
+      30.08575439453125
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:scale",
+     "row": 2,
+     "col": 5,
+     "tex": "$-0.404$ ($-0.404$, $-0.402$)",
+     "printed": [
+      "-0.404",
+      "-0.404",
+      "-0.402"
+     ],
+     "recomputed": [
+      -0.4040578584479704,
+      -0.40417055903551047,
+      -0.40152823526964365
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:sets",
+     "row": 2,
+     "col": 3,
+     "tex": "0.38",
+     "printed": [
+      "0.38"
+     ],
+     "recomputed": [
+      0.384521484375
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:sets",
+     "row": 2,
+     "col": 8,
+     "tex": "$-0.307$",
+     "printed": [
+      "-0.307"
+     ],
+     "recomputed": [
+      -0.3074152452238854
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:sets",
+     "row": 2,
+     "col": 10,
+     "tex": "$-0.178$",
+     "printed": [
+      "-0.178"
+     ],
+     "recomputed": [
+      -0.17756554894329257
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:decompose",
+     "row": 0,
+     "col": 3,
+     "tex": "25.42",
+     "printed": [
+      "25.42"
+     ],
+     "recomputed": [
+      25.4150390625
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:decompose",
+     "row": 1,
+     "col": 3,
+     "tex": "0.12",
+     "printed": [
+      "0.12"
+     ],
+     "recomputed": [
+      0.115966796875
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:decompose",
+     "row": 3,
+     "col": 3,
+     "tex": "25.42",
+     "printed": [
+      "25.42"
+     ],
+     "recomputed": [
+      25.4150390625
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:decompose",
+     "row": 4,
+     "col": 3,
+     "tex": "25.42",
+     "printed": [
+      "25.42"
+     ],
+     "recomputed": [
+      25.4150390625
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:decompose",
+     "row": 5,
+     "col": 6,
+     "tex": "$+0.04$",
+     "printed": [
+      "+0.04"
+     ],
+     "recomputed": [
+      0.044480994268480956
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:others",
+     "row": 1,
+     "col": 3,
+     "tex": "$-0.72$",
+     "printed": [
+      "-0.72"
+     ],
+     "recomputed": [
+      -0.7247859142181512
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:others",
+     "row": 2,
+     "col": 2,
+     "tex": "$-0.86$",
+     "printed": [
+      "-0.86"
+     ],
+     "recomputed": [
+      -0.8641669440695998
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:others",
+     "row": 3,
+     "col": 3,
+     "tex": "$-0.71$",
+     "printed": [
+      "-0.71"
+     ],
+     "recomputed": [
+      -0.714809824593976
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:others",
+     "row": 3,
+     "col": 4,
+     "tex": "$-0.68$",
+     "printed": [
+      "-0.68"
+     ],
+     "recomputed": [
+      -0.6840341541547557
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:others",
+     "row": 4,
+     "col": 3,
+     "tex": "$-0.51$",
+     "printed": [
+      "-0.51"
+     ],
+     "recomputed": [
+      -0.5142677158941011
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 1,
+     "col": 1,
+     "tex": "0.20",
+     "printed": [
+      "0.20"
+     ],
+     "recomputed": [
+      0.1953125
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 1,
+     "col": 2,
+     "tex": "0.20",
+     "printed": [
+      "0.20"
+     ],
+     "recomputed": [
+      0.1953125
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:lowd",
+     "row": 2,
+     "col": 3,
+     "tex": "$-0.24$",
+     "printed": [
+      "-0.24"
+     ],
+     "recomputed": [
+      -0.244140625
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:depth",
+     "row": 0,
+     "col": 2,
+     "tex": "0.93",
+     "printed": [
+      "0.93"
+     ],
+     "recomputed": [
+      0.9256453507210856
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:depth",
+     "row": 0,
+     "col": 4,
+     "tex": "0.93 (2.2)",
+     "printed": [
+      "0.93",
+      "2.2"
+     ],
+     "recomputed": [
+      0.9256453518635789,
+      2.234902803402884
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:depth",
+     "row": 1,
+     "col": 5,
+     "tex": "0.60 (0.58--0.63)",
+     "printed": [
+      "0.60",
+      "0.58",
+      "0.63"
+     ],
+     "recomputed": [
+      0.603823554837276,
+      0.5759779747109659,
+      0.6315995074331902
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:depth",
+     "row": 3,
+     "col": 6,
+     "tex": "0.002",
+     "printed": [
+      "0.002"
+     ],
+     "recomputed": [
+      0.0015331363555636222
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:depth",
+     "row": 4,
+     "col": 5,
+     "tex": "0.11 (0.10--0.11)",
+     "printed": [
+      "0.11",
+      "0.10",
+      "0.11"
+     ],
+     "recomputed": [
+      0.1090723713403017,
+      0.10291146646857453,
+      0.11458583488188025
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:depth",
+     "row": 5,
+     "col": 5,
+     "tex": "0.064 (0.061--0.073)",
+     "printed": [
+      "0.064",
+      "0.061",
+      "0.073"
+     ],
+     "recomputed": [
+      0.06424549861905758,
+      0.060652507253141676,
+      0.07341755551279971
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    }
+   ],
+   "not_recomputed": [
+    {
+     "table": "tab:main",
+     "row": 0,
+     "col": 0,
+     "tex": "Lloyd, 25 iterations"
+    },
+    {
+     "table": "tab:sets",
+     "row": 0,
+     "col": 0,
+     "tex": "SIFT1M"
+    },
+    {
+     "table": "tab:sets",
+     "row": 1,
+     "col": 0,
+     "tex": "DEEP1M"
+    },
+    {
+     "table": "tab:sets",
+     "row": 2,
+     "col": 0,
+     "tex": "SPACEV-1M"
+    },
+    {
+     "table": "tab:decompose",
+     "row": 3,
+     "col": 1,
+     "tex": "from epoch 2"
+    },
+    {
+     "table": "tab:decompose",
+     "row": 4,
+     "col": 1,
+     "tex": "from epoch 2"
+    },
+    {
+     "table": "tab:decompose",
+     "row": 5,
+     "col": 1,
+     "tex": "updates 1--5"
+    },
+    {
+     "table": "tab:decompose",
+     "row": 6,
+     "col": 1,
+     "tex": "updates 1--16"
+    },
+    {
+     "table": "tab:decompose",
+     "row": 7,
+     "col": 0,
+     "tex": "Hartigan, exact, 3 passes"
+    },
+    {
+     "table": "tab:decompose",
+     "row": 8,
+     "col": 0,
+     "tex": "Hartigan, exact, 25 passes"
+    },
+    {
+     "table": "tab:others",
+     "row": 0,
+     "col": 0,
+     "tex": "e-means, release 1.16.0 \\citep{bessa2026emeans}"
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 0,
+     "col": 0,
+     "tex": "2, 4, 8"
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 1,
+     "col": 0,
+     "tex": "16"
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 2,
+     "col": 0,
+     "tex": "32"
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 3,
+     "col": 0,
+     "tex": "64"
+    },
+    {
+     "table": "tab:lowd",
+     "row": 3,
+     "col": 0,
+     "tex": "KDD Cup 99"
+    },
+    {
+     "table": "tab:lowd",
+     "row": 4,
+     "col": 0,
+     "tex": "KDD Cup 99"
+    },
+    {
+     "table": "tab:lowd",
+     "row": 5,
+     "col": 0,
+     "tex": "KDD Cup 99"
+    },
+    {
+     "table": "tab:depth",
+     "row": 1,
+     "col": 0,
+     "tex": "Lloyd, 25 iterations"
+    },
+    {
+     "table": "tab:depth",
+     "row": 6,
+     "col": 0,
+     "tex": "Hartigan, 25 passes"
+    }
+   ],
+   "quoted_cells_not_checked": {},
+   "derived": [
+    {
+     "script": "verify/derived/derived_numbers.py",
+     "identical": true,
+     "returncode": 0,
+     "stderr": ""
+    },
+    {
+     "script": "verify/derived/derived_pairs.py",
+     "identical": true,
+     "returncode": 0,
+     "stderr": ""
+    }
+   ],
+   "cells": [
+    {
+     "table": "tab:main",
+     "row": 0,
+     "col": 3,
+     "tex": "0.45",
+     "printed": [
+      "0.45"
+     ],
+     "recomputed": [
+      0.4486083984375
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 0,
+     "col": 5,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 0,
+     "col": 6,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 1,
+     "col": 3,
+     "tex": "0.00",
+     "printed": [
+      "0.00"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 1,
+     "col": 4,
+     "tex": "6{,}877",
+     "printed": [
+      "6877"
+     ],
+     "recomputed": [
+      6877.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 1,
+     "col": 5,
+     "tex": "$-0.38$",
+     "printed": [
+      "-0.38"
+     ],
+     "recomputed": [
+      -0.38389670224514005
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 1,
+     "col": 6,
+     "tex": "$-0.36$",
+     "printed": [
+      "-0.36"
+     ],
+     "recomputed": [
+      -0.3598791828120007
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 2,
+     "col": 3,
+     "tex": "28.66",
+     "printed": [
+      "28.66"
+     ],
+     "recomputed": [
+      28.6590576171875
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 2,
+     "col": 4,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 2,
+     "col": 5,
+     "tex": "$+2.61$",
+     "printed": [
+      "+2.61"
+     ],
+     "recomputed": [
+      2.6114283543043904
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 2,
+     "col": 6,
+     "tex": "$+1.83$",
+     "printed": [
+      "+1.83"
+     ],
+     "recomputed": [
+      1.826857447763075
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 3,
+     "col": 3,
+     "tex": "31.24",
+     "printed": [
+      "31.24"
+     ],
+     "recomputed": [
+      31.23779296875
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 3,
+     "col": 4,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 3,
+     "col": 5,
+     "tex": "$+4.48$",
+     "printed": [
+      "+4.48"
+     ],
+     "recomputed": [
+      4.4756693924006274
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:main",
+     "row": 3,
+     "col": 6,
+     "tex": "$+3.11$",
+     "printed": [
+      "+3.11"
+     ],
+     "recomputed": [
+      3.1146198188194973
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:main",
+     "row": 4,
+     "col": 3,
+     "tex": "0.45",
+     "printed": [
+      "0.45"
+     ],
+     "recomputed": [
+      0.4486083984375
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 4,
+     "col": 4,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 4,
+     "col": 5,
+     "tex": "$+0.43$",
+     "printed": [
+      "+0.43"
+     ],
+     "recomputed": [
+      0.43126204581650507
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 4,
+     "col": 6,
+     "tex": "$+0.19$",
+     "printed": [
+      "+0.19"
+     ],
+     "recomputed": [
+      0.18540966588176389
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:main",
+     "row": 5,
+     "col": 3,
+     "tex": "8.67",
+     "printed": [
+      "8.67"
+     ],
+     "recomputed": [
+      8.6669921875
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 5,
+     "col": 4,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 5,
+     "col": 5,
+     "tex": "$+0.25^\\dagger$",
+     "printed": [
+      "+0.25"
+     ],
+     "recomputed": [
+      0.2543700095859469
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:main",
+     "row": 5,
+     "col": 6,
+     "tex": "$+0.23^\\dagger$",
+     "printed": [
+      "+0.23"
+     ],
+     "recomputed": [
+      0.22773152464463653
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 6,
+     "col": 3,
+     "tex": "0.00",
+     "printed": [
+      "0.00"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 6,
+     "col": 4,
+     "tex": "14",
+     "printed": [
+      "14"
+     ],
+     "recomputed": [
+      13.5
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:main",
+     "row": 6,
+     "col": 5,
+     "tex": "$-0.71$",
+     "printed": [
+      "-0.71"
+     ],
+     "recomputed": [
+      -0.7125001616865745
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 6,
+     "col": 6,
+     "tex": "$-0.53$",
+     "printed": [
+      "-0.53"
+     ],
+     "recomputed": [
+      -0.5262102072319474
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 7,
+     "col": 3,
+     "tex": "0.00",
+     "printed": [
+      "0.00"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 7,
+     "col": 4,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 7,
+     "col": 5,
+     "tex": "$-0.71$",
+     "printed": [
+      "-0.71"
+     ],
+     "recomputed": [
+      -0.7117501411879668
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:main",
+     "row": 7,
+     "col": 6,
+     "tex": "$-0.51$",
+     "printed": [
+      "-0.51"
+     ],
+     "recomputed": [
+      -0.5142563285433721
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:2x2",
+     "row": 0,
+     "col": 2,
+     "tex": "$-0.39$ / $-0.42$",
+     "printed": [
+      "-0.39",
+      "-0.42"
+     ],
+     "recomputed": [
+      -0.39443243384887916,
+      -0.42125933067591603
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:2x2",
+     "row": 0,
+     "col": 3,
+     "tex": "6{,}875",
+     "printed": [
+      "6875"
+     ],
+     "recomputed": [
+      6875.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:2x2",
+     "row": 0,
+     "col": 4,
+     "tex": "$-1.03$ / $-0.74$",
+     "printed": [
+      "-1.03",
+      "-0.74"
+     ],
+     "recomputed": [
+      -1.0265488092398134,
+      -0.7380635446372796
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:2x2",
+     "row": 0,
+     "col": 5,
+     "tex": "7{,}492",
+     "printed": [
+      "7492"
+     ],
+     "recomputed": [
+      7492.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:2x2",
+     "row": 1,
+     "col": 2,
+     "tex": "$+2.62$ / $+1.78$",
+     "printed": [
+      "+2.62",
+      "+1.78"
+     ],
+     "recomputed": [
+      2.6188286135868877,
+      1.7834896258786648
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:2x2",
+     "row": 1,
+     "col": 3,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:2x2",
+     "row": 1,
+     "col": 4,
+     "tex": "$+2.13$ / $+1.58$",
+     "printed": [
+      "+2.13",
+      "+1.58"
+     ],
+     "recomputed": [
+      2.125399669277228,
+      1.5787886233313397
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:2x2",
+     "row": 1,
+     "col": 5,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:2x2",
+     "row": 2,
+     "col": 2,
+     "tex": "$+0.38$ / $+0.13$",
+     "printed": [
+      "+0.38",
+      "+0.13"
+     ],
+     "recomputed": [
+      0.3756177722054055,
+      0.1257697482664133
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:2x2",
+     "row": 2,
+     "col": 3,
+     "tex": "188",
+     "printed": [
+      "188"
+     ],
+     "recomputed": [
+      188.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:2x2",
+     "row": 2,
+     "col": 4,
+     "tex": "$+0.14$ / $+0.03$",
+     "printed": [
+      "+0.14",
+      "+0.03"
+     ],
+     "recomputed": [
+      0.13644802780534704,
+      0.03438244273368252
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:2x2",
+     "row": 2,
+     "col": 5,
+     "tex": "188",
+     "printed": [
+      "188"
+     ],
+     "recomputed": [
+      188.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:2x2",
+     "row": 3,
+     "col": 2,
+     "tex": "$+0.43$ / $+0.19$",
+     "printed": [
+      "+0.43",
+      "+0.19"
+     ],
+     "recomputed": [
+      0.43446593538594147,
+      0.1851344585092729
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:2x2",
+     "row": 3,
+     "col": 3,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:2x2",
+     "row": 3,
+     "col": 4,
+     "tex": "$+0.20$ / $+0.11$",
+     "printed": [
+      "+0.20",
+      "+0.11"
+     ],
+     "recomputed": [
+      0.20300961939929696,
+      0.10892637730792742
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:2x2",
+     "row": 3,
+     "col": 5,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:2x2",
+     "row": 4,
+     "col": 2,
+     "tex": "$+1.75$ / $+1.02$",
+     "printed": [
+      "+1.75",
+      "+1.02"
+     ],
+     "recomputed": [
+      1.7520115145163606,
+      1.018460817979716
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:2x2",
+     "row": 4,
+     "col": 3,
+     "tex": "7{,}436",
+     "printed": [
+      "7436"
+     ],
+     "recomputed": [
+      7436.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:2x2",
+     "row": 4,
+     "col": 4,
+     "tex": "$+1.06$ / $+0.48$",
+     "printed": [
+      "+1.06",
+      "+0.48"
+     ],
+     "recomputed": [
+      1.0645046489849541,
+      0.4796367960724801
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:2x2",
+     "row": 4,
+     "col": 5,
+     "tex": "8{,}417",
+     "printed": [
+      "8417"
+     ],
+     "recomputed": [
+      8417.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:2x2",
+     "row": 5,
+     "col": 2,
+     "tex": "$-0.47$ / $-0.45$",
+     "printed": [
+      "-0.47",
+      "-0.45"
+     ],
+     "recomputed": [
+      -0.4681668105016912,
+      -0.4475598936219738
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:2x2",
+     "row": 5,
+     "col": 3,
+     "tex": "2{,}466",
+     "printed": [
+      "2466"
+     ],
+     "recomputed": [
+      2466.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:2x2",
+     "row": 5,
+     "col": 4,
+     "tex": "$-1.07$ / $-0.65$",
+     "printed": [
+      "-1.07",
+      "-0.65"
+     ],
+     "recomputed": [
+      -1.0663616259308117,
+      -0.6523925788448515
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:2x2",
+     "row": 5,
+     "col": 5,
+     "tex": "3{,}148",
+     "printed": [
+      "3148"
+     ],
+     "recomputed": [
+      3148.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:2x2",
+     "row": 6,
+     "col": 2,
+     "tex": "$-0.72$ / $-0.61$",
+     "printed": [
+      "-0.72",
+      "-0.61"
+     ],
+     "recomputed": [
+      -0.71569649526112,
+      -0.6082293917512915
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:2x2",
+     "row": 6,
+     "col": 3,
+     "tex": "13",
+     "printed": [
+      "13"
+     ],
+     "recomputed": [
+      13.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:2x2",
+     "row": 6,
+     "col": 4,
+     "tex": "$-1.28$ / $-0.65$",
+     "printed": [
+      "-1.28",
+      "-0.65"
+     ],
+     "recomputed": [
+      -1.2752498323586825,
+      -0.6496924550669636
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:2x2",
+     "row": 6,
+     "col": 5,
+     "tex": "11",
+     "printed": [
+      "11"
+     ],
+     "recomputed": [
+      11.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:scale",
+     "row": 0,
+     "col": 0,
+     "tex": "16{,}384",
+     "printed": [
+      "16384"
+     ],
+     "recomputed": [
+      16384.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:scale",
+     "row": 0,
+     "col": 1,
+     "tex": "1{,}000{,}000",
+     "printed": [
+      "1000000"
+     ],
+     "recomputed": [
+      1000000.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:scale",
+     "row": 0,
+     "col": 2,
+     "tex": "28.68",
+     "printed": [
+      "28.68"
+     ],
+     "recomputed": [
+      28.680419921875
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:scale",
+     "row": 0,
+     "col": 3,
+     "tex": "0.000",
+     "printed": [
+      "0.000"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:scale",
+     "row": 0,
+     "col": 4,
+     "tex": "$-0.387$",
+     "printed": [
+      "-0.387"
+     ],
+     "recomputed": [
+      -0.3871195673020189
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:scale",
+     "row": 0,
+     "col": 5,
+     "tex": "$-0.329$ ($-0.335$, $-0.321$)",
+     "printed": [
+      "-0.329",
+      "-0.335",
+      "-0.321"
+     ],
+     "recomputed": [
+      -0.3287302273277115,
+      -0.33511417290591483,
+      -0.32069482092317303
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:scale",
+     "row": 0,
+     "col": 6,
+     "tex": "$-0.133$ ($-0.178$, $-0.027$)",
+     "printed": [
+      "-0.133",
+      "-0.178",
+      "-0.027"
+     ],
+     "recomputed": [
+      -0.13323473362281124,
+      -0.1784960000459579,
+      -0.026690433706078043
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:scale",
+     "row": 1,
+     "col": 0,
+     "tex": "65{,}536",
+     "printed": [
+      "65536"
+     ],
+     "recomputed": [
+      65536.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:scale",
+     "row": 1,
+     "col": 1,
+     "tex": "3{,}997{,}696",
+     "printed": [
+      "3997696"
+     ],
+     "recomputed": [
+      3997696.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:scale",
+     "row": 1,
+     "col": 2,
+     "tex": "30.09",
+     "printed": [
+      "30.09"
+     ],
+     "recomputed": [
+      30.08575439453125
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:scale",
+     "row": 1,
+     "col": 3,
+     "tex": "0.000",
+     "printed": [
+      "0.000"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:scale",
+     "row": 1,
+     "col": 4,
+     "tex": "$-0.393$",
+     "printed": [
+      "-0.393"
+     ],
+     "recomputed": [
+      -0.39324296620401045
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:scale",
+     "row": 1,
+     "col": 5,
+     "tex": "$-0.360$ ($-0.375$, $-0.354$)",
+     "printed": [
+      "-0.360",
+      "-0.375",
+      "-0.354"
+     ],
+     "recomputed": [
+      -0.36006841034578185,
+      -0.37479581001186313,
+      -0.35409358935862834
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:scale",
+     "row": 1,
+     "col": 6,
+     "tex": "$-0.107$ ($-0.180$, $-0.092$)",
+     "printed": [
+      "-0.107",
+      "-0.180",
+      "-0.092"
+     ],
+     "recomputed": [
+      -0.10729883946729579,
+      -0.1797855340446075,
+      -0.09162480205996415
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:scale",
+     "row": 2,
+     "col": 0,
+     "tex": "262{,}144",
+     "printed": [
+      "262144"
+     ],
+     "recomputed": [
+      262144.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:scale",
+     "row": 2,
+     "col": 1,
+     "tex": "15{,}990{,}784",
+     "printed": [
+      "15990784"
+     ],
+     "recomputed": [
+      15990784.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:scale",
+     "row": 2,
+     "col": 2,
+     "tex": "30.95",
+     "printed": [
+      "30.95"
+     ],
+     "recomputed": [
+      30.948638916015625
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:scale",
+     "row": 2,
+     "col": 3,
+     "tex": "0.001",
+     "printed": [
+      "0.001"
+     ],
+     "recomputed": [
+      0.000762939453125
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:scale",
+     "row": 2,
+     "col": 4,
+     "tex": "$-0.389$",
+     "printed": [
+      "-0.389"
+     ],
+     "recomputed": [
+      -0.3891373821500732
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:scale",
+     "row": 2,
+     "col": 5,
+     "tex": "$-0.404$ ($-0.404$, $-0.402$)",
+     "printed": [
+      "-0.404",
+      "-0.404",
+      "-0.402"
+     ],
+     "recomputed": [
+      -0.4040578584479704,
+      -0.40417055903551047,
+      -0.40152823526964365
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:scale",
+     "row": 2,
+     "col": 6,
+     "tex": "$-0.123$ ($-0.175$, $-0.081$)",
+     "printed": [
+      "-0.123",
+      "-0.175",
+      "-0.081"
+     ],
+     "recomputed": [
+      -0.12278594583371438,
+      -0.17508029627740784,
+      -0.08124820784730646
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 0,
+     "col": 1,
+     "tex": "128",
+     "printed": [
+      "128"
+     ],
+     "recomputed": [
+      128.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 0,
+     "col": 2,
+     "tex": "23--31",
+     "printed": [
+      "23",
+      "31"
+     ],
+     "recomputed": [
+      23.38148986499195,
+      30.879723680623698
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 0,
+     "col": 3,
+     "tex": "0.28",
+     "printed": [
+      "0.28"
+     ],
+     "recomputed": [
+      0.28076171875
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 0,
+     "col": 4,
+     "tex": "13.65",
+     "printed": [
+      "13.65"
+     ],
+     "recomputed": [
+      13.6474609375
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 0,
+     "col": 5,
+     "tex": "0.00",
+     "printed": [
+      "0.00"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 0,
+     "col": 6,
+     "tex": "5{,}334",
+     "printed": [
+      "5334"
+     ],
+     "recomputed": [
+      5334.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 0,
+     "col": 7,
+     "tex": "24",
+     "printed": [
+      "24"
+     ],
+     "recomputed": [
+      24.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 0,
+     "col": 8,
+     "tex": "$-0.322$",
+     "printed": [
+      "-0.322"
+     ],
+     "recomputed": [
+      -0.32193375057062434
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 0,
+     "col": 9,
+     "tex": "$-0.324$",
+     "printed": [
+      "-0.324"
+     ],
+     "recomputed": [
+      -0.3243694863453772
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 0,
+     "col": 10,
+     "tex": "$-0.155$",
+     "printed": [
+      "-0.155"
+     ],
+     "recomputed": [
+      -0.15526394261363707
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 1,
+     "col": 1,
+     "tex": "96",
+     "printed": [
+      "96"
+     ],
+     "recomputed": [
+      96.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 1,
+     "col": 2,
+     "tex": "31--44",
+     "printed": [
+      "31",
+      "44"
+     ],
+     "recomputed": [
+      31.231151973602117,
+      43.56403027999334
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 1,
+     "col": 3,
+     "tex": "0.44",
+     "printed": [
+      "0.44"
+     ],
+     "recomputed": [
+      0.439453125
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 1,
+     "col": 4,
+     "tex": "28.68",
+     "printed": [
+      "28.68"
+     ],
+     "recomputed": [
+      28.680419921875
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 1,
+     "col": 5,
+     "tex": "0.00",
+     "printed": [
+      "0.00"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 1,
+     "col": 6,
+     "tex": "6{,}899",
+     "printed": [
+      "6899"
+     ],
+     "recomputed": [
+      6899.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 1,
+     "col": 7,
+     "tex": "14",
+     "printed": [
+      "14"
+     ],
+     "recomputed": [
+      14.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 1,
+     "col": 8,
+     "tex": "$-0.387$",
+     "printed": [
+      "-0.387"
+     ],
+     "recomputed": [
+      -0.3871195673020189
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 1,
+     "col": 9,
+     "tex": "$-0.329$",
+     "printed": [
+      "-0.329"
+     ],
+     "recomputed": [
+      -0.3287302273277115
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 1,
+     "col": 10,
+     "tex": "$-0.133$",
+     "printed": [
+      "-0.133"
+     ],
+     "recomputed": [
+      -0.13323473362281124
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 2,
+     "col": 1,
+     "tex": "100",
+     "printed": [
+      "100"
+     ],
+     "recomputed": [
+      100.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 2,
+     "col": 2,
+     "tex": "51--64",
+     "printed": [
+      "51",
+      "64"
+     ],
+     "recomputed": [
+      50.96743550703809,
+      63.83097995628091
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 2,
+     "col": 3,
+     "tex": "0.38",
+     "printed": [
+      "0.38"
+     ],
+     "recomputed": [
+      0.384521484375
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:sets",
+     "row": 2,
+     "col": 4,
+     "tex": "36.46",
+     "printed": [
+      "36.46"
+     ],
+     "recomputed": [
+      36.46240234375
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 2,
+     "col": 5,
+     "tex": "0.00",
+     "printed": [
+      "0.00"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 2,
+     "col": 6,
+     "tex": "9{,}966",
+     "printed": [
+      "9966"
+     ],
+     "recomputed": [
+      9966.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 2,
+     "col": 7,
+     "tex": "26",
+     "printed": [
+      "26"
+     ],
+     "recomputed": [
+      26.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 2,
+     "col": 8,
+     "tex": "$-0.307$",
+     "printed": [
+      "-0.307"
+     ],
+     "recomputed": [
+      -0.3074152452238854
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:sets",
+     "row": 2,
+     "col": 9,
+     "tex": "$-0.396$",
+     "printed": [
+      "-0.396"
+     ],
+     "recomputed": [
+      -0.3956418208998058
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:sets",
+     "row": 2,
+     "col": 10,
+     "tex": "$-0.178$",
+     "printed": [
+      "-0.178"
+     ],
+     "recomputed": [
+      -0.17756554894329257
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:decompose",
+     "row": 0,
+     "col": 3,
+     "tex": "25.42",
+     "printed": [
+      "25.42"
+     ],
+     "recomputed": [
+      25.4150390625
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:decompose",
+     "row": 0,
+     "col": 4,
+     "tex": "0.01",
+     "printed": [
+      "0.01"
+     ],
+     "recomputed": [
+      0.006103515625
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 0,
+     "col": 5,
+     "tex": "$-0.39$",
+     "printed": [
+      "-0.39"
+     ],
+     "recomputed": [
+      -0.3882647852187504
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 0,
+     "col": 6,
+     "tex": "$-0.37$",
+     "printed": [
+      "-0.37"
+     ],
+     "recomputed": [
+      -0.3720260632810446
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 1,
+     "col": 3,
+     "tex": "0.12",
+     "printed": [
+      "0.12"
+     ],
+     "recomputed": [
+      0.115966796875
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:decompose",
+     "row": 1,
+     "col": 4,
+     "tex": "0.00",
+     "printed": [
+      "0.00"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 1,
+     "col": 5,
+     "tex": "$-0.71$",
+     "printed": [
+      "-0.71"
+     ],
+     "recomputed": [
+      -0.7117505363984422
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 1,
+     "col": 6,
+     "tex": "$-0.49$",
+     "printed": [
+      "-0.49"
+     ],
+     "recomputed": [
+      -0.4911710304180861
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 2,
+     "col": 3,
+     "tex": "9.42",
+     "printed": [
+      "9.42"
+     ],
+     "recomputed": [
+      9.423828125
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 2,
+     "col": 4,
+     "tex": "0.00",
+     "printed": [
+      "0.00"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 2,
+     "col": 5,
+     "tex": "$-0.36$",
+     "printed": [
+      "-0.36"
+     ],
+     "recomputed": [
+      -0.36125244870444106
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 2,
+     "col": 6,
+     "tex": "$-0.68$",
+     "printed": [
+      "-0.68"
+     ],
+     "recomputed": [
+      -0.6816735701245302
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 3,
+     "col": 3,
+     "tex": "25.42",
+     "printed": [
+      "25.42"
+     ],
+     "recomputed": [
+      25.4150390625
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:decompose",
+     "row": 3,
+     "col": 4,
+     "tex": "0.64",
+     "printed": [
+      "0.64"
+     ],
+     "recomputed": [
+      0.6378173828125
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 3,
+     "col": 5,
+     "tex": "$+0.85$",
+     "printed": [
+      "+0.85"
+     ],
+     "recomputed": [
+      0.8506287731445683
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 3,
+     "col": 6,
+     "tex": "$-0.01$",
+     "printed": [
+      "-0.01"
+     ],
+     "recomputed": [
+      -0.012064143625634127
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 4,
+     "col": 3,
+     "tex": "25.42",
+     "printed": [
+      "25.42"
+     ],
+     "recomputed": [
+      25.4150390625
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:decompose",
+     "row": 4,
+     "col": 4,
+     "tex": "0.00",
+     "printed": [
+      "0.00"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 4,
+     "col": 5,
+     "tex": "$-0.62$",
+     "printed": [
+      "-0.62"
+     ],
+     "recomputed": [
+      -0.6207580976338778
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 4,
+     "col": 6,
+     "tex": "$-0.57$",
+     "printed": [
+      "-0.57"
+     ],
+     "recomputed": [
+      -0.569593869767393
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 5,
+     "col": 3,
+     "tex": "0.10",
+     "printed": [
+      "0.10"
+     ],
+     "recomputed": [
+      0.09765625
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 5,
+     "col": 4,
+     "tex": "4.01",
+     "printed": [
+      "4.01"
+     ],
+     "recomputed": [
+      4.010009765625
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 5,
+     "col": 5,
+     "tex": "$-0.14$",
+     "printed": [
+      "-0.14"
+     ],
+     "recomputed": [
+      -0.13764767601226469
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 5,
+     "col": 6,
+     "tex": "$+0.04$",
+     "printed": [
+      "+0.04"
+     ],
+     "recomputed": [
+      0.044480994268480956
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:decompose",
+     "row": 6,
+     "col": 3,
+     "tex": "0.10",
+     "printed": [
+      "0.10"
+     ],
+     "recomputed": [
+      0.09765625
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 6,
+     "col": 4,
+     "tex": "0.11",
+     "printed": [
+      "0.11"
+     ],
+     "recomputed": [
+      0.10986328125
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 6,
+     "col": 5,
+     "tex": "$-0.62$",
+     "printed": [
+      "-0.62"
+     ],
+     "recomputed": [
+      -0.6187258216229452
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 6,
+     "col": 6,
+     "tex": "$-0.36$",
+     "printed": [
+      "-0.36"
+     ],
+     "recomputed": [
+      -0.36379816088834005
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 7,
+     "col": 4,
+     "tex": "0.00",
+     "printed": [
+      "0.00"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 7,
+     "col": 5,
+     "tex": "$-0.17$",
+     "printed": [
+      "-0.17"
+     ],
+     "recomputed": [
+      -0.16701722440590205
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 7,
+     "col": 6,
+     "tex": "$-0.15$",
+     "printed": [
+      "-0.15"
+     ],
+     "recomputed": [
+      -0.14867415958462193
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 8,
+     "col": 4,
+     "tex": "0.00",
+     "printed": [
+      "0.00"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 8,
+     "col": 5,
+     "tex": "$-1.67$",
+     "printed": [
+      "-1.67"
+     ],
+     "recomputed": [
+      -1.6693007854140185
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:decompose",
+     "row": 8,
+     "col": 6,
+     "tex": "$-0.64$",
+     "printed": [
+      "-0.64"
+     ],
+     "recomputed": [
+      -0.6408006450598691
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:others",
+     "row": 0,
+     "col": 1,
+     "tex": "6{,}867",
+     "printed": [
+      "6867"
+     ],
+     "recomputed": [
+      6867.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:others",
+     "row": 0,
+     "col": 2,
+     "tex": "$-0.39$",
+     "printed": [
+      "-0.39"
+     ],
+     "recomputed": [
+      -0.38914719550340315
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:others",
+     "row": 0,
+     "col": 3,
+     "tex": "$-0.49$",
+     "printed": [
+      "-0.49"
+     ],
+     "recomputed": [
+      -0.49387154686227897
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:others",
+     "row": 0,
+     "col": 4,
+     "tex": "$-0.39$",
+     "printed": [
+      "-0.39"
+     ],
+     "recomputed": [
+      -0.3883669588999661
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:others",
+     "row": 1,
+     "col": 1,
+     "tex": "14{,}444",
+     "printed": [
+      "14444"
+     ],
+     "recomputed": [
+      14444.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:others",
+     "row": 1,
+     "col": 2,
+     "tex": "$-0.70$",
+     "printed": [
+      "-0.70"
+     ],
+     "recomputed": [
+      -0.7032783532261333
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:others",
+     "row": 1,
+     "col": 3,
+     "tex": "$-0.72$",
+     "printed": [
+      "-0.72"
+     ],
+     "recomputed": [
+      -0.7247859142181512
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:others",
+     "row": 1,
+     "col": 4,
+     "tex": "$-0.67$",
+     "printed": [
+      "-0.67"
+     ],
+     "recomputed": [
+      -0.6670545437956088
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:others",
+     "row": 2,
+     "col": 1,
+     "tex": "1{,}783",
+     "printed": [
+      "1783"
+     ],
+     "recomputed": [
+      1783.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:others",
+     "row": 2,
+     "col": 2,
+     "tex": "$-0.86$",
+     "printed": [
+      "-0.86"
+     ],
+     "recomputed": [
+      -0.8641669440695998
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:others",
+     "row": 2,
+     "col": 3,
+     "tex": "$-0.43$",
+     "printed": [
+      "-0.43"
+     ],
+     "recomputed": [
+      -0.42829762298463026
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:others",
+     "row": 2,
+     "col": 4,
+     "tex": "$-0.44$",
+     "printed": [
+      "-0.44"
+     ],
+     "recomputed": [
+      -0.44098807183459154
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:others",
+     "row": 3,
+     "col": 1,
+     "tex": "8{,}558",
+     "printed": [
+      "8558"
+     ],
+     "recomputed": [
+      8558.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:others",
+     "row": 3,
+     "col": 2,
+     "tex": "$-0.86$",
+     "printed": [
+      "-0.86"
+     ],
+     "recomputed": [
+      -0.8587738281710444
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:others",
+     "row": 3,
+     "col": 3,
+     "tex": "$-0.71$",
+     "printed": [
+      "-0.71"
+     ],
+     "recomputed": [
+      -0.714809824593976
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:others",
+     "row": 3,
+     "col": 4,
+     "tex": "$-0.68$",
+     "printed": [
+      "-0.68"
+     ],
+     "recomputed": [
+      -0.6840341541547557
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:others",
+     "row": 4,
+     "col": 1,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:others",
+     "row": 4,
+     "col": 2,
+     "tex": "$-0.71$",
+     "printed": [
+      "-0.71"
+     ],
+     "recomputed": [
+      -0.7117505363984422
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:others",
+     "row": 4,
+     "col": 3,
+     "tex": "$-0.51$",
+     "printed": [
+      "-0.51"
+     ],
+     "recomputed": [
+      -0.5142677158941011
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:others",
+     "row": 4,
+     "col": 4,
+     "tex": "$-0.49$",
+     "printed": [
+      "-0.49"
+     ],
+     "recomputed": [
+      -0.4911710304180861
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 0,
+     "col": 1,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 0,
+     "col": 2,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 0,
+     "col": 3,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 0,
+     "col": 4,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 0,
+     "col": 5,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 0,
+     "col": 6,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 0,
+     "col": 7,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 0,
+     "col": 8,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 0,
+     "col": 9,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 1,
+     "col": 1,
+     "tex": "0.20",
+     "printed": [
+      "0.20"
+     ],
+     "recomputed": [
+      0.1953125
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 1,
+     "col": 2,
+     "tex": "0.20",
+     "printed": [
+      "0.20"
+     ],
+     "recomputed": [
+      0.1953125
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 1,
+     "col": 3,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 1,
+     "col": 4,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 1,
+     "col": 5,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 1,
+     "col": 6,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 1,
+     "col": 7,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 1,
+     "col": 8,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 1,
+     "col": 9,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 2,
+     "col": 1,
+     "tex": "7.23",
+     "printed": [
+      "7.23"
+     ],
+     "recomputed": [
+      7.2265625
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 2,
+     "col": 2,
+     "tex": "10.16",
+     "printed": [
+      "10.16"
+     ],
+     "recomputed": [
+      10.15625
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 2,
+     "col": 3,
+     "tex": "11.13",
+     "printed": [
+      "11.13"
+     ],
+     "recomputed": [
+      11.1328125
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 2,
+     "col": 4,
+     "tex": "10.74",
+     "printed": [
+      "10.74"
+     ],
+     "recomputed": [
+      10.7421875
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 2,
+     "col": 5,
+     "tex": "1.17",
+     "printed": [
+      "1.17"
+     ],
+     "recomputed": [
+      1.171875
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 2,
+     "col": 6,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 2,
+     "col": 7,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 2,
+     "col": 8,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 2,
+     "col": 9,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 3,
+     "col": 1,
+     "tex": "50.0",
+     "printed": [
+      "50.0"
+     ],
+     "recomputed": [
+      50.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 3,
+     "col": 2,
+     "tex": "50.0",
+     "printed": [
+      "50.0"
+     ],
+     "recomputed": [
+      50.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 3,
+     "col": 3,
+     "tex": "50.0",
+     "printed": [
+      "50.0"
+     ],
+     "recomputed": [
+      50.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 3,
+     "col": 4,
+     "tex": "50.0",
+     "printed": [
+      "50.0"
+     ],
+     "recomputed": [
+      50.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 3,
+     "col": 5,
+     "tex": "50.0",
+     "printed": [
+      "50.0"
+     ],
+     "recomputed": [
+      50.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 3,
+     "col": 6,
+     "tex": "6.25",
+     "printed": [
+      "6.25"
+     ],
+     "recomputed": [
+      6.25
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 3,
+     "col": 7,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 3,
+     "col": 8,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:synthetic",
+     "row": 3,
+     "col": 9,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 0,
+     "col": 1,
+     "tex": "256",
+     "printed": [
+      "256"
+     ],
+     "recomputed": [
+      256.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 0,
+     "col": 2,
+     "tex": "5.0",
+     "printed": [
+      "5.0"
+     ],
+     "recomputed": [
+      4.983553085001523
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 0,
+     "col": 3,
+     "tex": "$+1.56$",
+     "printed": [
+      "+1.56"
+     ],
+     "recomputed": [
+      1.5625
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 0,
+     "col": 4,
+     "tex": "$+15$",
+     "printed": [
+      "+15"
+     ],
+     "recomputed": [
+      15.089432331182117
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 0,
+     "col": 5,
+     "tex": "$-85$",
+     "printed": [
+      "-85"
+     ],
+     "recomputed": [
+      -85.30799551860984
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 0,
+     "col": 6,
+     "tex": "$-85$",
+     "printed": [
+      "-85"
+     ],
+     "recomputed": [
+      -85.35290504331519
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 1,
+     "col": 1,
+     "tex": "1{,}024",
+     "printed": [
+      "1024"
+     ],
+     "recomputed": [
+      1024.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 1,
+     "col": 2,
+     "tex": "4.8",
+     "printed": [
+      "4.8"
+     ],
+     "recomputed": [
+      4.823636337427866
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 1,
+     "col": 3,
+     "tex": "$+0.29$",
+     "printed": [
+      "+0.29"
+     ],
+     "recomputed": [
+      0.29296875
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 1,
+     "col": 4,
+     "tex": "$+1{,}114$",
+     "printed": [
+      "+1114"
+     ],
+     "recomputed": [
+      1114.061437905713
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 1,
+     "col": 5,
+     "tex": "$-0.1$",
+     "printed": [
+      "-0.1"
+     ],
+     "recomputed": [
+      -0.09570175121841329
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 1,
+     "col": 6,
+     "tex": "$+0.05$",
+     "printed": [
+      "+0.05"
+     ],
+     "recomputed": [
+      0.05165789891963257
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 2,
+     "col": 1,
+     "tex": "4{,}096",
+     "printed": [
+      "4096"
+     ],
+     "recomputed": [
+      4096.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 2,
+     "col": 2,
+     "tex": "4.8",
+     "printed": [
+      "4.8"
+     ],
+     "recomputed": [
+      4.8042339879668035
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 2,
+     "col": 3,
+     "tex": "$-0.24$",
+     "printed": [
+      "-0.24"
+     ],
+     "recomputed": [
+      -0.244140625
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:lowd",
+     "row": 2,
+     "col": 4,
+     "tex": "$+2{,}261$",
+     "printed": [
+      "+2261"
+     ],
+     "recomputed": [
+      2261.426902534761
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 2,
+     "col": 5,
+     "tex": "$+0.5$",
+     "printed": [
+      "+0.5"
+     ],
+     "recomputed": [
+      0.5219646633902952
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 2,
+     "col": 6,
+     "tex": "$-0.04$",
+     "printed": [
+      "-0.04"
+     ],
+     "recomputed": [
+      -0.03805558280407517
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 3,
+     "col": 1,
+     "tex": "256",
+     "printed": [
+      "256"
+     ],
+     "recomputed": [
+      256.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 3,
+     "col": 2,
+     "tex": "4.1",
+     "printed": [
+      "4.1"
+     ],
+     "recomputed": [
+      4.053264758414196
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 3,
+     "col": 3,
+     "tex": "$+0.39$",
+     "printed": [
+      "+0.39"
+     ],
+     "recomputed": [
+      0.390625
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 3,
+     "col": 4,
+     "tex": "$+22$",
+     "printed": [
+      "+22"
+     ],
+     "recomputed": [
+      22.462341887385584
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 3,
+     "col": 5,
+     "tex": "$-62$",
+     "printed": [
+      "-62"
+     ],
+     "recomputed": [
+      -62.48843797597168
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 3,
+     "col": 6,
+     "tex": "$-70$",
+     "printed": [
+      "-70"
+     ],
+     "recomputed": [
+      -70.12045066362856
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 4,
+     "col": 1,
+     "tex": "1{,}024",
+     "printed": [
+      "1024"
+     ],
+     "recomputed": [
+      1024.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 4,
+     "col": 2,
+     "tex": "4.0",
+     "printed": [
+      "4.0"
+     ],
+     "recomputed": [
+      3.9546055441486665
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 4,
+     "col": 3,
+     "tex": "$-20.80$",
+     "printed": [
+      "-20.80"
+     ],
+     "recomputed": [
+      -20.80078125
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 4,
+     "col": 4,
+     "tex": "$+29$",
+     "printed": [
+      "+29"
+     ],
+     "recomputed": [
+      29.194642059689624
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 4,
+     "col": 5,
+     "tex": "$-34$",
+     "printed": [
+      "-34"
+     ],
+     "recomputed": [
+      -34.003441434362166
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 4,
+     "col": 6,
+     "tex": "$-52$",
+     "printed": [
+      "-52"
+     ],
+     "recomputed": [
+      -51.67107764215444
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 5,
+     "col": 1,
+     "tex": "4{,}096",
+     "printed": [
+      "4096"
+     ],
+     "recomputed": [
+      4096.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 5,
+     "col": 2,
+     "tex": "3.2$^\\ast$",
+     "printed": [
+      "3.2"
+     ],
+     "recomputed": [
+      3.2094803635061186
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 5,
+     "col": 3,
+     "tex": "$-1.95$",
+     "printed": [
+      "-1.95"
+     ],
+     "recomputed": [
+      -1.953125
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 5,
+     "col": 4,
+     "tex": "$+6$",
+     "printed": [
+      "+6"
+     ],
+     "recomputed": [
+      5.998184976674081
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 5,
+     "col": 5,
+     "tex": "$-8$",
+     "printed": [
+      "-8"
+     ],
+     "recomputed": [
+      -7.629878236266308
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 5,
+     "col": 6,
+     "tex": "$-27$",
+     "printed": [
+      "-27"
+     ],
+     "recomputed": [
+      -26.90934482105254
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 6,
+     "col": 1,
+     "tex": "256",
+     "printed": [
+      "256"
+     ],
+     "recomputed": [
+      256.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 6,
+     "col": 2,
+     "tex": "3.5",
+     "printed": [
+      "3.5"
+     ],
+     "recomputed": [
+      3.481829461156914
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 6,
+     "col": 3,
+     "tex": "$-1.56$",
+     "printed": [
+      "-1.56"
+     ],
+     "recomputed": [
+      -1.5625
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 6,
+     "col": 4,
+     "tex": "$+185$",
+     "printed": [
+      "+185"
+     ],
+     "recomputed": [
+      184.93623534053404
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 6,
+     "col": 5,
+     "tex": "$+2.1$",
+     "printed": [
+      "+2.1"
+     ],
+     "recomputed": [
+      2.0542989213844454
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 6,
+     "col": 6,
+     "tex": "$-5.6$",
+     "printed": [
+      "-5.6"
+     ],
+     "recomputed": [
+      -5.645972471167338
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 7,
+     "col": 1,
+     "tex": "1{,}024",
+     "printed": [
+      "1024"
+     ],
+     "recomputed": [
+      1024.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 7,
+     "col": 2,
+     "tex": "2.7$^\\ast$",
+     "printed": [
+      "2.7"
+     ],
+     "recomputed": [
+      2.6836697439413713
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 7,
+     "col": 3,
+     "tex": "$+0.39$",
+     "printed": [
+      "+0.39"
+     ],
+     "recomputed": [
+      0.390625
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 7,
+     "col": 4,
+     "tex": "$+58$",
+     "printed": [
+      "+58"
+     ],
+     "recomputed": [
+      58.00422598340831
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 7,
+     "col": 5,
+     "tex": "$+0.8$",
+     "printed": [
+      "+0.8"
+     ],
+     "recomputed": [
+      0.787891034737842
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:lowd",
+     "row": 7,
+     "col": 6,
+     "tex": "$-0.7$",
+     "printed": [
+      "-0.7"
+     ],
+     "recomputed": [
+      -0.6706406433091283
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 0,
+     "col": 1,
+     "tex": "0.36956",
+     "printed": [
+      "0.36956"
+     ],
+     "recomputed": [
+      0.3695587834506957
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 0,
+     "col": 2,
+     "tex": "0.93",
+     "printed": [
+      "0.93"
+     ],
+     "recomputed": [
+      0.9256453507210856
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:depth",
+     "row": 0,
+     "col": 3,
+     "tex": "1",
+     "printed": [
+      "1"
+     ],
+     "recomputed": [
+      1.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 0,
+     "col": 4,
+     "tex": "0.93 (2.2)",
+     "printed": [
+      "0.93",
+      "2.2"
+     ],
+     "recomputed": [
+      0.9256453518635789,
+      2.234902803402884
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:depth",
+     "row": 0,
+     "col": 5,
+     "tex": "3.16 (3.10--3.20)",
+     "printed": [
+      "3.16",
+      "3.10",
+      "3.20"
+     ],
+     "recomputed": [
+      3.1584742356503126,
+      3.098946895052864,
+      3.198498751653226
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 0,
+     "col": 6,
+     "tex": "0.016",
+     "printed": [
+      "0.016"
+     ],
+     "recomputed": [
+      0.01595217397594517
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 0,
+     "col": 7,
+     "tex": "$-2.30$",
+     "printed": [
+      "-2.30"
+     ],
+     "recomputed": [
+      -2.299983062774469
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 1,
+     "col": 1,
+     "tex": "0.36190",
+     "printed": [
+      "0.36190"
+     ],
+     "recomputed": [
+      0.36190283898290027
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 1,
+     "col": 2,
+     "tex": "6.2",
+     "printed": [
+      "6.2"
+     ],
+     "recomputed": [
+      6.170425902493111
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 1,
+     "col": 3,
+     "tex": "29",
+     "printed": [
+      "29"
+     ],
+     "recomputed": [
+      29.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 1,
+     "col": 4,
+     "tex": "6.2 (7.7)",
+     "printed": [
+      "6.2",
+      "7.7"
+     ],
+     "recomputed": [
+      6.170425892101972,
+      7.698649294364673
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 1,
+     "col": 5,
+     "tex": "0.60 (0.58--0.63)",
+     "printed": [
+      "0.60",
+      "0.58",
+      "0.63"
+     ],
+     "recomputed": [
+      0.603823554837276,
+      0.5759779747109659,
+      0.6315995074331902
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:depth",
+     "row": 1,
+     "col": 6,
+     "tex": "0.004",
+     "printed": [
+      "0.004"
+     ],
+     "recomputed": [
+      0.004358214001918602
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 1,
+     "col": 7,
+     "tex": "$-0.45$",
+     "printed": [
+      "-0.45"
+     ],
+     "recomputed": [
+      -0.4505528578038209
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 2,
+     "col": 1,
+     "tex": "0.35943",
+     "printed": [
+      "0.35943"
+     ],
+     "recomputed": [
+      0.359429929675967
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 2,
+     "col": 2,
+     "tex": "4.7",
+     "printed": [
+      "4.7"
+     ],
+     "recomputed": [
+      4.668029261126456
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 2,
+     "col": 3,
+     "tex": "22",
+     "printed": [
+      "22"
+     ],
+     "recomputed": [
+      22.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 2,
+     "col": 4,
+     "tex": "77 (745)",
+     "printed": [
+      "77",
+      "745"
+     ],
+     "recomputed": [
+      76.6725272292026,
+      745.1599847601827
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 2,
+     "col": 5,
+     "tex": "0.28 (0.25--0.28)",
+     "printed": [
+      "0.28",
+      "0.25",
+      "0.28"
+     ],
+     "recomputed": [
+      0.27999690360359075,
+      0.2533361058020744,
+      0.2810436060568258
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 2,
+     "col": 6,
+     "tex": "0.003",
+     "printed": [
+      "0.003"
+     ],
+     "recomputed": [
+      0.0032269770298950576
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 2,
+     "col": 7,
+     "tex": "$-0.16$",
+     "printed": [
+      "-0.16"
+     ],
+     "recomputed": [
+      -0.162924229944994
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 3,
+     "col": 1,
+     "tex": "0.35879",
+     "printed": [
+      "0.35879"
+     ],
+     "recomputed": [
+      0.35878687073001914
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 3,
+     "col": 2,
+     "tex": "8.0",
+     "printed": [
+      "8.0"
+     ],
+     "recomputed": [
+      8.019830202208807
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 3,
+     "col": 3,
+     "tex": "52",
+     "printed": [
+      "52"
+     ],
+     "recomputed": [
+      52.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 3,
+     "col": 4,
+     "tex": "1{,}070 (1{,}250)",
+     "printed": [
+      "1070",
+      "1250"
+     ],
+     "recomputed": [
+      1071.0192465871257,
+      1250.8480024346213
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 3,
+     "col": 5,
+     "tex": "0.16 (0.15--0.16)",
+     "printed": [
+      "0.16",
+      "0.15",
+      "0.16"
+     ],
+     "recomputed": [
+      0.1582390781015319,
+      0.14642774792164645,
+      0.1603633629787196
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 3,
+     "col": 6,
+     "tex": "0.002",
+     "printed": [
+      "0.002"
+     ],
+     "recomputed": [
+      0.0015331363555636222
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:depth",
+     "row": 3,
+     "col": 7,
+     "tex": "$-0.12$",
+     "printed": [
+      "-0.12"
+     ],
+     "recomputed": [
+      -0.12109961009129089
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 4,
+     "col": 1,
+     "tex": "0.35846",
+     "printed": [
+      "0.35846"
+     ],
+     "recomputed": [
+      0.3584579940056279
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 4,
+     "col": 2,
+     "tex": "36.9",
+     "printed": [
+      "36.9"
+     ],
+     "recomputed": [
+      36.93587337007292
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 4,
+     "col": 3,
+     "tex": "23",
+     "printed": [
+      "23"
+     ],
+     "recomputed": [
+      23.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 4,
+     "col": 4,
+     "tex": "1{,}440 (1{,}570)",
+     "printed": [
+      "1440",
+      "1570"
+     ],
+     "recomputed": [
+      1444.7032944450634,
+      1567.184231428518
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 4,
+     "col": 5,
+     "tex": "0.11 (0.10--0.11)",
+     "printed": [
+      "0.11",
+      "0.10",
+      "0.11"
+     ],
+     "recomputed": [
+      0.1090723713403017,
+      0.10291146646857453,
+      0.11458583488188025
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:depth",
+     "row": 4,
+     "col": 6,
+     "tex": "0.001",
+     "printed": [
+      "0.001"
+     ],
+     "recomputed": [
+      0.0006527486426763583
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 4,
+     "col": 7,
+     "tex": "$-0.11$",
+     "printed": [
+      "-0.11"
+     ],
+     "recomputed": [
+      -0.10850963382482703
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 5,
+     "col": 1,
+     "tex": "0.35821",
+     "printed": [
+      "0.35821"
+     ],
+     "recomputed": [
+      0.3582130643639722
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 5,
+     "col": 2,
+     "tex": "12.8",
+     "printed": [
+      "12.8"
+     ],
+     "recomputed": [
+      12.804675489044008
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 5,
+     "col": 3,
+     "tex": "77",
+     "printed": [
+      "77"
+     ],
+     "recomputed": [
+      77.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 5,
+     "col": 4,
+     "tex": "1{,}210 (1{,}320)",
+     "printed": [
+      "1210",
+      "1320"
+     ],
+     "recomputed": [
+      1205.533593609519,
+      1317.9204740808298
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 5,
+     "col": 5,
+     "tex": "0.064 (0.061--0.073)",
+     "printed": [
+      "0.064",
+      "0.061",
+      "0.073"
+     ],
+     "recomputed": [
+      0.06424549861905758,
+      0.060652507253141676,
+      0.07341755551279971
+     ],
+     "status": "MATCH",
+     "near_boundary": true
+    },
+    {
+     "table": "tab:depth",
+     "row": 5,
+     "col": 6,
+     "tex": "0.001",
+     "printed": [
+      "0.001"
+     ],
+     "recomputed": [
+      0.0008744685866462164
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 5,
+     "col": 7,
+     "tex": "$-0.025$",
+     "printed": [
+      "-0.025"
+     ],
+     "recomputed": [
+      -0.024837724539639172
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 6,
+     "col": 1,
+     "tex": "0.35603",
+     "printed": [
+      "0.35603"
+     ],
+     "recomputed": [
+      0.35602689399400317
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 6,
+     "col": 2,
+     "tex": "7.4",
+     "printed": [
+      "7.4"
+     ],
+     "recomputed": [
+      7.425998593124424
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 6,
+     "col": 3,
+     "tex": "55",
+     "printed": [
+      "55"
+     ],
+     "recomputed": [
+      55.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 6,
+     "col": 4,
+     "tex": "7.4 (9.3)",
+     "printed": [
+      "7.4",
+      "9.3"
+     ],
+     "recomputed": [
+      7.425998598610071,
+      9.342886253088835
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 6,
+     "col": 5,
+     "tex": "0.086 (0.078--0.097)",
+     "printed": [
+      "0.086",
+      "0.078",
+      "0.097"
+     ],
+     "recomputed": [
+      0.0859298940306844,
+      0.07799697534132687,
+      0.09714326922525171
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 6,
+     "col": 6,
+     "tex": "0",
+     "printed": [
+      "0"
+     ],
+     "recomputed": [
+      0.0
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    },
+    {
+     "table": "tab:depth",
+     "row": 6,
+     "col": 7,
+     "tex": "$-0.077$",
+     "printed": [
+      "-0.077"
+     ],
+     "recomputed": [
+      -0.07706321868318211
+     ],
+     "status": "MATCH",
+     "near_boundary": false
+    }
+   ],
+   "seconds": 0.1
+  }
+ }
+}

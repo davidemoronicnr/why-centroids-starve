@@ -1,0 +1,3 @@
+Peak window per cluster, (2 - alpha0) * B / (alpha0 * k) points, for the runs at n = 1,000,000, k = 16,384, T = 3. Derived from the recipes stored in the runs.
+  throughput batch  B = 65,536  alpha0 = 0.360899  updates =  48  points per cluster per batch = 4.00  peak window per cluster = 18.17 points
+  quality batch     B =  8,192  alpha0 = 0.055505  updates = 369  points per cluster per batch = 0.50  peak window per cluster = 17.52 points

@@ -1,0 +1,5 @@
+cluster sizes: [124, 149, 440, 423, 145, 120, 307, 152, 420, 148, 408, 164]
+(1)+(2) brute force: deletion costs / SSE quantiles [0.021022, 0.044442, 1.897527], audit [0.021022, 0.044442, 1.897527] (0, 50, 99 %)
+    split gains / SSE quantiles, brute force [0.00609, 0.010464, 0.033434], audit [0.00609, 0.010464, 0.033434]
+(3) r: brute force 3, audit 3; first-order gain / SSE: brute force 0.027643, audit 0.027643
+(4) r_P: PISCES's function 2, audit 2; gain per row: PISCES 0.103673, audit 0.103673

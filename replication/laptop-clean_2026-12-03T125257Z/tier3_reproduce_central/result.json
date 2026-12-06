@@ -1,0 +1,119 @@
+{
+ "meta": {
+  "script": "at_scale/reproduce_central.py",
+  "started": "2026-12-03T14:03:02",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB",
+  "fingerprints": {
+   "val": true,
+   "test": true,
+   "train_rows": true
+  },
+  "versions": {
+   "python": "3.12.3",
+   "numpy": "2.5.5",
+   "faiss": "1.16.0",
+   "torch": "2.15.0+cu132",
+   "torch_cuda": "13.2"
+  },
+  "tolerances": {
+   "lloyd25": {
+    "train": 0.002,
+    "paper": 0.03,
+    "aux": 0.01,
+    "starved": 5
+   },
+   "L_norev": {
+    "train": 0.11,
+    "paper": 0.25,
+    "aux": 0.17,
+    "starved": 210
+   },
+   "H_norev": {
+    "train": 0.04,
+    "paper": 0.51,
+    "aux": 0.17,
+    "starved": 16
+   }
+  }
+ },
+ "results": {
+  "lloyd25": {
+   "train": 0.3621160889610156,
+   "paper": 0.3892946135159556,
+   "aux": 0.3855375972879026,
+   "starved": 72,
+   "seconds": 73.5
+  },
+  "L_norev": {
+   "train": 0.37139672379091937,
+   "paper": 0.3965129063624537,
+   "aux": 0.3925018646705451,
+   "starved": 4636,
+   "seconds": 50.5
+  },
+  "H_norev": {
+   "train": 0.3595179742523025,
+   "paper": 0.38779972895809545,
+   "aux": 0.38352413226989246,
+   "starved": 0,
+   "seconds": 50.0
+  }
+ },
+ "references": {
+  "lloyd25": {
+   "laptop": {
+    "train": 0.36211624194461056,
+    "paper": 0.3892965185155939,
+    "aux": 0.38553784391144075,
+    "starved": 72
+   },
+   "laptop_file": "results/2026-11-22_sh_decompose/runs.jsonl",
+   "a100": {
+    "train": 0.3621146767082456,
+    "paper": 0.38933409373679717,
+    "aux": 0.3855407113503837,
+    "starved": 72
+   },
+   "a100_file": "results/2026-11-23_dgx_d1/runs.part1.jsonl"
+  },
+  "L_norev": {
+   "laptop": {
+    "train": 0.37139741391056097,
+    "paper": 0.39679358069887827,
+    "aux": null,
+    "starved": 4630
+   },
+   "laptop_file": "results/2026-11-22_sh_paper/runs.jsonl",
+   "a100": {
+    "train": 0.37143169861164166,
+    "paper": 0.39634907977055034,
+    "aux": 0.3928075335661968,
+    "starved": 4680
+   },
+   "a100_file": "results/2026-11-23_dgx_d1/runs.part1.jsonl"
+  },
+  "H_norev": {
+   "laptop": {
+    "train": 0.35951851160318793,
+    "paper": 0.387805854892383,
+    "aux": 0.3835190224742546,
+    "starved": 0
+   },
+   "laptop_file": "results/2026-11-22_sh_decompose/runs.jsonl",
+   "a100": {
+    "train": 0.35952076567328106,
+    "paper": 0.38755694712153554,
+    "aux": 0.38372216271849885,
+    "starved": 0
+   },
+   "a100_file": "results/2026-11-23_dgx_d1/runs.part2.jsonl"
+  }
+ },
+ "claims": {
+  "C1 L_norev starves >= 25 %": true,
+  "C2 H_norev starves < 0.1 %": true,
+  "C3 H_norev train >= 0.6 % below lloyd25": true,
+  "C4 L_norev train >= 2 % above lloyd25": true
+ },
+ "within_tolerance": true
+}

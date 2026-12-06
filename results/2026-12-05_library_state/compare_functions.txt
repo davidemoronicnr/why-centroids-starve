@@ -1,0 +1,30 @@
+== contrib/e_means/base.py: b14b3d69 545 lines, v1.16.1 634 lines
+  module constants: 12 at b14b3d69, 12 at v1.16.1; same set of lines: True
+  functions of b14b3d69: 38; identical at v1.16.1: 35; changed: 3; absent: 0; new at v1.16.1: 14
+    _resolve_unused_threshold    identical (default threshold)
+    _scheduled_alpha             identical (schedule)
+    _resolve_removal_revival     identical (default revival)
+    _finish_step                 CHANGED   (update and the check every five updates)
+    changed: update, _finish_step, end_epoch
+    absent: none
+== contrib/e_means/e_means_torch.py: b14b3d69 1673 lines, v1.16.1 1746 lines
+  module constants: 2 at b14b3d69, 2 at v1.16.1; same set of lines: True
+  functions of b14b3d69: 67; identical at v1.16.1: 58; changed: 9; absent: 0; new at v1.16.1: 23
+    _finish_step                 identical (update and the check every five updates)
+    _initial_centroid_values     identical (start: initial values and counts)
+    _choose_splits               identical (revival: donors (positive mass, by |U|))
+    _removal_pairs               identical (revival: pairs and the net-gain condition (pays, cumprod))
+    _removal_candidates_device   identical (revival: candidates (R <= 0 or below 0.3 of the median))
+    _apply_splits                identical (revival: the split)
+    _handover_finish             identical (closing hand-over)
+    accumulate                   identical (batch statistics)
+    _accumulate                  identical (batch statistics)
+    _assign                      identical (assignment)
+    changed: _removal_check_graph, begin, _start_epoch, _accumulate_core, finalize, _capture_operations_match, _capture_step, _train_rows, assign
+    absent: none
+== contrib/e_means/torch_backend.py: b14b3d69 666 lines, v1.16.1 743 lines
+  module constants: 0 at b14b3d69, 0 at v1.16.1; same set of lines: True
+  functions of b14b3d69: 31; identical at v1.16.1: 27; changed: 4; absent: 0; new at v1.16.1: 4
+    accumulate                   identical (batch statistics)
+    changed: __init__, fork_query, update, capture_state
+    absent: none

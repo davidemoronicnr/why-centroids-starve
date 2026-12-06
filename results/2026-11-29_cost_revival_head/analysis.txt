@@ -1,0 +1,145 @@
+Step 3 of 29 Nov 2026 (cost-based revival, rule of PR 5975 at b14b3d69): analysis of 2026-11-29_cost_revival_head, profile main, seeds [1, 2, 3, 4, 5], code at 16ccbc0, NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB.
+Relative differences in %, paired by seed. Held-out: DEEP1M aux rows (paper rows in brackets), SPACEV-1M and SIFT1M the 100,000 held-out rows, tabular the test rows.
+
+== deep1m k=16384
+  G   C_none_head vs stored C_none, train, largest |rel|: 2.2e-16 -> holds
+  rep C_cost_rep vs stored C_cost (added): largest |rel| train 0.0000, held-out 0.0000; same revivals in 5 of 5 seeds
+  seed  revivals head / C_cost  train vs C_cost  held-out vs C_cost  (paper rows)  starved head
+     1        8490 / 8490              +0.0000            +0.0000  (+0.0000)             0
+     2        8558 / 8558              +0.0000            +0.0000  (+0.0000)             0
+     3        8554 / 8554              +0.0000            +0.0000  (+0.0000)             0
+     4        8562 / 8562              +0.0000            +0.0000  (+0.0000)             0
+     5        8568 / 8568              +0.0000            +0.0000  (+0.0000)             0
+  C_cost_head vs C_none_head: train median -3.393 (-3.450 to -3.332), held-out median -2.524 (-2.577 to -2.454); stored C_cost vs C_none held-out median -2.524
+  P1  |C_cost_head / C_cost - 1| <= 0.19 % in train and held-out, every seed -> holds
+  vs stored H_norev, train: C_cost_head median -0.149, C_cost median -0.149 -> same sign
+  vs stored H_norev, held-out: C_cost_head median -0.202, C_cost median -0.202 -> same sign
+
+== spacev k=16384
+  G   C_none_head vs stored C_none, train, largest |rel|: 0.0e+00 -> holds
+  rep C_cost_rep vs stored C_cost (added): largest |rel| train 0.0000, held-out 0.0000; same revivals in 5 of 5 seeds
+  seed  revivals head / C_cost  train vs C_cost  held-out vs C_cost  starved head
+     1       11461 / 11461             +0.0000            +0.0000             1
+     2       11561 / 11561             +0.0000            +0.0000             0
+     3       11386 / 11386             +0.0000            +0.0000             0
+     4       11383 / 11383             +0.0000            +0.0000             0
+     5       11542 / 11542             +0.0000            +0.0000             0
+  C_cost_head vs C_none_head: train median -3.985 (-4.032 to -3.947), held-out median -3.032 (-3.100 to -2.972); stored C_cost vs C_none held-out median -3.032
+  P1  |C_cost_head / C_cost - 1| <= 0.19 % in train and held-out, every seed -> holds
+  vs stored H_norev, train: C_cost_head median -0.355, C_cost median -0.355 -> same sign
+  vs stored H_norev, held-out: C_cost_head median -0.490, C_cost median -0.490 -> same sign
+
+== sift1m k=16384
+  G   C_none_head vs stored C_none, train, largest |rel|: 0.0e+00 -> holds
+  rep C_cost_rep vs stored C_cost (added): largest |rel| train 0.0000, held-out 0.0000; same revivals in 5 of 5 seeds
+  seed  revivals head / C_cost  train vs C_cost  held-out vs C_cost  starved head
+     1        6794 / 6794              +0.0000            +0.0000             3
+     2        6822 / 6822              +0.0000            +0.0000             0
+     3        6796 / 6796              +0.0000            +0.0000             1
+     4        6680 / 6680              +0.0000            +0.0000             2
+     5        6640 / 6640              +0.0000            +0.0000             0
+  C_cost_head vs C_none_head: train median -2.227 (-2.313 to -2.208), held-out median -1.548 (-1.573 to -1.487); stored C_cost vs C_none held-out median -1.548
+  P1  |C_cost_head / C_cost - 1| <= 0.19 % in train and held-out, every seed -> holds
+  vs stored H_norev, train: C_cost_head median -0.035, C_cost median -0.035 -> same sign
+  vs stored H_norev, held-out: C_cost_head median +0.085, C_cost median +0.085 -> same sign
+
+== covertype k=256
+  G   C_none_head vs stored C_none, train, largest |rel|: 0.0e+00 -> holds
+  rep C_cost_rep vs stored C_cost (added): largest |rel| train 0.0000, held-out 0.0000; same revivals in 5 of 5 seeds
+  seed  revivals head / C_cost  train vs C_cost  held-out vs C_cost  starved head
+     1          21 / 21                +0.0000            +0.0000             1
+     2          35 / 35                +0.0000            +0.0000             1
+     3          38 / 38                +0.0000            +0.0000             1
+     4          23 / 23                +0.0000            +0.0000             1
+     5          25 / 25                +0.0000            +0.0000             1
+  C_cost_head vs C_none_head: train median +10.383 (+9.164 to +14.884), held-out median +572.183 (+556.027 to +599.504); stored C_cost vs C_none held-out median +572.183
+
+== covertype k=1024
+  G   C_none_head vs stored C_none, train, largest |rel|: 0.0e+00 -> holds
+  rep C_cost_rep vs stored C_cost (added): largest |rel| train 0.0000, held-out 0.0000; same revivals in 5 of 5 seeds
+  seed  revivals head / C_cost  train vs C_cost  held-out vs C_cost  starved head
+     1          98 / 98                +0.0000            +0.0000             4
+     2         122 / 122               +0.0000            +0.0000             0
+     3         133 / 133               +0.0000            +0.0000             1
+     4         113 / 113               +0.0000            +0.0000             1
+     5         123 / 123               +0.0000            +0.0000             1
+  C_cost_head vs C_none_head: train median +29.859 (-10.834 to +33.417), held-out median +1119.202 (-12.002 to +1141.971); stored C_cost vs C_none held-out median +1119.202
+
+== covertype k=4096
+  G   C_none_head vs stored C_none, train, largest |rel|: 0.0e+00 -> holds
+  rep C_cost_rep vs stored C_cost (added): largest |rel| train 0.0000, held-out 0.0000; same revivals in 5 of 5 seeds
+  seed  revivals head / C_cost  train vs C_cost  held-out vs C_cost  starved head
+     1         703 / 703               +0.0000            +0.0000             9
+     2         697 / 697               +0.0000            +0.0000             1
+     3         710 / 710               +0.0000            +0.0000             6
+     4         678 / 678               +0.0000            +0.0000             4
+     5         710 / 710               +0.0000            +0.0000             9
+  C_cost_head vs C_none_head: train median +50.743 (-7.364 to +79.780), held-out median +1530.674 (-7.025 to +2348.661); stored C_cost vs C_none held-out median +1530.674
+
+== kddcup99 k=256
+  G   C_none_head vs stored C_none, train, largest |rel|: 0.0e+00 -> holds
+  rep C_cost_rep vs stored C_cost (added): largest |rel| train 0.0000, held-out 0.0000; same revivals in 5 of 5 seeds
+  seed  revivals head / C_cost  train vs C_cost  held-out vs C_cost  starved head
+     1         354 / 395               +8.8051            -6.5043            90
+     2         397 / 447              -29.1635            -4.3277            94
+     3         394 / 428               -7.0470           +13.1085            91
+     4         395 / 441              -23.8988           -46.6045            91
+     5         367 / 407              -10.5800            -3.9295            91
+  C_cost_head vs C_none_head: train median -24.816 (-41.012 to -14.675), held-out median -71.125 (-78.513 to -63.650); stored C_cost vs C_none held-out median -69.116
+
+== kddcup99 k=1024
+  G   C_none_head vs stored C_none, train, largest |rel|: 0.0e+00 -> holds
+  rep C_cost_rep vs stored C_cost (added): largest |rel| train 0.0000, held-out 0.0000; same revivals in 5 of 5 seeds
+  seed  revivals head / C_cost  train vs C_cost  held-out vs C_cost  starved head
+     1        1503 / 1503              +0.0000            +0.0000           347
+     2        1498 / 1498              +0.0000            +0.0000           360
+     3        1646 / 1639              +0.0662            +4.3157           325
+     4        1675 / 1675              +0.0000            +0.0000           346
+     5        1600 / 1600              +0.0000            +0.0000           366
+  C_cost_head vs C_none_head: train median -32.776 (-48.853 to +7.522), held-out median -78.981 (-83.367 to -75.393); stored C_cost vs C_none held-out median -78.981
+
+== kddcup99 k=4096
+  G   C_none_head vs stored C_none, train, largest |rel|: 0.0e+00 -> holds
+  rep C_cost_rep vs stored C_cost (added): largest |rel| train 0.0000, held-out 0.0000; same revivals in 5 of 5 seeds
+  seed  revivals head / C_cost  train vs C_cost  held-out vs C_cost  starved head
+     1        4523 / 4523              +0.0000            +0.0000          1698
+     2        4558 / 4558              +0.0000            +0.0000          1737
+     3        4624 / 4624              +0.0000            +0.0000          1738
+     4        4867 / 4867              +0.0000            +0.0000          1967
+     5        4558 / 4558              +0.0000            +0.0000          1780
+  C_cost_head vs C_none_head: train median -47.068 (-78.247 to -12.405), held-out median -67.985 (-69.811 to -50.317); stored C_cost vs C_none held-out median -67.985
+
+== shuttle k=256
+  G   C_none_head vs stored C_none, train, largest |rel|: 0.0e+00 -> holds
+  rep C_cost_rep vs stored C_cost (added): largest |rel| train 0.0000, held-out 0.0000; same revivals in 5 of 5 seeds
+  seed  revivals head / C_cost  train vs C_cost  held-out vs C_cost  starved head
+     1         112 / 112               +0.0000            +0.0000            49
+     2         139 / 139               +0.0000            +0.0000            53
+     3         137 / 137               +0.0000            +0.0000            52
+     4         120 / 120               +0.0000            +0.0000            47
+     5         133 / 133               +0.0000            +0.0000            58
+  C_cost_head vs C_none_head: train median -63.262 (-66.425 to -56.497), held-out median -45.993 (-55.038 to -20.253); stored C_cost vs C_none held-out median -45.993
+
+== shuttle k=1024
+  G   C_none_head vs stored C_none, train, largest |rel|: 0.0e+00 -> holds
+  rep C_cost_rep vs stored C_cost (added): largest |rel| train 0.0000, held-out 0.0000; same revivals in 5 of 5 seeds
+  seed  revivals head / C_cost  train vs C_cost  held-out vs C_cost  starved head
+     1         434 / 434               +0.0000            +0.0000           154
+     2         428 / 428               +0.0000            +0.0000           143
+     3         397 / 397               +0.0000            +0.0000           145
+     4         387 / 387               +0.0000            +0.0000           120
+     5         415 / 415               +0.0000            +0.0000           142
+  C_cost_head vs C_none_head: train median -92.755 (-94.279 to -92.221), held-out median -77.267 (-80.124 to -56.424); stored C_cost vs C_none held-out median -77.267
+
+== Reading
+G: holds in every configuration
+Decision for the paper: "Same" (P1 holds on DEEP1M, SPACEV-1M and SIFT1M, and the signs against H_norev agree in train and held-out error on each)
+Tabular sets (no direction predicted):
+  covertype k=256: C_cost_head raises the test error against C_none_head (median +572.2 %); stored C_cost against C_none: raises (+572.2 %)
+  covertype k=1024: C_cost_head raises the test error against C_none_head (median +1119.2 %); stored C_cost against C_none: raises (+1119.2 %)
+  covertype k=4096: C_cost_head raises the test error against C_none_head (median +1530.7 %); stored C_cost against C_none: raises (+1530.7 %)
+  kddcup99 k=256: C_cost_head lowers the test error against C_none_head (median -71.1 %); stored C_cost against C_none: lowers (-69.1 %)
+  kddcup99 k=1024: C_cost_head lowers the test error against C_none_head (median -79.0 %); stored C_cost against C_none: lowers (-79.0 %)
+  kddcup99 k=4096: C_cost_head lowers the test error against C_none_head (median -68.0 %); stored C_cost against C_none: lowers (-68.0 %)
+  shuttle k=256: C_cost_head lowers the test error against C_none_head (median -46.0 %); stored C_cost against C_none: lowers (-46.0 %)
+  shuttle k=1024: C_cost_head lowers the test error against C_none_head (median -77.3 %); stored C_cost against C_none: lowers (-77.3 %)

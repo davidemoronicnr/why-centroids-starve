@@ -1,0 +1,17 @@
+degree of homogeneity of the step law in (k,B,n): -0.01  (0 = depends on ratios only)
+degree of homogeneity of the batch law in (k,n):   1.01  (1 = B/k depends on n/k only)
+step law in ratios : alpha0 = 0.824 * m_B^0.90 * m^-0.45 * k^-0.01 * T^-0.11
+batch law in ratios: m_B    = 0.035 * m^0.88 * k^0.01 * T^0.81
+combined: alpha0 ~ 0.0403 * m^0.342 * T^0.619
+combined: updates M = T n / B ~ 28.6 * m^0.12 * T^0.19
+small-alpha thermal fraction theta0 = alpha0/(2 m_B) ~ 0.576 * m^-0.538 * T^-0.191
+             EMA window w = 1/theta0 ~ 1.74 * m^0.538 * T^0.191 points per cluster
+
+  n        k      T |  m=n/k   B(law)  B(pow2)  m_B  alpha0  theta0=alpha0/((2-alpha0) m_B)  window(points/cluster)  updates
+   1e+06   16384   5 |    61.0    86718    65536   4.0  0.343   5.174% -> end of cosine 0.436%         19.3                76
+   1e+06   16384   3 |    61.0    57334    65536   4.0  0.363   5.540% -> end of cosine 0.462%         18.1                46
+   1e+07   65536   3 |   152.6   520809    65536   1.0  0.068   3.521% -> end of cosine 0.341%         28.4               458
+   1e+06    1024   5 |   976.6    60475    65536  64.0  1.000   1.562% -> end of cosine 0.082%         64.0                76
+   1e+08  262144   5 |   381.5  7155565  1048576   4.0  0.146   1.972% -> end of cosine 0.184%         50.7               477
+   1e+05     256   5 |   390.6     6657     8192  32.0  1.000   3.125% -> end of cosine 0.164%         32.0                61
+   1e+07   10000   5 |  1000.0   616927    65536   6.6  0.153   1.261% -> end of cosine 0.117%         79.3               763

@@ -1,0 +1,16 @@
+DGX step d3: n = 15,990,784, k = 262,144, T = 3; NVIDIA A100-SXM4-40GB, 39.49 GiB (driver 580.196.07), host dgx; parts 2; code at git eaef235; torch 2.15.0+cu132 (CUDA 13.2), triton 3.9.0
+  data: 16,100,784 rows in the file; fingerprints {'val': True, 'test': True, 'train_rows': True}; extra training rows from 1110000
+
+Medians over seeds [1, 2, 3] (measurements 'epochs'); starved = below 5 % of the mean size, % of k, at the end
+  arm        n starved % revivals     train      test       aux   run s  ms/upd
+  lloyd25    3      0.82        0  0.295104  0.316572  0.314900  2982.8     nan
+  L_rev      3      0.01   117673  0.293957  0.316215  0.313626   952.9  7813.9
+  L_norev    3     30.95        0  0.302828  0.323165  0.320638   954.3  7826.5
+  H_norev    3      0.00        0  0.292769  0.315217  0.313241  1026.7  9427.6
+
+Against the previous step on the A100 (results/2026-11-23_dgx_d2: k = 65,536, seeds [1, 2, 3, 4, 5])
+L1  L_norev starved at the end 30.95 % against 30.09 % (within 3 points?) -> HOLDS
+L2  H_norev starved at the end 0.001 % (fewer than 1 %?) -> HOLDS
+L3  L_rev's gain over lloyd25 in train MSE 0.389 % against 0.393 % (within 0.15 points?) -> HOLDS
+L4  H_norev against L_rev: train -0.404 %, test (aux) -0.123 % (both below 0?) -> HOLDS
+-> L1 HOLDS, L2 HOLDS, L3 HOLDS, L4 HOLDS; kill (the account is local to k near 65,536) not triggered

@@ -1,0 +1,165 @@
+sh lloyd25 train median                                      0.3620765231861929
+sh lloyd25 test median                                       0.3894719076778972
+sh L_norev starved counts                                    [4623, 4630, 4660, 4676, 4687, 4704, 4723, 4726, 4727, 4736]
+sh L_norev starved median %, min, max                        28.6590576171875 28.216552734375 28.90625
+sh lloyd25 starved median %                                  0.4486083984375
+sh L_norev ckpt u=1 median %                                 22.5677490234375
+sh L_norev ckpt u=2 median %                                 24.5330810546875
+sh L_norev ckpt u=3 median %                                 25.1220703125
+sh L_norev ckpt u=4 median %                                 25.4150390625
+sh L_norev ckpt u=6 median %                                 26.055908203125
+sh L_norev ckpt u=48 median %                                28.7078857421875
+sh L_norev final starved counts                              [4623, 4630, 4660, 4676, 4687, 4704, 4723, 4726, 4727, 4736]
+sh H_norev ckpt u=1 median %                                 22.5677490234375
+sh H_norev ckpt u=2 median %                                 4.595947265625
+sh H_norev ckpt u=3 median %                                 0.555419921875
+sh H_norev ckpt u=4 median %                                 0.115966796875
+sh H_norev ckpt u=6 median %                                 0.018310546875
+sh H_norev ckpt u=48 median %                                0.0
+sh H_norev final starved counts                              [0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+sh H_rev ckpt u=1 median %                                   22.5677490234375
+sh H_rev ckpt u=2 median %                                   4.595947265625
+sh H_rev ckpt u=3 median %                                   0.555419921875
+sh H_rev ckpt u=4 median %                                   0.115966796875
+sh H_rev ckpt u=6 median %                                   0.0152587890625
+sh H_rev ckpt u=48 median %                                  0.0
+sh H_rev final starved counts                                [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+sh L_rev ckpt u=1 median %                                   22.5677490234375
+sh L_rev ckpt u=2 median %                                   24.5330810546875
+sh L_rev ckpt u=3 median %                                   25.1220703125
+sh L_rev ckpt u=4 median %                                   25.4150390625
+sh L_rev ckpt u=6 median %                                   1.25732421875
+sh L_rev ckpt u=48 median %                                  0.0
+sh L_rev final starved counts                                [0, 0, 0, 0, 0, 0, 1, 2, 2, 2]
+sh revivals H_rev median                                     13.5
+sh revivals L_rev median                                     6877.0
+pred3 H_norev vs H_rev train                                 (0.001230263533447129, -0.009830202129801346, 0.010951989647867144, 10)
+pred3 L_norev vs L_rev train                                 (3.0118626971667783, 2.9183343802092754, 3.0478424238401303, 10)
+pred5 H_rev vs L_rev train                                   (-0.3289092442596009, -0.36681084574056166, -0.3055298161294684, 10)
+pred5 H_rev vs L_rev test                                    (-0.14166016797285685, -0.3555081702786511, -0.03143396883567018, 10)
+H_norev vs L_rev train (sh)                                  (-0.3270935212358217, -0.36185668513560865, -0.3138271315003882, 10)
+H_rev vs lloyd25 train                                       (-0.7125001616865745, -0.7214086671716635, -0.6950492411072928, 10)
+H_norev vs lloyd25 train                                     (-0.7117501411879668, -0.7170288984393536, -0.6841733731803634, 10)
+L_rev vs lloyd25 train                                       (-0.38389670224514005, -0.4031436881402617, -0.3399240426320227, 10)
+audit r_P median lloyd25                                     468.5 10
+audit r_P median L_rev                                       268.0 10
+audit r_P median H_rev                                       100.0 10
+audit r_P median H_norev                                     100.0 10
+first_check_nj_le1 L_rev median                              0.8689041862187201
+s1 full starved median %                                     0.4486083984375
+s1 lloyd25 starved median %                                  0.4486083984375
+s1 batch_x0.25 u=1 median % (n=10), B, rows/centroid/batch   12.005615234375 16384 1.0
+s1 batch_x0.25 final starved median % (10 seeds)             59.393310546875
+s1 batch_x0.25 final starved median % (seeds 1-5)            59.381103515625
+s1 batch_x0.25 window                                        4.541719421977323
+s1 batch_x0.5 u=1 median % (n=10), B, rows/centroid/batch    23.486328125 32768 2.0
+s1 batch_x0.5 final starved median % (10 seeds)              46.54541015625
+s1 batch_x0.5 final starved median % (seeds 1-5)             46.76513671875
+s1 batch_x0.5 window                                         9.083438843954646
+s1 epoch u=1 median % (n=10), B, rows/centroid/batch         22.5677490234375 65536 4.0
+s1 epoch final starved median % (10 seeds)                   28.6590576171875
+s1 epoch final starved median % (seeds 1-5)                  28.826904296875
+s1 epoch window                                              18.16687768790929
+s1 batch_x2 u=1 median % (n=10), B, rows/centroid/batch      12.58544921875 131072 8.0
+s1 batch_x2 final starved median % (10 seeds)                13.1805419921875
+s1 batch_x2 final starved median % (seeds 1-5)               13.201904296875
+s1 batch_x2 window                                           36.33375537581858
+s1 batch_x4 u=1 median % (n=10), B, rows/centroid/batch      5.1666259765625 262144 16.0
+s1 batch_x4 final starved median % (10 seeds)                4.8980712890625
+s1 batch_x4 final starved median % (seeds 1-5)               4.94384765625
+s1 batch_x4 window                                           72.66751075163717
+s1 alpha_x0.25 u=1 median % (n=10), B, rows/centroid/batch   22.5677490234375 65536 4.0
+s1 alpha_x0.25 final starved median % (10 seeds)             54.6661376953125
+s1 alpha_x0.25 final starved median % (seeds 1-5)            54.815673828125
+s1 alpha_x0.25 window                                        4.541719421977323
+s1 alpha_x0.5 u=1 median % (n=10), B, rows/centroid/batch    22.5677490234375 65536 4.0
+s1 alpha_x0.5 final starved median % (10 seeds)              40.478515625
+s1 alpha_x0.5 final starved median % (seeds 1-5)             40.52734375
+s1 alpha_x0.5 window                                         9.083438843954644
+s1 alpha_x2 u=1 median % (n=10), B, rows/centroid/batch      22.5677490234375 65536 4.0
+s1 alpha_x2 final starved median % (10 seeds)                23.4588623046875
+s1 alpha_x2 final starved median % (seeds 1-5)               23.638916015625
+s1 alpha_x2 window                                           36.33375537581859
+s1 alpha_x4 u=1 median % (n=10), B, rows/centroid/batch      22.5677490234375 65536 4.0
+s1 alpha_x4 final starved median % (10 seeds)                21.917724609375
+s1 alpha_x4 final starved median % (seeds 1-5)               22.271728515625
+s1 alpha_x4 window                                           72.66751075163717
+s1 iid starved median %                                      31.23779296875
+s1b warm_lloyd final median % (10 seeds)                     8.6669921875
+s1b warm_lloyd final median % (seeds 1-5)                    8.65478515625
+s1b warm_lloyd u=1 median %                                  0.7537841796875
+s1b warm_lloyd u=2 median %                                  1.080322265625
+s1b warm_lloyd u=4 median %                                  1.7364501953125
+s1b warm_lloyd u=8 median %                                  3.125
+s1b warm_lloyd u=12 median %                                 4.74853515625
+s1b warm_lloyd u=16 median %                                 6.04248046875
+s1b warm_lloyd u=24 median %                                 8.7738037109375
+s1b warm_lloyd u=32 median %                                 8.8134765625
+s1b warm_lloyd u=48 median %                                 8.6700439453125
+pooled clusters total                                        163840
+nj=0: share %, starved end %, count                          13.58642578125 83.1716082659479 18514 22260
+nj=1: share %, starved end %, count                          16.845703125 71.26449275362319 19669 27600
+nj=2: share %, starved end %, count                          15.224609375 27.641917896087236 6895 24944
+nj=3: share %, starved end %, count                          12.3773193359375 7.5595443562305835 1533 20279
+nj=4: share %, starved end %, count                          9.593505859375 1.393307036518641 219 15718
+nj=5: share %, starved end %, count                          7.4627685546875 0.4252882963932281 52 12227
+nj=6: share %, starved end %, count                          5.648193359375 0.09725524097687487 9 9254
+nj=7: share %, starved end %, count                          4.29443359375 0.0 0 7036
+n_j>=6 max starved-end %                                     0.09725524097687487
+share starved at end already at u1                           33174 46892 70.74554294975688
+mean n_j = B/k                                               4.0
+wl alpha points                                              [(4.541719421977323, 53.179931640625), (9.083438843954644, 32.269287109375), (18.16687768790929, 8.65478515625), (36.33375537581859, 1.57470703125), (72.66751075163717, 0.665283203125)]
+W_c alpha                                                    56.30475621962287
+wl batch points                                              [(4.541719421977323, 58.23974609375), (9.083438843954646, 34.881591796875), (18.16687768790929, 8.65478515625), (36.33375537581858, 1.531982421875), (72.66751075163717, 0.628662109375)]
+W_c batch                                                    54.65029964383679
+D plugin min200, ustat min20                                 31.231151973602117 43.56403027999334
+ratios min, max                                              1.2544821792793306 1.8028395579904966
+all ratio combos                                             1.2924597622796317 1.2544821792793306 1.8028395579904966 1.7498649966555675
+s3 T=3 full_rev vs mb_rev train                              (0.769308103792743, 0.7453137157472645, 0.7971401330713501, 5)
+s3 T=3 H_rev vs mb_rev train                                 (-0.3203074899621128, -0.3500199985407737, -0.3059218538216002, 5)
+s3 T=3 H_rev vs mb_rev test                                  (-0.11985693573953737, -0.34176760379369675, -0.02099844465326406, 5)
+s3 T=3 H_rev vs mb_rev test per seed                         [-0.34176760379369675, -0.18005013075891307, -0.11985693573953737, -0.08700837798182315, -0.02099844465326406]
+s3 T=3 keys final                                            ['starved', 'lt10', 'empty', 'imbalance']
+s3 T=3 iid_rev +20 vs Lloyd45                                (-0.5121802054935065, -0.5290374530334097, -0.4978259550673436, 5)
+s3 T=3 mb_rev vs lloyd train/test                            (-0.39443243384887916, -0.4070370502337717, -0.36696093337398317, 5) (-0.42125933067591603, -0.5873542823619293, -0.24641622136403196, 5)
+s3 T=3 wl_rev vs lloyd train/test                            (-0.4681668105016912, -0.48368489608759946, -0.44997728765655554, 5) (-0.4475598936219738, -0.7005825302346169, -0.23843914079101358, 5)
+s3 T=5 full_rev vs mb_rev train                              (1.1862612263827899, 1.1635464128560535, 1.18970822816169, 5)
+s3 T=5 H_rev vs mb_rev train                                 (-0.24756079395357178, -0.2611955412922917, -0.22293972817414298, 5)
+s3 T=5 H_rev vs mb_rev test                                  (-0.1150157971084198, -0.1722212617734642, 0.16722869823884157, 5)
+s3 T=5 H_rev vs mb_rev test per seed                         [-0.1722212617734642, -0.1629586888500123, -0.1150157971084198, 0.15536145722321315, 0.16722869823884157]
+s3 T=5 keys final                                            ['starved', 'lt10', 'empty', 'imbalance']
+s3 T=5 iid_rev +20 vs Lloyd45                                (-0.7837196610998132, -0.7968044949725028, -0.7807106718847878, 5)
+s3 T=5 mb_rev vs lloyd train/test                            (-1.0265488092398134, -1.0408768033814741, -1.0167098919721007, 5) (-0.7380635446372796, -0.8155573074371869, -0.46407674753159434, 5)
+s3 T=5 wl_rev vs lloyd train/test                            (-1.0663616259308117, -1.0803880984021408, -1.0575993909742065, 5) (-0.6523925788448515, -0.8877674798028812, -0.532083332300759, 5)
+P1 faiss25 vs sh lloyd25 train per seed                      [-0.0011562200420422997, -7.26481047985672e-05, -8.991259277113528e-05, -0.0010049445677950963, -0.004681903013448174]
+P1 max abs                                                   0.004681903013448174
+dec H_norev vs L_rev aux                                     (-0.12010732965999082, -0.16787407364386997, -0.04585349746402123, 10)
+d1 measure                                                   'full' {'lloyd25': [1, 2, 3, 4, 5], 'L_norev': [1, 2, 3, 4, 5], 'H_rev': [1, 2, 3, 4, 5], 'L_rev': [1, 2, 3, 4, 5], 'H_norev': [1, 2, 3, 4, 5]}
+d1 L_norev starved counts                                    [4621, 4680, 4699, 4745, 4780]
+d1 L_norev starved median %                                  28.680419921875
+d1 H_norev starved counts                                    [0, 0, 0, 0, 0]
+R3 lloyd25 train, test, aux                                  -0.0001854682623703141 0.0022120799208380504 0.0007437503187324168
+R3 L_rev train, test, aux                                    0.012829153606341848 0.03262497472544812 0.03673564155426412
+R3 L_norev train, test, aux                                  -0.0029205753607652873 -0.06285095300230248 None
+R3 H_norev train, test, aux                                  0.0022787278462166327 0.10921364328635441 0.0029616307356095106
+R3 H_rev train, test, aux                                    0.004829528389205251 0.022962561306960616 None
+2026-11-23_dgx_d1 k=16384 n=1000000 n/k                      61.03515625
+2026-11-23_dgx_d1 L_norev starved counts / median %          [4621, 4680, 4699, 4745, 4780] 28.680419921875
+2026-11-23_dgx_d1 H_norev starved counts                     [0, 0, 0, 0, 0]
+2026-11-23_dgx_d1 L_rev vs lloyd25 train                     (-0.3871195673020189, -0.3976420510604206, -0.3667521070396029, 5)
+2026-11-23_dgx_d1 H_norev vs L_rev train                     (-0.3287302273277115, -0.33511417290591483, -0.32069482092317303, 5)
+2026-11-23_dgx_d1 H_norev vs L_rev aux                       (-0.13323473362281124, -0.1784960000459579, -0.026690433706078043, 5)
+2026-11-23_dgx_d2 k=65536 n=3997696 n/k                      61.0
+2026-11-23_dgx_d2 L_norev starved counts / median %          [19641, 19648, 19717, 19769, 19832] 30.08575439453125
+2026-11-23_dgx_d2 H_norev starved counts                     [0, 0, 0, 0, 0]
+2026-11-23_dgx_d2 L_rev vs lloyd25 train                     (-0.39324296620401045, -0.4065231861141827, -0.38469220924669534, 5)
+2026-11-23_dgx_d2 H_norev vs L_rev train                     (-0.36006841034578185, -0.37479581001186313, -0.35409358935862834, 5)
+2026-11-23_dgx_d2 H_norev vs L_rev aux                       (-0.10729883946729579, -0.1797855340446075, -0.09162480205996415, 5)
+2026-11-23_dgx_d3 k=262144 n=15990784 n/k                    61.0
+2026-11-23_dgx_d3 L_norev starved counts / median %          [81102, 81130, 81200] 30.948638916015625
+2026-11-23_dgx_d3 H_norev starved counts                     [0, 2, 3]
+2026-11-23_dgx_d3 L_rev vs lloyd25 train                     (-0.3891373821500732, -0.39248936530753564, -0.3828907530070702, 3)
+2026-11-23_dgx_d3 H_norev vs L_rev train                     (-0.4040578584479704, -0.40417055903551047, -0.40152823526964365, 3)
+2026-11-23_dgx_d3 H_norev vs L_rev aux                       (-0.12278594583371438, -0.17508029627740784, -0.08124820784730646, 3)
+d3 first_check_nj_le1                                        [0.890037560364872, 0.8910016451682126, 0.8917714790793231]
+s0 keys ['arm', 'seed', 'revival', 'test_mse', 'train_mse_last_codes_subset', 'train_mse_final', 'final', 'last_epoch', 'revived', 'seconds', 'peak_gpu_mib', 'kernels', 'B', 'alpha0', 'updates', 'finite']

@@ -1,0 +1,42 @@
+{
+ "script": "at_scale/s2_revival_anatomy.py",
+ "profile": "reduced",
+ "n": 250000,
+ "k": 4096,
+ "T": 3,
+ "d": 96,
+ "seeds": [
+  99
+ ],
+ "variants": [
+  "mb_0.1",
+  "full_0.1",
+  "full_0.3"
+ ],
+ "law": {
+  "B": 16384,
+  "alpha0": 0.3665460416967571
+ },
+ "started": "2026-11-22T00:48:21",
+ "host": "laptop",
+ "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB",
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "faiss": "1.16.0",
+  "faiss_install": "PyPI wheel faiss-cpu, not built from source",
+  "torch": "2.15.0+cu132",
+  "triton": "3.9.0"
+ },
+ "git_commit": "9a2344e",
+ "git_dirty": false,
+ "data": {
+  "file": "data/deep1b/base.1B.fbin",
+  "fingerprints_match": {
+   "val": true,
+   "test": true,
+   "train_rows": true
+  },
+  "n_test": 5000
+ }
+}

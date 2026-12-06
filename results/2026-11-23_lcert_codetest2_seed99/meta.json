@@ -1,0 +1,60 @@
+{
+ "script": "at_scale/landscape_certificate.py",
+ "profile": "reduced",
+ "n": 250000,
+ "k": 4096,
+ "seeds": [
+  99
+ ],
+ "arms": [
+  "lloyd25",
+  "L_rev",
+  "H_norev",
+  "L_norev",
+  "pisces",
+  "hmeans"
+ ],
+ "versions": [
+  "lloyd20",
+  "raw"
+ ],
+ "sources": {
+  "lloyd25": "centroids/2026-11-23_dgx_codetest/lloyd25_seed{s}_full.npy",
+  "L_rev": "centroids/2026-11-23_dgx_codetest/L_rev_seed{s}_full.npy",
+  "H_norev": "centroids/2026-11-23_dgx_codetest/H_norev_seed{s}_full.npy",
+  "L_norev": "centroids/2026-11-23_dgx_codetest/L_norev_seed{s}_full.npy",
+  "pisces": "centroids/2026-11-22_bl_codetest_seed99/pisces_seed{s}.npy",
+  "hmeans": "centroids/2026-11-22_bl_codetest_seed99/hmeans_seed{s}.npy"
+ },
+ "thetas": [
+  1e-07,
+  1e-06,
+  1e-05,
+  0.0001,
+  0.001
+ ],
+ "rounds": 5,
+ "tol_rel": 1e-09,
+ "q1_tries": 50,
+ "kcand": 4,
+ "started": "2026-11-23T15:56:50",
+ "host": "laptop",
+ "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB",
+ "versions_sw": {
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "torch": "2.15.0+cu132"
+ },
+ "git_commit": "dbec3d4",
+ "git_dirty": false,
+ "data": {
+  "file": "data/deep1b/base.1B.fbin",
+  "fingerprints_match": {
+   "val": true,
+   "test": true,
+   "train_rows": true
+  },
+  "aux_sha256": "2a3b1c38a9cfb9c2beede4eef8df3be8a9a81c3044a72a48bcfcfa4075e08b73"
+ },
+ "centroids_folder": "centroids/2026-11-23_lcert_codetest2_seed99"
+}

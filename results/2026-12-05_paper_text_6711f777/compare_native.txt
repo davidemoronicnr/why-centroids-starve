@@ -1,0 +1,6 @@
+files of faiss/ that differ between b14b3d69 and v1.16.1: 87
+  faiss/utils/distances.cpp at b14b3d69: ['accumulate_cluster_sums', 'accumulate_removal_stats', 'update_removal_axes']
+  faiss/utils/distances.cpp at v1.16.1: ['accumulate_cluster_sums', 'accumulate_removal_stats', 'update_removal_axes']
+  faiss/utils/distances.h at b14b3d69: ['accumulate_cluster_sums', 'accumulate_removal_stats', 'update_removal_axes']
+  faiss/utils/distances.h at v1.16.1: ['accumulate_cluster_sums', 'accumulate_removal_stats', 'update_removal_axes']
+changed files holding one of ['accumulate_cluster_sums', 'accumulate_removal_stats', 'update_removal_axes']: 2

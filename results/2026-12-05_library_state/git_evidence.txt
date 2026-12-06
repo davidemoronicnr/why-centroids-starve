@@ -1,0 +1,96 @@
+# Step 3 of the prompt of section 6 of the note of 5 Dec 2026: Faiss fetched on 2026-12-05T09:45:05+01:00 into the blobless clone .venv/src/faiss_main
+# head of main: 8347d00d18539ab6a5f97c5acef414d03865cf6e  2026-12-04T15:27:23-08:00 Pass `--output-on-failure` to CTest in `build_cmake`
+
+$ git tag -l "v1.1[5-9]*"
+v1.15.0
+v1.15.1
+v1.16.0
+v1.16.1
+
+$ git tag -l | sort -V | tail -5
+v1.15.0
+v1.15.1
+v1.16.0
+v1.16.1
+v20180223
+
+$ git tag --contains 16a95d63   (no output = no tag)
+v1.16.1
+
+$ git tag --contains 0c0f2036   (no output = no tag)
+v1.16.1
+
+$ git tag --contains b14b3d69   (no output = no tag)
+v1.16.1
+
+$ git log --format="%H %cI %an | %s" b14b3d69..origin/main -- contrib/e_means
+0e2eec6683ebce6d37652b3fefc489f2ff15182b 2026-12-04T06:50:59-08:00 Gergely Szilvasy | e-means: use the fused Triton EMA for IVF auto backend (#5935)
+db6c3eab941e63e4ec56cc2f521a68c8ccc361aa 2026-12-04T01:53:23-08:00 Swann Bessa | Balanced e-means (#6000)
+
+$ git diff --stat b14b3d69 origin/main -- contrib/e_means
+ contrib/e_means/README.md                 |   82 +-
+ contrib/e_means/__init__.py               |   13 +
+ contrib/e_means/balanced_distributed.py   |  186 ++++
+ contrib/e_means/balanced_recipe.py        |  194 +++++
+ contrib/e_means/balanced_triton.py        |  757 +++++++++++++++++
+ contrib/e_means/base.py                   |   95 ++-
+ contrib/e_means/cute.py                   |    9 +
+ contrib/e_means/e_means.py                |  147 ++--
+ contrib/e_means/e_means_balanced.py       | 1323 +++++++++++++++++++++++++++++
+ contrib/e_means/e_means_balanced_numpy.py |  889 +++++++++++++++++++
+ contrib/e_means/e_means_distributed.py    |  263 +++++-
+ contrib/e_means/e_means_quantized.py      |    5 +-
+ contrib/e_means/e_means_torch.py          |  689 ++++++++-------
+ contrib/e_means/sharded_centroids_ivf.py  |   32 +
+ contrib/e_means/torch_backend.py          |  109 ++-
+ contrib/e_means/triton_assignment.py      |   50 +-
+ 16 files changed, 4427 insertions(+), 416 deletions(-)
+
+$ git log --format="%H %cI %an | %s" b14b3d69..origin/main | wc -l   (commits on main since b14b3d69, any path)
+19
+
+$ git for-each-ref refs/tags/v1.16.1 refs/tags/v1.16.0 --format="%(refname:short) %(objecttype) %(*objectname)%(objectname) %(creatordate:iso-strict) %(taggername)"
+v1.16.0 commit  6ccfd5f9be2283ebc037564bb45c6ba63b71e96a 2026-11-09T20:32:18-08:00 
+v1.16.1 commit  44f29b1cbd60a48af764a37d2eacf3fbe3bd004f 2026-12-04T14:29:24-08:00 
+
+$ git log -1 --format="%H %cI %an | %s" v1.16.1
+44f29b1cbd60a48af764a37d2eacf3fbe3bd004f 2026-12-04T14:29:24-08:00 Michael Norris | Increment to next release, v1.16.1 (#6042)
+
+$ git merge-base --is-ancestor v1.16.1 origin/main && echo "v1.16.1 is on main" || echo "v1.16.1 is not an ancestor of main"
+v1.16.1 is on main
+$ git merge-base v1.16.1 origin/main
+44f29b1cbd60a48af764a37d2eacf3fbe3bd004f 2026-12-04T14:29:24-08:00 | Increment to next release, v1.16.1 (#6042)
+
+$ git log --format="%H %cI %an | %s" v1.16.0..v1.16.1 -- contrib/e_means
+0e2eec6683ebce6d37652b3fefc489f2ff15182b 2026-12-04T06:50:59-08:00 Gergely Szilvasy | e-means: use the fused Triton EMA for IVF auto backend (#5935)
+db6c3eab941e63e4ec56cc2f521a68c8ccc361aa 2026-12-04T01:53:23-08:00 Swann Bessa | Balanced e-means (#6000)
+b14b3d693161c7b1cbc5f2e398c8234b42b04c8b 2026-11-25T11:59:21-08:00 Gergely Szilvasy | Avoid copying strided input during E-means closing (#5987)
+0c0f203669a5b7493260b268351280064f8fe561 2026-11-25T10:14:11-08:00 Swann Bessa | e-means: move a revival candidate only if its split pays (#5975)
+1bafdcc9658be66274efaf229d009f339363bf67 2026-11-25T04:53:04-08:00 ribhuji | Preserve native E-Means assignment precision under autocast (#5958)
+6074b69e98a736f5be370c69043b346370a1b3be 2026-11-24T07:11:43-08:00 Gergely Szilvasy | Complete encoded and centroid-sharded cost-based revival (#5954)
+dc4a261ff23ddf467dd94e7dd698af4d3ee9ebef 2026-11-23T07:47:23-08:00 Matthijs Douze | e-means: fractional epochs and scalable BF16 IVF training (#5918)
+16a95d63f2980b90c19e5308b4baec8f050b9b5b 2026-11-22T01:07:26-08:00 lcabannes | e-means: cost-based cluster revival (#5915)
+108b92a248790b0f065f57deeb072039f75efca5 2026-11-17T19:05:33-08:00 ItsPitt | ROCm 10 Update for CI Runner (#5922)
+2b648f0605f2ef3d14c4705350f8a0b214463878 2026-11-10T20:27:56-08:00 Michael Norris | Add DeterministicNNDescent, a KNN graph build that does not depend on the thread count, and faster e-means sums (#5849)
+
+$ git diff --stat b14b3d69 v1.16.1 -- contrib/e_means   (empty = identical)
+ contrib/e_means/README.md                 |   82 +-
+ contrib/e_means/__init__.py               |   13 +
+ contrib/e_means/balanced_distributed.py   |  186 ++++
+ contrib/e_means/balanced_recipe.py        |  194 +++++
+ contrib/e_means/balanced_triton.py        |  757 +++++++++++++++++
+ contrib/e_means/base.py                   |   95 ++-
+ contrib/e_means/cute.py                   |    9 +
+ contrib/e_means/e_means.py                |  147 ++--
+ contrib/e_means/e_means_balanced.py       | 1323 +++++++++++++++++++++++++++++
+ contrib/e_means/e_means_balanced_numpy.py |  889 +++++++++++++++++++
+ contrib/e_means/e_means_distributed.py    |  263 +++++-
+ contrib/e_means/e_means_quantized.py      |    5 +-
+ contrib/e_means/e_means_torch.py          |  689 ++++++++-------
+ contrib/e_means/sharded_centroids_ivf.py  |   32 +
+ contrib/e_means/torch_backend.py          |  109 ++-
+ contrib/e_means/triton_assignment.py      |   50 +-
+ 16 files changed, 4427 insertions(+), 416 deletions(-)
+
+$ git log --oneline origin/main...v1.16.1 | wc -l; git log --format="%h %cI | %s" origin/main..v1.16.1   (on the tag, not on main)
+1

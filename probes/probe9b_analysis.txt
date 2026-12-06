@@ -1,0 +1,11 @@
+lloyd25          train 9.2586  components with a centroid 846  centroids sharing a component 243  revivals 0
+em               train 8.7686  components with a centroid 883  centroids sharing a component 188  revivals 142
+     deleted clusters: duplicates 70%; true mass / mean: median 0.06 (quartiles 0.02-0.15); cost of deletion (loss units, x1e-3): median 0.08, sum 0.224
+     donors: mass / mean median 1.38; donors that share a component 27%; revivals in the first third of the updates 91%
+em_norev         train 9.1707  components with a centroid 846  centroids sharing a component 248  revivals 0
+em_tau0.3        train 9.1651  components with a centroid 808  centroids sharing a component 285  revivals 493
+     deleted clusters: duplicates 42%; true mass / mean: median 0.24 (quartiles 0.16-0.33); cost of deletion (loss units, x1e-3): median 4.33, sum 2.159
+     donors: mass / mean median 1.29; donors that share a component 29%; revivals in the first third of the updates 83%
+em_full_tau0.3   train 9.2740  components with a centroid 811  centroids sharing a component 274  revivals 198
+     deleted clusters: duplicates 38%; true mass / mean: median 0.23 (quartiles 0.19-0.27); cost of deletion (loss units, x1e-3): median 4.58, sum 0.733
+     donors: mass / mean median 1.21; donors that share a component 28%; revivals in the first third of the updates 91%

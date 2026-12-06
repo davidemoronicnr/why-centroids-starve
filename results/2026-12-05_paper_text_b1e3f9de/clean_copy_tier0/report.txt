@@ -1,0 +1,10 @@
+verify.py, label laptop-clean, 2026-12-05T134708Z UTC
+machine: Linux 6.18.58.1-microsoft-standard-WSL2 (WSL 2), 11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz, 8 logical CPUs; GPU: none visible; Python 3.12.3; packages {'numpy': None, 'scipy': None, 'torch': None, 'faiss': None, 'triton': None, 'pytest': None}
+
+== tier 0
+  verify/derived/derived_numbers.py: identical to its stored output
+  verify/derived/derived_pairs.py: identical to its stored output
+  297 table cells compared (347 numbers): 297 match, 0 do not; abstract: 12 of 12 fine; 39 cells within min(1e-3, a tenth of the last digit) of a rounding boundary; 20 numeric cells not recomputed (labels)
+tier 0: PASS [0.1 s]
+
+summary: tier 0 PASS

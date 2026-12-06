@@ -1,0 +1,13 @@
+Paired differences, A against B, % (from results/2026-11-22_sh_decompose/runs.jsonl)
+H_cnt_norev against H_norev, seeds [1, 2, 3, 4, 5]
+  train median +0.354 (range +0.352 to +0.364); per seed +0.352 +0.354 +0.364 +0.352 +0.358
+  test  median -0.119 (range -0.230 to +0.013); per seed -0.119 -0.230 -0.178 -0.054 +0.013
+  aux   median -0.195 (range -0.255 to -0.146); per seed -0.146 -0.239 -0.195 -0.255 -0.165
+H_hm_rev against H_norev, seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  train median +0.089 (range +0.081 to +0.100); per seed +0.090 +0.082 +0.083 +0.089 +0.089 +0.086 +0.100 +0.100 +0.081 +0.100
+  test  median -0.065 (range -0.298 to +0.231); per seed -0.279 -0.018 -0.298 +0.231 +0.016 -0.073 -0.057 +0.038 -0.159 -0.144
+  aux   median -0.065 (range -0.147 to -0.029); per seed -0.052 -0.118 -0.095 -0.147 -0.029 -0.034 -0.032 -0.036 -0.078 -0.098
+H_cnt_norev against Hartigan25, seeds [1, 2, 3, 4, 5]
+  train median +1.335 (range +1.327 to +1.346); per seed +1.327 +1.346 +1.339 +1.333 +1.335
+  test  median +0.078 (range -0.129 to +0.247); per seed +0.078 -0.063 +0.247 -0.129 +0.101
+  aux   median -0.056 (range -0.089 to -0.025); per seed -0.025 -0.083 -0.026 -0.089 -0.056

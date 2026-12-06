@@ -1,0 +1,68 @@
+verify.py, label laptop-clean, 2026-12-03T125257Z UTC
+machine: Linux 6.18.58.1-microsoft-standard-WSL2 (WSL 2), 11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz, 8 logical CPUs; GPU: NVIDIA GeForce RTX 3050 Ti Laptop GPU; Python 3.12.3; packages {'numpy': '2.5.5', 'scipy': '1.18.1', 'torch': '2.15.0+cu132', 'faiss': '1.16.0', 'triton': '3.9.0', 'pytest': '9.2.0'}
+
+== tier 0
+  verify/derived/derived_numbers.py: identical to its stored output
+  verify/derived/derived_pairs.py: identical to its stored output
+  297 table cells compared (347 numbers): 297 match, 0 do not; abstract: 12 of 12 fine; 39 cells within min(1e-3, a tenth of the last digit) of a rounding boundary; 20 numeric cells not recomputed (labels)
+tier 0: PASS [0.1 s]
+
+== tier 1
+  PASS    test_kish.test_kish_recursion_matches_explicit_weights (0.0 s)
+  PASS    test_kish.test_kish_weight_formula (0.0 s)
+  PASS    test_identities.test_hartigan_factor (0.3 s)
+  PASS    test_identities.test_new_row (0.3 s)
+  PASS    test_identities.test_row_in_centroid (0.3 s)
+  PASS    test_section5.test_certificate_never_below_exact_merge_level (26.5 s)
+  PASS    test_section5.test_lemma1_and_deletion_cost (0.0 s)
+  PASS    test_section5.test_tie_example_merges_at_two_ninths (0.7 s)
+  PASS    test_two_implementations.test_two_implementations (24.0 s)
+  PASS    test_probe_compare.test_altered_copies (0.0 s)
+  PASS    test_probe_compare.test_outputs_of_other_machines_pass (0.0 s)
+  PASS    test_probe_compare.test_stored_output_against_itself (0.0 s)
+  PASS    test_report_scrub.test_macos_report_holds_no_private_string (0.0 s)
+  PASS    test_report_scrub.test_old_scrub_missed_the_windows_path (0.0 s)
+  PASS    test_report_scrub.test_scrub_of_plain_text_keeps_other_words (0.0 s)
+  PASS    test_report_scrub.test_windows_report_holds_no_private_string (0.0 s)
+  PASS    probes/test_theory.py against the stored output, by content: same; residuals 4.3e-11, 1.7e-09, 1.3e-15, 6.2e-10, 6.0e-16 (bounds F(saddle) 1e-07, Lloyd(minimum) 1e-13) (203.2 s)
+tier 1: PASS [255.4 s]
+
+== tier 2
+  tier 2 lloyd25  train 0.404735  starved    10  (220.7 s)
+  tier 2 L_norev  train 0.415531  starved  1126  (43.9 s)
+  tier 2 H_norev  train 0.402075  starved     0  (62.3 s)
+  lloyd25  against the laptop's reference: train +0.00000 %, starved +0
+  L_norev  against the laptop's reference: train +0.00000 %, starved +0
+  H_norev  against the laptop's reference: train +0.00000 %, starved +0
+  C1 L_norev starves >= 25 %: HOLDS
+  C2 H_norev starves < 0.1 %: HOLDS
+  C3 H_norev train >= 0.6 % below lloyd25: HOLDS
+  C4 L_norev train >= 2 % above lloyd25: HOLDS
+tier 2: PASS [327.3 s]
+
+== tier 3
+  reproduce_central.sh: exit 0
+    Reproduction of seed 1 on NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB (faiss 1.16.0, torch 2.15.0+cu132)
+    arm      measure    this run     laptop      diff     tol             A100      diff
+    lloyd25  train      0.362116   0.362116  -0.0000%  0.002%   ok    0.362115  +0.0004%
+    lloyd25  paper      0.389295   0.389297  -0.0005%   0.03%   ok    0.389334  -0.0101%
+    lloyd25  aux        0.385538   0.385538  -0.0001%   0.01%   ok    0.385541  -0.0008%
+    lloyd25  starved          72         72  +0.0000      5   ok          72  +0.0000
+    L_norev  train      0.371397   0.371397  -0.0002%   0.11%   ok    0.371432  -0.0094%
+    L_norev  paper      0.396513   0.396794  -0.0707%   0.25%   ok    0.396349  +0.0413%
+    L_norev  aux        0.392502   0.392808* -0.0778%   0.17%   ok    0.392808  -0.0778%
+    L_norev  starved        4636       4630  +6.0000    210   ok        4680 -44.0000
+    H_norev  train      0.359518   0.359519  -0.0001%   0.04%   ok    0.359521  -0.0008%
+    H_norev  paper      0.387800   0.387806  -0.0016%   0.51%   ok    0.387557  +0.0626%
+    H_norev  aux        0.383524   0.383519  +0.0013%   0.17%   ok    0.383722  -0.0516%
+    H_norev  starved           0          0  +0.0000     16   ok           0  +0.0000
+    (* no laptop value: compared with the A100's run)
+    C1 L_norev starves >= 25 %: HOLDS
+    C2 H_norev starves < 0.1 %: HOLDS
+    C3 H_norev train >= 0.6 % below lloyd25: HOLDS
+    C4 L_norev train >= 2 % above lloyd25: HOLDS
+    Numbers within tolerance of the laptop's runs: PASS; central claims: PASS
+  PASS means the central claims C1-C4 hold. Every number within the laptop's tolerance: yes. That tolerance was measured between two x86-64 machines; a number outside it is reported, and is not a failure of the claims.
+tier 3: PASS [201.6 s]
+
+summary: tier 0 PASS, tier 1 PASS, tier 2 PASS, tier 3 PASS

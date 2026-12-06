@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code or these outputs, please cite the preprint."
+title: "Why centroids starve: code, stored outputs and verification kit"
+version: "1.0"
+date-released: "2026-12-06"
+authors:
+  - family-names: Moroni
+    given-names: Davide
+  - family-names: Pascali
+    given-names: Maria Antonietta
+license: MIT
+repository-code: "https://github.com/davidemoronicnr/why-centroids-starve"
+preferred-citation:
+  type: article
+  title: "Why centroids starve: the averaging bias behind dead-cluster revival in moving-average k-means"
+  authors:
+    - family-names: Moroni
+      given-names: Davide
+    - family-names: Pascali
+      given-names: Maria Antonietta
+  year: 2026
+  notes: "arXiv identifier to be added"

@@ -1,0 +1,48 @@
+{
+ "setting": {
+  "n": 250000,
+  "k": 4096,
+  "T": 3,
+  "seed": 1,
+  "B": 16384,
+  "alpha0": 0.3665460416967571,
+  "start": "default_rng(1).choice(250000, 4096)"
+ },
+ "fingerprints": {
+  "val": true,
+  "test": true,
+  "train_rows": true
+ },
+ "results": {
+  "lloyd25": {
+   "train_mse": 0.40473483269948834,
+   "starved": 10
+  },
+  "L_norev": {
+   "train_mse": 0.41553098689387796,
+   "starved": 1126
+  },
+  "H_norev": {
+   "train_mse": 0.402074692833576,
+   "starved": 0
+  }
+ },
+ "seconds": {
+  "lloyd25": 104.5,
+  "L_norev": 16.3,
+  "H_norev": 21.1
+ },
+ "claims": {
+  "C1 L_norev starves >= 25 %": true,
+  "C2 H_norev starves < 0.1 %": true,
+  "C3 H_norev train >= 0.6 % below lloyd25": true,
+  "C4 L_norev train >= 2 % above lloyd25": true
+ },
+ "start_rows_head": [
+  174699,
+  88654,
+  157755,
+  124440,
+  189248
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "F_exact2": 0.4044447123775728,
+ "exact2_repeat_identical": true,
+ "exact2_reranked_rows": 2,
+ "exact2_low_gap_rows": 3,
+ "F_float32_assign": 0.40444471237757273,
+ "rel_F32_minus_exact2": -1.3725275552480193e-16,
+ "rows_float32_nearest_differs": 0,
+ "F_full64": 0.4044447123775728,
+ "rel_full64_minus_exact2": 0.0,
+ "rows_l1_differs_full64": 0,
+ "rows_l2_differs_full64": 0,
+ "max_abs_delta_diff_over_F": 1.0052692055039203e-19,
+ "lloyd_step_repeat_max_abs_diff": 5.960464477539063e-08,
+ "lloyd_step_repeat_rel_F_diff": 1.9448715457864432e-13,
+ "one_row_delta_median_over_F": 5.893011783178431e-07,
+ "seconds": 11.3,
+ "codebook": "lloyd25 seed 99 lloyd20"
+}

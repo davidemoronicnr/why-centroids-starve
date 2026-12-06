@@ -1,0 +1,41 @@
+2026-12-03T14:53:39Z
+verify.py, label laptop-clean, 2026-12-03T145340Z UTC
+machine: Linux 6.18.58.1-microsoft-standard-WSL2 (WSL 2), 11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz, 8 logical CPUs; GPU: NVIDIA GeForce RTX 3050 Ti Laptop GPU; Python 3.12.3; packages {'numpy': '2.5.5', 'scipy': '1.18.1', 'torch': '2.15.0+cu132', 'faiss': '1.16.0', 'triton': '3.9.0', 'pytest': '9.2.0'}
+
+== tier 0
+  verify/derived/derived_numbers.py: identical to its stored output
+  verify/derived/derived_pairs.py: identical to its stored output
+  297 table cells compared (347 numbers): 297 match, 0 do not; abstract: 12 of 12 fine; 39 cells within min(1e-3, a tenth of the last digit) of a rounding boundary; 20 numeric cells not recomputed (labels)
+tier 0: PASS [0.2 s]
+
+summary: tier 0 PASS
+
+report: replication/laptop-clean_2026-12-03T145340Z/report.txt and report.json
+tier0 exit 0
+verify.py, label laptop-clean, 2026-12-03T145351Z UTC
+machine: Linux 6.18.58.1-microsoft-standard-WSL2 (WSL 2), 11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz, 8 logical CPUs; GPU: NVIDIA GeForce RTX 3050 Ti Laptop GPU; Python 3.12.3; packages {'numpy': '2.5.5', 'scipy': '1.18.1', 'torch': '2.15.0+cu132', 'faiss': '1.16.0', 'triton': '3.9.0', 'pytest': '9.2.0'}
+
+== tier 1
+  PASS    test_kish.test_kish_recursion_matches_explicit_weights (0.1 s)
+  PASS    test_kish.test_kish_weight_formula (0.0 s)
+  PASS    test_identities.test_hartigan_factor (0.4 s)
+  PASS    test_identities.test_new_row (0.2 s)
+  PASS    test_identities.test_row_in_centroid (0.2 s)
+  PASS    test_section5.test_certificate_never_below_exact_merge_level (25.3 s)
+  PASS    test_section5.test_lemma1_and_deletion_cost (0.0 s)
+  PASS    test_section5.test_tie_example_merges_at_two_ninths (1.0 s)
+  SKIPPED test_two_implementations.test_two_implementations (0.0 s): needs data/deep1b/base.1B.fbin ([Errno 2] No such file or directory: './at_scale/../data/deep1b/base.1B.fbin')
+  PASS    test_probe_compare.test_altered_copies (0.0 s)
+  PASS    test_probe_compare.test_outputs_of_other_machines_pass (0.0 s)
+  PASS    test_probe_compare.test_stored_output_against_itself (0.0 s)
+  PASS    test_report_scrub.test_macos_report_holds_no_private_string (0.0 s)
+  PASS    test_report_scrub.test_old_scrub_missed_the_windows_path (0.0 s)
+  PASS    test_report_scrub.test_scrub_of_plain_text_keeps_other_words (0.0 s)
+  PASS    test_report_scrub.test_windows_report_holds_no_private_string (0.0 s)
+  PASS    probes/test_theory.py against the stored output, by content: same; residuals 4.3e-11, 1.7e-09, 1.3e-15, 6.2e-10, 6.0e-16 (bounds F(saddle) 1e-07, Lloyd(minimum) 1e-13) (173.8 s)
+tier 1: PASS (1 skipped: test_two_implementations.test_two_implementations (needs data/deep1b/base.1B.fbin ([Errno 2] No such file or directory: './at_scale/../data/deep1b/base.1B.fbin'))) [201.0 s]
+
+summary: tier 1 PASS
+
+report: replication/laptop-clean_2026-12-03T145351Z/report.txt and report.json
+tier1 exit 0

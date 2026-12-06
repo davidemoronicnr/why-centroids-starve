@@ -1,0 +1,11 @@
+starved fraction (lighter share < 0.05) of two centroids on one blob; columns: batch size B
+   isotropic                      d=16   eff.dim 16.0   alpha=0.35  4:  78%  8:  11%  16:   0%  32:   0%  64:   0%  128:   0%  256:   0%   | half-starvation at a window of 13 points per centroid = 0.78 x effective dimension
+   isotropic                      d=16   eff.dim 16.0   alpha=0.1   4:  13%  8:   2%  16:   0%  32:   0%  64:   0%  128:   0%  256:   0%   | half-starvation at a window of nan points per centroid = nan x effective dimension
+   isotropic                      d=32   eff.dim 32.0   alpha=0.35  4: 100%  8:  98%  16:  29%  32:   4%  64:   2%  128:   0%  256:   0%   | half-starvation at a window of 31 points per centroid = 0.95 x effective dimension
+   isotropic                      d=32   eff.dim 32.0   alpha=0.1   4:  78%  8:  36%  16:   8%  32:   2%  64:   0%  128:   0%  256:   0%   | half-starvation at a window of 61 points per centroid = 1.90 x effective dimension
+   isotropic                      d=64   eff.dim 64.0   alpha=0.35  4: 100%  8: 100%  16:  98%  32:  28%  64:   6%  128:   0%  256:   0%   | half-starvation at a window of 61 points per centroid = 0.95 x effective dimension
+   isotropic                      d=64   eff.dim 64.0   alpha=0.1   4:  98%  8:  76%  16:  30%  32:   8%  64:   3%  128:   1%  256:   0%   | half-starvation at a window of 113 points per centroid = 1.76 x effective dimension
+   isotropic                      d=128  eff.dim 128.0  alpha=0.35  4: 100%  8: 100%  16: 100%  32:  99%  64:  20%  128:   4%  256:   1%   | half-starvation at a window of 116 points per centroid = 0.91 x effective dimension
+   isotropic                      d=128  eff.dim 128.0  alpha=0.1   4: 100%  8:  98%  16:  74%  32:  26%  64:   6%  128:   2%  256:   1%   | half-starvation at a window of 216 points per centroid = 1.69 x effective dimension
+   8 strong directions in R^128   d=128  eff.dim 10.6   alpha=0.35  4:   6%  8:   0%  16:   0%  32:   0%  64:   0%  128:   0%  256:   0%   | half-starvation at a window of nan points per centroid = nan x effective dimension
+   8 strong directions in R^128   d=128  eff.dim 10.6   alpha=0.1   4:   0%  8:   0%  16:   0%  32:   0%  64:   0%  128:   0%  256:   0%   | half-starvation at a window of nan points per centroid = nan x effective dimension

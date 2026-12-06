@@ -1,0 +1,17 @@
+snapshot of c7a26f205d9af0bba565eaac84f294da572848950852d729b5a5b589c9f34bc5; after the quoted phrase was changed to 'in under three passes' and held to the presence check
+  verify/derived/derived_numbers.py: identical to its stored output
+  verify/derived/derived_pairs.py: identical to its stored output
+  297 table cells compared (347 numbers): 297 match, 0 do not; abstract: 12 of 12 fine; 39 cells within min(1e-3, a tenth of the last digit) of a rounding boundary; 20 numeric cells not recomputed (labels)
+tier 0: PASS 
+  MATCH | Without revival, 13.6, 28.7 and 36.5\%
+  MATCH | Without revival, 13.6, 28.7 and 36.5\%
+  MATCH | Without revival, 13.6, 28.7 and 36.5\%
+  MATCH | versus under 0.5\% for Lloyd
+  MATCH | losses are 0.3--0.4\% lower in training
+  MATCH | 0.1--0.2\% on held-out data
+  MATCH | Gains persist on DEEP with 65,536 and 262,144 centroids
+  MATCH | 0.06--3.2\% lower
+  MATCH | rising at most $1.6\times10^{-4}$
+  MATCH | persistence bound below $10^{-6}$
+  MATCH | codebooks from seven methods
+  NOT CHECKED | in under three passes

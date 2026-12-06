@@ -1,0 +1,27 @@
+S0, the paper's row: DEEP*, n = 250,000, k = 4,096, T = 3, d = 96; 5,000 test rows; the authors' GPU class on NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB, capability 8.6
+run 2026-11-21T21:26:10 on laptop; torch 2.15.0+cu132, triton 3.9.0, faiss 1.16.0; code at git b148010
+data identical to the paper's fingerprints: {'val': True, 'test': True, 'train_rows': True}
+scorer check (seed 1, bf16): test MSE on the GPU 0.43245873, on the CPU 0.43245873, same nearest centroid for 100.000 % of the test rows; first 200,000 training rows: 0.40313869 and 0.40313869, 100.000 % of labels equal
+the library started by itself gives exactly the centroids it gives when handed the starts used here: False
+
+arm bf16: 30 seeds (1 to 30); kernels triton; B = 16,384, alpha0 = 0.3665, 48 updates; 0.2 s per run, peak GPU memory 124 MiB
+                                       with revival    without  paper, with  paper, without
+  test MSE, median                         0.432890   0.442246     0.388000        0.396700
+  train MSE (a), median                    0.403243   0.414960     0.361300        0.372100
+  train MSE (b), median                    0.403165   0.414860                             
+  clusters < 10 rows, final, median               5       1194           47            4313
+  clusters < 10 rows, last epoch                  8       1226                             
+  clusters < 5 % of mean, final                   0       1083                             
+  empty clusters, final                           0          0                             
+  imbalance, final, median                    1.186      1.742        1.194           1.647
+  imbalance, last epoch, median               1.196      1.768                             
+  revived clusters, median                     1622          0                             
+  spread over the seeds (standard deviation / mean), with revival: test 0.111 %, train (a) 0.026 %
+  cost of removing revival, per-seed relative difference:
+    test MSE       median +2.148 %   mean +2.174 % (sd 0.138, +1.941 to +2.500)   ratio of the medians +2.161 %   paper +2.24 %
+    train MSE (a)  median +2.902 %   mean +2.904 % (sd 0.081, +2.758 to +3.067)   ratio of the medians +2.906 %   paper +2.97 %
+    train MSE (b)  median +2.898 %   mean +2.898 % (sd 0.075, +2.772 to +3.050)   ratio of the medians +2.901 %
+  clusters under ten rows in the final assignment: 29.14 % of k without revival (range 27.81 to 29.93), 0.12 % with (paper 26.3 % and 0.3 %)
+  against the paper's Table 14 (epochs not stated): test MSE 0.43289 and 0.44225 here, 0.38762 and 0.39448 there
+
+exploratory run (profile reduced, batch law throughput): no criterion

@@ -1,0 +1,41 @@
+Numbers of the running text of Sections 4-7 against the single rounding of the stored values.
+Draft: paper_git commit 2ef2d0a, main.tex SHA-256 a98e7f201d0ae726b3f640d5dd954e817db289b72c7e04e40522f3d9474601b4.
+560 tokens: 282 outputs (274 match, 3 mismatch, 5 ambiguous), 275 settings (2 wrong), 3 quoted. Rows: check.json.
+The two corrections of the afternoon are right: line 876 "13.6" (13.6475) and line 1001 "(0.82 to 0.87)" (0.8239, 0.8747).
+
+A. Rounded twice (the single rounding differs)
+A1 line 804 (4.4, Replication and scale) "from 28.7 to 31.0 %": NC without revival at k = 262,144, median starved
+   81,130 of 262,144 = 30.9486 % (results/2026-11-23_dgx_d3/runs.part*.jsonl, seeds 1-3); single rounding 30.9.
+   Table 3 prints 30.95, right at two decimals.
+A2 line 938 (4.6) "ends 0.19 % below it on the auxiliary rows": decayed count against HK, median of the per-seed
+   differences -0.19528 (results/2026-11-22_sh_decompose/runs.jsonl, H_cnt_norev vs H_norev, seeds 1-5; paired.txt
+   prints -0.195); single rounding 0.20. "In each of five seeds" holds (-0.146 to -0.255).
+A3 line 1041 (4.8) "0.5 to 0.9 here": W_c(32)/32 = 17.712/32 = 0.5535 (results/2026-11-23_s4_synthetic_window); single
+   rounding 0.6. Line 1039 prints 0.55 D, right; "1.3 to 1.8" in the same sentence is rounded, not floored.
+
+B. Other mismatches
+B1 line 725 (caption of Figure 2) "medians over five seeds; ten at the recipe": the curves with the cold start are
+   ten-seed medians at every point (28.66 at the recipe); those without it are five-seed medians at every point,
+   the recipe included (8.65; over ten seeds 8.67). The plotted values are right; the caption is not.
+B2 line 546 (4.1) "2.27 % above ... (30 seeds)": this is the BF16 arm (2.2675; the default operands); the FP32 arm of
+   the same 30 seeds gives 2.30 % (results/2026-11-21_s0_paper_row/runs.jsonl). The paragraph says "in single
+   precision".
+
+C. Numbers that match a median in a sentence that reads as a bound over every case
+C1 line 1428 "Lloyd iterations alone ... gain at most 0.016 %": largest per-method median 0.01595 %; largest single
+   codebook 0.0177 % (NC without revival, seed 3) -> 0.018 per codebook.
+C2 line 1437 "lower at the endpoint of every path, by 0.025 to 2.3 %": per-method medians (PISCES -0.0248); per path
+   the smallest is 0.018 % (PISCES, seed 2), the largest 2.32 %; all 35 negative.
+C3 line 1084 "never above Lloyd by more than 0.05 %": largest median test-error difference +0.0517 % (HK without
+   revival vs Lloyd, Covertype k = 1,024; results/2026-11-23_sn_negative/runs.jsonl): rounds to 0.05, exceeds it.
+C4 line 1423 "at most 9.3e-7 F": largest barrier of Hartigan 25 is 9.3429e-7 F (seed 2); line 1455 says "below
+   9.4e-7 F", the right direction for a bound.
+C5 line 766 "e-means gains at least as much with a third of the revivals" (no cold start): T = 3, 2,466 of 6,875
+   revivals (0.36); at T = 5 it gains less on the test rows (-0.652 against -0.738 %). The sentence names no T.
+
+D. Noted, no change needed
+D1 line 774 "468": median of ten counts is 468.5, printed half-to-even; half-up would give 469.
+D2 line 1546 "about five median rows": 6.170e-7 / 1.357e-7 = 4.55 -> 5; the derived files print 4.5.
+
+E. Not a number: lines 1027-1029 say cost-based revival was not run on the further sets or on the low-dimensional
+   data; the runs of 29 Nov exist (results/2026-11-29_cost_revival_{spacev,sift1m,tabular}, _head).

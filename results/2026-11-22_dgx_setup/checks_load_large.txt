@@ -1,0 +1,3 @@
+n = 3,997,696: train (3997696, 96) float32 1.43 GiB, rows 0-999,999 and 1,110,000-4,107,695 of the file: True; test (5000, 96); mean squared norm 1.000000; rows in the file 16,100,784
+n = 15,990,784: train (15990784, 96) float32 5.72 GiB, rows 0-999,999 and 1,110,000-16,100,783 of the file: True; test (5000, 96); mean squared norm 1.000000; rows in the file 16,100,784
+31 s

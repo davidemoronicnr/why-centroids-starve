@@ -1,0 +1,45 @@
+== (a) the abstract in the checklist's form
+  snapshot of c7a26f205d9a: 1915 characters (limit 1,920), ASCII True
+  the checklist's text of the abstract: found; equal to the snapshot's form: True
+
+== (b) Section 4.8 and the Discussion: starved clusters and test error, C_cost against C_none
+  seeds in meta.json: [1, 2, 3, 4, 5]; the analysis script's column: P(f"  {a:<9} {med([r['revivals'] for r in rs]):8.0f} {100 * med([r['final']['starved'] for r in rs]) / K:15.2f
+  shuttle   k   256: starved % of k, median over 5 seeds: C_cost  20.31, C_none   7.03 -> more under C_cost: True (every seed: True); median test MSE C_cost 0.45422, C_none 0.75493 -> lower under C_cost: True
+  shuttle   k  1024: starved % of k, median over 5 seeds: C_cost  13.96, C_none   0.78 -> more under C_cost: True (every seed: True); median test MSE C_cost 0.15476, C_none 0.71231 -> lower under C_cost: True
+  kddcup99  k   256: starved % of k, median over 5 seeds: C_cost  35.16, C_none  15.62 -> more under C_cost: True (every seed: True); median test MSE C_cost 1.76696, C_none 5.80171 -> lower under C_cost: True
+  kddcup99  k  1024: starved % of k, median over 5 seeds: C_cost  33.89, C_none   5.37 -> more under C_cost: True (every seed: True); median test MSE C_cost 0.67523, C_none 3.21076 -> lower under C_cost: True
+  kddcup99  k  4096: starved % of k, median over 5 seeds: C_cost  42.43, C_none   1.98 -> more under C_cost: True (every seed: True); median test MSE C_cost 0.44738, C_none 1.32899 -> lower under C_cost: True
+  covertype k   256: starved % of k, median over 5 seeds: C_cost   0.39, C_none   3.12 -> more under C_cost: False (every seed: False); median test MSE C_cost 22.30147, C_none 3.31375 -> lower under C_cost: False
+  covertype k  1024: starved % of k, median over 5 seeds: C_cost   0.10, C_none   1.46 -> more under C_cost: False (every seed: False); median test MSE C_cost 20.54839, C_none 1.70460 -> lower under C_cost: False
+  covertype k  4096: starved % of k, median over 5 seeds: C_cost   0.15, C_none   0.10 -> more under C_cost: True (every seed: False); median test MSE C_cost 13.27107, C_none 0.81126 -> lower under C_cost: False
+  Shuttle and KDD: C_cost 13.96 to 42.43 % (printed 14 to 42), C_none 0.78 to 15.62 % (printed 0.8 to 16)
+  at_scale/cost_revival_tabular.py, its registered predictions: ['No prediction on the training error or on the starved fraction; both are reported.']
+
+== (c) Data and code: the tolerance comparison of every tier 3 run in replication/
+  jetson-agx-orin_2026-12-03T054332Z   Lloyd train vs laptop -0.00202 %; outside tolerance: ['lloyd25 train -0.00202 % (tol 0.002)']; stored within_tolerance False
+  jetson-agx-orin_2026-12-03T095821Z   Lloyd train vs laptop -0.00224 %; outside tolerance: ['lloyd25 train -0.00224 % (tol 0.002)']; stored within_tolerance False
+  jetson-agx-orin_2026-12-03T124911Z   Lloyd train vs laptop -0.00224 %; outside tolerance: ['lloyd25 train -0.00224 % (tol 0.002)']; stored within_tolerance False
+  laptop-clean_2026-11-29T1043Z        Lloyd train vs laptop -0.00002 %; outside tolerance: none; stored within_tolerance True
+  laptop-clean_2026-11-29T160107Z      Lloyd train vs laptop -0.00002 %; outside tolerance: none; stored within_tolerance True
+  laptop-clean_2026-11-29T205915Z      Lloyd train vs laptop -0.00000 %; outside tolerance: none; stored within_tolerance True
+  laptop-clean_2026-12-03T094807Z      Lloyd train vs laptop -0.00004 %; outside tolerance: none; stored within_tolerance True
+  laptop-clean_2026-12-03T125257Z      Lloyd train vs laptop -0.00004 %; outside tolerance: none; stored within_tolerance True
+  nvidia-a100_2026-12-03T102006Z       Lloyd train vs laptop -0.00260 %; outside tolerance: ['lloyd25 train -0.00260 % (tol 0.002)']; stored within_tolerance False
+  nvidia-a100_2026-12-03T125152Z       Lloyd train vs laptop -0.00447 %; outside tolerance: ['lloyd25 train -0.00447 % (tol 0.002)']; stored within_tolerance False
+  largest shortfall of Lloyd's training error below the laptop's on the Jetson and the A100: 0.00447 %
+
+== (d) Section 6, repeatability of NC without revival (L_norev), seed 1
+  laptop: 5 executions, 5 outcomes:
+    train 0.371396724, test rows 0.396512906, starved 4636: ['026-11-29T205915Z']
+    train 0.371396724, test rows 0.396512906, starved 4636: ['026-12-03T125257Z']
+    train 0.371396724, test rows 0.396512906, starved 4636: ['026-11-29T160107Z']
+    train 0.371397414, test rows 0.396793581, starved 4630: ['026-12-03T094807Z']
+    train 0.371397414, test rows 0.396793581, starved 4630: ['_2026-11-29T1043Z']
+  Orin, 12 CPUs (026-12-03T095821Z, 026-12-03T124911Z): every loss of the three arms equal: False; largest relative difference 1.4e-11
+  Orin, 8 CPUs (026-12-03T054332Z): L_norev train 0.371638160 against 0.371439356: -0.05349 % with the 8-CPU run as base, +0.05352 % with the 12-CPU runs as base; starved 4754 against 4673 (+81)
+
+== (e) Section 5.4: the certificate's paths (version lloyd20)
+  lloyd25 towards the start of L_rev, gap closed: median 0.892 (0.829 to 0.924), seeds [1, 2, 3, 4, 5]; printed 89 % (83 to 92)
+  the start of L_rev is e-means' codebook after 20 Lloyd iterations: fingerprint keys ['rel_diff', 'rel_diff_after20', 'stored_train', 'stored_train_after20']
+  end of L_norev against the start of L_rev: train -0.422 % (-0.438 to -0.398), aux -0.214 % (-0.232 to -0.197); printed 0.42 % and 0.21 % below
+  moves of the L_norev paths (pairs summed over rounds), per seed: [4967, 5079, 5048, 5022, 4927]; printed 'about 5,000'

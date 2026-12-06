@@ -1,0 +1,130 @@
+# Block 0 of the brief of 29 Nov 2026: Faiss fetched on 2026-11-29T10:27:22+01:00 into the blobless clone .venv/src/faiss_main
+# head of main: b14b3d693161c7b1cbc5f2e398c8234b42b04c8b  2026-11-25T11:59:21-08:00 Avoid copying strided input during E-means closing (#5987)
+
+$ git tag -l "v1.1[5-9]*"
+v1.15.0
+v1.15.1
+v1.16.0
+
+$ git tag --contains 16a95d63   (no output = no tag)
+
+$ git log --format="%H %cI %an | %s" 6074b69e..origin/main -- contrib/e_means
+b14b3d693161c7b1cbc5f2e398c8234b42b04c8b 2026-11-25T11:59:21-08:00 Gergely Szilvasy | Avoid copying strided input during E-means closing (#5987)
+0c0f203669a5b7493260b268351280064f8fe561 2026-11-25T10:14:11-08:00 Swann Bessa | e-means: move a revival candidate only if its split pays (#5975)
+1bafdcc9658be66274efaf229d009f339363bf67 2026-11-25T04:53:04-08:00 ribhuji | Preserve native E-Means assignment precision under autocast (#5958)
+
+$ git diff --stat 6074b69e origin/main -- contrib/e_means
+ contrib/e_means/README.md            |  6 +++++-
+ contrib/e_means/base.py              | 16 ++++++++++++++--
+ contrib/e_means/e_means_torch.py     | 14 +++++++++-----
+ contrib/e_means/sharded_centroids.py | 10 +++++++---
+ contrib/e_means/torch_backend.py     | 24 ++++++++++++-----------
+ contrib/e_means/triton_assignment.py | 37 +++++++++++++++++++-----------------
+ 6 files changed, 68 insertions(+), 39 deletions(-)
+
+$ constants of base.py at 6074b69e and at the head
+[6074b69e]
+18:_ALPHA_MIN_FACTOR = 0.1
+21:_CHECK_UNUSED_EVERY = 5
+28:_INIT_USAGE = 2.0**-16
+31:_UNUSED_THRESHOLD = 0.1
+36:_REMOVAL_THRESHOLD = 0.3
+44:_NO_REVIVAL_MAX_D = 2
+52:_AUTO_QUALITY_MAX_D = 16
+61:    "throughput": (0.035134, 0.134749, 0.876473, 0.813344),
+62:    "quality": (0.00439175, 0.134749, 0.876473, 0.813344),
+[origin/main]
+18:_ALPHA_MIN_FACTOR = 0.1
+21:_CHECK_UNUSED_EVERY = 5
+28:_INIT_USAGE = 2.0**-16
+31:_UNUSED_THRESHOLD = 0.1
+36:_REMOVAL_THRESHOLD = 0.3
+43:_SPLIT_GAIN = 2.0 / math.pi
+51:_NO_REVIVAL_MAX_D = 2
+59:_AUTO_QUALITY_MAX_D = 16
+68:    "throughput": (0.035134, 0.134749, 0.876473, 0.813344),
+69:    "quality": (0.00439175, 0.134749, 0.876473, 0.813344),
+
+$ git diff 6074b69e origin/main -- contrib/e_means/base.py
+diff --git a/contrib/e_means/base.py b/contrib/e_means/base.py
+index f3be72f6..7a95bc40 100644
+--- a/contrib/e_means/base.py
++++ b/contrib/e_means/base.py
+@@ -35,6 +35,13 @@ _UNUSED_THRESHOLD = 0.1
+ # or zero.
+ _REMOVAL_THRESHOLD = 0.3
+ 
++# A (donor l, candidate j) pair moves only if the donor's split gain, Oja's
++# _SPLIT_GAIN * |U_l| = (2/pi)|U_l|, exceeds the candidate's removal cost R_j
++# (a candidate with R_j <= 0 always moves). Without it, every candidate moved:
++# two centroids sharing one cluster each look free to remove (the other takes
++# its rows), both left together, and the cluster was orphaned.
++_SPLIT_GAIN = 2.0 / math.pi
++
+ # In classes with mass-based revival, unused_threshold=None (the default) turns
+ # revival off at or below this dimension and uses _UNUSED_THRESHOLD above it.
+ # On 2-D data, reviving dead clusters by mass costs held-out error: on the
+@@ -283,8 +290,9 @@ class _EmeansBase:
+         """Move centroids cheap to remove (R_j) to split the longest donors.
+ 
+         Removal costs R_j are host float64; donor inputs N_j and |U_j|
+-        follow the donor-selection backend. Every candidate moves, cheapest
+-        first, each paired with the next donor by Oja's gain (2/pi)|U_l|.
++        follow the donor-selection backend. Evaluate split gain in float64
++        from the FP32 donor ranking norm; keep the existing pair order until
++        the first unpaid pair. Nonpositive removal costs always pay.
+         """
+         candidates = np.flatnonzero(
+             (removal <= 0) | (removal < _REMOVAL_THRESHOLD * np.median(removal)))
+@@ -293,6 +301,10 @@ class _EmeansBase:
+         kept = candidates[np.argsort(removal[candidates], kind="stable")].astype("int64")
+         donors = self._choose_removal_donors(kept, usage, axis_norm)
+         n = min(len(kept), len(donors))
++        donors, kept = donors[:n], kept[:n]
++        gain = _SPLIT_GAIN * axis_norm[donors].astype("float32").astype("float64")
++        pays = (removal[kept] <= 0) | (gain > removal[kept])
++        n = int(np.cumprod(pays).sum())
+         return (donors[:n], kept[:n]) if n else (None, None)
+ 
+     def _choose_removal_donors(self, kept, usage, axis_norm):
+
+$ git diff 6074b69e origin/main -- contrib/e_means/torch_backend.py   (#5958: autocast off around the native addmm)
+diff --git a/contrib/e_means/torch_backend.py b/contrib/e_means/torch_backend.py
+index 9b7ec916..013d6173 100644
+--- a/contrib/e_means/torch_backend.py
++++ b/contrib/e_means/torch_backend.py
+@@ -191,17 +191,19 @@ class TorchBackend:
+                 if centroid_norm is None
+                 else centroid_norm[begin:end]
+             )
+-            score = torch.addmm(
+-                block_norm[None, :],
+-                x,
+-                block.t(),
+-                alpha=-2.0,
+-                **(
+-                    {"out_dtype": torch.float32}
+-                    if x.dtype != torch.float32
+-                    else {}
+-                ),
+-            )
++            # Keep the selected operand precision under ambient autocast.
++            with torch.autocast(x.device.type, enabled=False):
++                score = torch.addmm(
++                    block_norm[None, :],
++                    x,
++                    block.t(),
++                    alpha=-2.0,
++                    **(
++                        {"out_dtype": torch.float32}
++                        if x.dtype != torch.float32
++                        else {}
++                    ),
++                )
+             block_score, block_label = score.min(dim=1)
+             better = block_score < best_score
+             if second_out is not None:
+
+$ README line on the condition
+378:pays off with very many centroids, typically above $10^6$. The 10-billion-vector DINO demos, resident on two GPUs and
+525:With the default `unused_threshold=None`, `Emeans` and `NumpyEmeans` use cost-based revival. Each cluster keeps running averages of its removal cost $R_j$, the sum of $d_2 - d_1$ over its points ($d_1$, $d_2$: squared distances to the nearest and second-nearest centroids), and of its long axis (Oja's rule). Every five updates, the clusters with $R_j < 0.3$ times the median, or $R_j \le 0$, are candidates: cheapest first, each is paired with the next cluster by the length of its axis, and moves to split it only if that split gains more than the removal costs, $\tfrac{2}{\pi}\lVert U_l \rVert > R_j$ (a candidate with $R_j \le 0$ always moves). A split puts the two copies at $c_j \mp s_j u_j$, $s_j = \sqrt{2 \lVert U_j \rVert / (\pi N_j)}$, the half-means of a Gaussian along the long axis $u_j$ ($U_j$: the running average behind it, $N_j$: the mass before the split). Moves continue until the end of training, and with captured assignments `train` sorts out the last pass at its end: a point assigned before its centroid was revived goes to its second-nearest centroid, or is assigned afresh if that centroid was itself revived after the point was assigned to it; a donor's other points from before its first split after them go to the nearer of the two centroids of that split; then every centroid returns the mean of its final last-pass points (a centroid with none keeps its running position). Without captured assignments, both centroids of a last-pass split return the mean of the points assigned to them after it. Pass a number to use mass-based revival instead. With the removal cost on, `update` only takes statistics from the same model's `accumulate`, and raises otherwise.

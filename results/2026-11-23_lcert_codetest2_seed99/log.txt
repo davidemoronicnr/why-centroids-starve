@@ -1,0 +1,119 @@
+start 2026-11-23T15:56:50; 12 jobs, 0 done; git dbec3d4 dirty False
+resolution (lloyd25 seed 99 lloyd20): {"F_exact2": 0.4044447123775907, "exact2_repeat_identical": true, "exact2_reranked_rows": 2, "exact2_low_gap_rows": 3, "F_float32_assign": 0.40444471237759066, "rel_F32_minus_exact2": -1.3725275552479584e-16, "rows_float32_nearest_differs": 0, "F_full64": 0.4044447123775907, "rel_full64_minus_exact2": 0.0, "rows_l1_differs_full64": 0, "rows_l2_differs_full64": 0, "max_abs_delta_diff_over_F": 8.377243379198965e-20, "lloyd_step_repeat_max_abs_diff": 5.960464477539063e-08, "lloyd_step_repeat_rel_F_diff": 5.95676958977614e-14, "one_row_delta_median_over_F": 5.893011817553885e-07, "seconds": 3.7, "codebook": "lloyd25 seed 99 lloyd20"}
+lloyd20 lloyd25 seed 99: F0 0.404445 (score_sets 0.404445; stored train 0.404638, rel +0.0e+00); re-ranked rows 2, low-gap rows 3
+  Q1: P_ub / F0 2.223471804437875e-06, deleted cluster of 30 rows (rank 387), tries 1
+    theta 1e-05 round 0: 14 pairs, sum delta / F0 1.026e-04, F 0.404445 -> 0.404212 (2 s + analysis 2 s)
+    theta 1e-05 round 1: 4 pairs, sum delta / F0 1.591e-05, F 0.404212 -> 0.404134 (1 s + analysis 2 s)
+    theta 1e-05 round 2: 3 pairs, sum delta / F0 1.943e-05, F 0.404134 -> 0.404070 (1 s + analysis 2 s)
+    theta 1e-05 round 3: 2 pairs, sum delta / F0 1.541e-05, F 0.404070 -> 0.404032 (1 s + analysis 2 s)
+    theta 1e-05 round 4: 1 pairs, sum delta / F0 8.427e-06, F 0.404032 -> 0.404011 (1 s + analysis 2 s)
+    theta 1e-04 round 0: 135 pairs, sum delta / F0 2.654e-03, F 0.404011 -> 0.403002 (1 s + analysis 2 s)
+    theta 1e-04 round 1: 40 pairs, sum delta / F0 8.768e-04, F 0.403002 -> 0.402601 (1 s + analysis 2 s)
+    theta 1e-04 round 2: 9 pairs, sum delta / F0 2.081e-04, F 0.402601 -> 0.402432 (1 s + analysis 2 s)
+    theta 1e-04 round 3: 3 pairs, sum delta / F0 7.181e-05, F 0.402432 -> 0.402339 (1 s + analysis 2 s)
+    theta 1e-04 round 4: 1 pairs, sum delta / F0 2.407e-05, F 0.402339 -> 0.402287 (1 s + analysis 2 s)
+    theta 1e-03 round 0: 1 pairs, sum delta / F0 2.405e-05, F 0.402287 -> 0.402249 (1 s + analysis 2 s)
+  end: d 5.429e-03 b 1.582e-03 b_seq 2.223e-06 (over F0); d_L 2.570e-05; test paper 0.434716 -> 0.432926, aux 0.429618 -> 0.427988; 58 s
+lloyd20 L_rev seed 99: F0 0.401791 (score_sets 0.401791; stored train 0.403155, rel -1.4e-16); re-ranked rows 1, low-gap rows 2
+  Q1: P_ub / F0 3.2199009846690125e-06, deleted cluster of 30 rows (rank 316), tries 1
+    theta 1e-05 round 0: 5 pairs, sum delta / F0 3.240e-05, F 0.401791 -> 0.401707 (1 s + analysis 2 s)
+    theta 1e-05 round 1: 2 pairs, sum delta / F0 9.634e-06, F 0.401707 -> 0.401671 (1 s + analysis 2 s)
+    theta 1e-05 round 2: 4 pairs, sum delta / F0 2.811e-05, F 0.401671 -> 0.401613 (1 s + analysis 2 s)
+    theta 1e-04 round 0: 85 pairs, sum delta / F0 1.850e-03, F 0.401613 -> 0.401078 (1 s + analysis 2 s)
+    theta 1e-04 round 1: 18 pairs, sum delta / F0 4.157e-04, F 0.401078 -> 0.400900 (1 s + analysis 2 s)
+    theta 1e-04 round 2: 3 pairs, sum delta / F0 7.363e-05, F 0.400900 -> 0.400837 (1 s + analysis 2 s)
+    theta 1e-04 round 3: 1 pairs, sum delta / F0 2.478e-05, F 0.400837 -> 0.400805 (1 s + analysis 2 s)
+    theta 1e-04 round 4: 1 pairs, sum delta / F0 2.490e-05, F 0.400805 -> 0.400787 (1 s + analysis 2 s)
+  end: d 2.499e-03 b 1.407e-03 b_seq 3.220e-06 (over F0); d_L 3.384e-05; test paper 0.432634 -> 0.431789, aux 0.427988 -> 0.427345; 41 s
+lloyd20 H_norev seed 99: F0 0.401134 (score_sets 0.401134; stored train 0.401875, rel +0.0e+00); re-ranked rows 1, low-gap rows 1
+  Q1: P_ub / F0 7.34734425947233e-06, deleted cluster of 92 rows (rank 3672), tries 1
+    theta 1e-05 round 0: 2 pairs, sum delta / F0 1.623e-05, F 0.401134 -> 0.401090 (1 s + analysis 2 s)
+    theta 1e-05 round 1: 1 pairs, sum delta / F0 9.693e-06, F 0.401090 -> 0.401071 (1 s + analysis 2 s)
+    theta 1e-04 round 0: 42 pairs, sum delta / F0 9.848e-04, F 0.401071 -> 0.400781 (1 s + analysis 2 s)
+    theta 1e-04 round 1: 6 pairs, sum delta / F0 1.500e-04, F 0.400781 -> 0.400698 (1 s + analysis 2 s)
+    theta 1e-04 round 2: 4 pairs, sum delta / F0 1.016e-04, F 0.400698 -> 0.400657 (1 s + analysis 2 s)
+    theta 1e-04 round 3: 1 pairs, sum delta / F0 2.566e-05, F 0.400657 -> 0.400641 (1 s + analysis 2 s)
+  end: d 1.229e-03 b 8.292e-04 b_seq 4.933e-05 (over F0); d_L 0.000e+00; test paper 0.431898 -> 0.431436, aux 0.427361 -> 0.426981; 33 s
+lloyd20 L_norev seed 99: F0 0.412843 (score_sets 0.412843; stored train 0.415128, rel -1.3e-16); re-ranked rows 0, low-gap rows 7
+  Q1: P_ub / F0 7.535362398601273e-07, deleted cluster of 1 rows (rank 0), tries 1
+    theta 1e-06 round 0: 1 pairs, sum delta / F0 7.535e-07, F 0.412843 -> 0.412794 (1 s + analysis 2 s)
+    theta 1e-05 round 0: 1018 pairs, sum delta / F0 6.333e-03, F 0.412794 -> 0.402230 (2 s + analysis 2 s)
+    theta 1e-05 round 1: 11 pairs, sum delta / F0 9.497e-05, F 0.402230 -> 0.401501 (1 s + analysis 2 s)
+    theta 1e-05 round 2: 2 pairs, sum delta / F0 1.858e-05, F 0.401501 -> 0.401227 (2 s + analysis 2 s)
+    theta 1e-04 round 0: 114 pairs, sum delta / F0 1.635e-03, F 0.401227 -> 0.400385 (1 s + analysis 2 s)
+    theta 1e-04 round 1: 8 pairs, sum delta / F0 1.568e-04, F 0.400385 -> 0.400208 (1 s + analysis 2 s)
+  end: d 3.061e-02 b 6.212e-03 b_seq 7.535e-07 (over F0); d_L 1.043e-04; test paper 0.441126 -> 0.430917, aux 0.436454 -> 0.426662; 33 s
+lloyd20 pisces seed 99: F0 0.400633 (score_sets 0.400633; stored train 0.402096, rel -2.9e-15); re-ranked rows 0, low-gap rows 2
+  Q1: P_ub / F0 6.2084180650965545e-06, deleted cluster of 87 rows (rank 3549), tries 1
+    theta 1e-05 round 0: 1 pairs, sum delta / F0 6.208e-06, F 0.400633 -> 0.400614 (1 s + analysis 2 s)
+    theta 1e-04 round 0: 26 pairs, sum delta / F0 5.637e-04, F 0.400614 -> 0.400449 (1 s + analysis 2 s)
+    theta 1e-04 round 1: 6 pairs, sum delta / F0 1.355e-04, F 0.400449 -> 0.400392 (1 s + analysis 2 s)
+    theta 1e-04 round 2: 2 pairs, sum delta / F0 4.850e-05, F 0.400392 -> 0.400368 (2 s + analysis 2 s)
+  end: d 6.610e-04 b 5.167e-04 b_seq 5.551e-05 (over F0); d_L 6.325e-06; test paper 0.431180 -> 0.431149, aux 0.426672 -> 0.426550; 25 s
+raw lloyd25 seed 99: F0 0.404638 (score_sets 0.404638; stored train 0.404638, rel +0.0e+00); re-ranked rows 2, low-gap rows 6
+  Q1: P_ub / F0 2.222407074806992e-06, deleted cluster of 30 rows (rank 384), tries 1
+    theta 1e-05 round 0: 14 pairs, sum delta / F0 1.024e-04, F 0.404638 -> 0.404354 (1 s + analysis 2 s)
+    theta 1e-05 round 1: 4 pairs, sum delta / F0 1.590e-05, F 0.404354 -> 0.404242 (1 s + analysis 2 s)
+    theta 1e-05 round 2: 3 pairs, sum delta / F0 1.943e-05, F 0.404242 -> 0.404150 (1 s + analysis 2 s)
+    theta 1e-05 round 3: 2 pairs, sum delta / F0 1.540e-05, F 0.404150 -> 0.404090 (1 s + analysis 2 s)
+    theta 1e-05 round 4: 1 pairs, sum delta / F0 8.423e-06, F 0.404090 -> 0.404055 (1 s + analysis 2 s)
+    theta 1e-04 round 0: 137 pairs, sum delta / F0 2.702e-03, F 0.404055 -> 0.403037 (1 s + analysis 2 s)
+    theta 1e-04 round 1: 41 pairs, sum delta / F0 8.975e-04, F 0.403037 -> 0.402621 (1 s + analysis 2 s)
+    theta 1e-04 round 2: 7 pairs, sum delta / F0 1.593e-04, F 0.402621 -> 0.402451 (1 s + analysis 2 s)
+    theta 1e-04 round 3: 5 pairs, sum delta / F0 1.199e-04, F 0.402451 -> 0.402347 (1 s + analysis 2 s)
+    theta 1e-04 round 4: 3 pairs, sum delta / F0 7.270e-05, F 0.402347 -> 0.402278 (1 s + analysis 2 s)
+    theta 1e-03 round 0: 2 pairs, sum delta / F0 4.829e-05, F 0.402278 -> 0.402229 (1 s + analysis 2 s)
+  end: d 5.954e-03 b 1.260e-03 b_seq 2.222e-06 (over F0); d_L 4.826e-04; test paper 0.434827 -> 0.432861, aux 0.429674 -> 0.427983; 49 s
+raw L_rev seed 99: F0 0.403155 (score_sets 0.403155; stored train 0.403155, rel -1.4e-16); re-ranked rows 0, low-gap rows 5
+  Q1: P_ub / F0 1.4399799983012242e-06, deleted cluster of 3 rows (rank 0), tries 1
+    theta 1e-05 round 0: 7 pairs, sum delta / F0 3.832e-05, F 0.403155 -> 0.402251 (1 s + analysis 2 s)
+    theta 1e-05 round 1: 4 pairs, sum delta / F0 2.430e-05, F 0.402251 -> 0.401926 (1 s + analysis 2 s)
+    theta 1e-05 round 2: 2 pairs, sum delta / F0 1.372e-05, F 0.401926 -> 0.401769 (1 s + analysis 2 s)
+    theta 1e-04 round 0: 88 pairs, sum delta / F0 1.895e-03, F 0.401769 -> 0.401151 (1 s + analysis 2 s)
+    theta 1e-04 round 1: 16 pairs, sum delta / F0 3.666e-04, F 0.401151 -> 0.400952 (1 s + analysis 2 s)
+    theta 1e-04 round 2: 2 pairs, sum delta / F0 4.932e-05, F 0.400952 -> 0.400878 (1 s + analysis 2 s)
+    theta 1e-04 round 3: 1 pairs, sum delta / F0 2.480e-05, F 0.400878 -> 0.400835 (1 s + analysis 2 s)
+    theta 1e-04 round 4: 1 pairs, sum delta / F0 2.480e-05, F 0.400835 -> 0.400808 (1 s + analysis 2 s)
+  end: d 5.824e-03 b 3.832e-05 b_seq 1.440e-06 (over F0); d_L 3.363e-03; test paper 0.433061 -> 0.431915, aux 0.428482 -> 0.427333; 37 s
+raw H_norev seed 99: F0 0.401875 (score_sets 0.401875; stored train 0.401875, rel +0.0e+00); re-ranked rows 1, low-gap rows 1
+  Q1: P_ub / F0 7.2975972388058915e-06, deleted cluster of 91 rows (rank 3642), tries 1
+    theta 1e-05 round 0: 2 pairs, sum delta / F0 1.588e-05, F 0.401875 -> 0.401345 (1 s + analysis 2 s)
+    theta 1e-05 round 1: 1 pairs, sum delta / F0 9.632e-06, F 0.401345 -> 0.401184 (1 s + analysis 2 s)
+    theta 1e-04 round 0: 42 pairs, sum delta / F0 9.791e-04, F 0.401184 -> 0.400834 (1 s + analysis 2 s)
+    theta 1e-04 round 1: 9 pairs, sum delta / F0 2.257e-04, F 0.400834 -> 0.400712 (1 s + analysis 2 s)
+    theta 1e-04 round 2: 1 pairs, sum delta / F0 2.554e-05, F 0.400712 -> 0.400675 (1 s + analysis 2 s)
+    theta 1e-04 round 3: 1 pairs, sum delta / F0 2.550e-05, F 0.400675 -> 0.400659 (1 s + analysis 2 s)
+  end: d 3.028e-03 b 1.588e-05 b_seq 7.298e-06 (over F0); d_L 1.833e-03; test paper 0.432111 -> 0.431390, aux 0.427509 -> 0.426978; 29 s
+raw L_norev seed 99: F0 0.415128 (score_sets 0.415128; stored train 0.415128, rel -1.3e-16); re-ranked rows 0, low-gap rows 1
+  Q1: P_ub / F0 7.493899100716109e-07, deleted cluster of 1 rows (rank 0), tries 1
+    theta 1e-06 round 0: 1 pairs, sum delta / F0 7.494e-07, F 0.415128 -> 0.414067 (1 s + analysis 2 s)
+    theta 1e-05 round 0: 1035 pairs, sum delta / F0 6.451e-03, F 0.414067 -> 0.402616 (2 s + analysis 2 s)
+    theta 1e-05 round 1: 5 pairs, sum delta / F0 4.338e-05, F 0.402616 -> 0.401823 (1 s + analysis 2 s)
+    theta 1e-05 round 2: 1 pairs, sum delta / F0 7.012e-06, F 0.401823 -> 0.401533 (1 s + analysis 2 s)
+    theta 1e-05 round 3: 2 pairs, sum delta / F0 1.820e-05, F 0.401533 -> 0.401371 (1 s + analysis 2 s)
+    theta 1e-04 round 0: 114 pairs, sum delta / F0 1.613e-03, F 0.401371 -> 0.400558 (1 s + analysis 2 s)
+    theta 1e-04 round 1: 13 pairs, sum delta / F0 2.569e-04, F 0.400558 -> 0.400371 (1 s + analysis 2 s)
+    theta 1e-04 round 2: 3 pairs, sum delta / F0 6.501e-05, F 0.400371 -> 0.400292 (1 s + analysis 2 s)
+    theta 1e-04 round 3: 1 pairs, sum delta / F0 2.169e-05, F 0.400292 -> 0.400254 (1 s + analysis 2 s)
+  end: d 3.583e-02 b 3.896e-03 b_seq 7.494e-07 (over F0); d_L 5.461e-03; test paper 0.442359 -> 0.431486, aux 0.437692 -> 0.426699; 41 s
+raw pisces seed 99: F0 0.402096 (score_sets 0.402096; stored train 0.402096, rel -2.9e-15); re-ranked rows 2, low-gap rows 1
+  Q1: P_ub / F0 5.928647640503295e-06, deleted cluster of 87 rows (rank 3542), tries 1
+    theta 1e-05 round 0: 1 pairs, sum delta / F0 5.929e-06, F 0.402096 -> 0.401099 (1 s + analysis 2 s)
+    theta 1e-05 round 1: 1 pairs, sum delta / F0 9.957e-06, F 0.401099 -> 0.400826 (1 s + analysis 2 s)
+    theta 1e-04 round 0: 28 pairs, sum delta / F0 6.127e-04, F 0.400826 -> 0.400545 (1 s + analysis 2 s)
+    theta 1e-04 round 1: 4 pairs, sum delta / F0 9.315e-05, F 0.400545 -> 0.400444 (1 s + analysis 2 s)
+    theta 1e-04 round 2: 3 pairs, sum delta / F0 7.209e-05, F 0.400444 -> 0.400393 (1 s + analysis 2 s)
+  end: d 4.234e-03 b 5.929e-06 b_seq 5.929e-06 (over F0); d_L 3.567e-03; test paper 0.431415 -> 0.431111, aux 0.427049 -> 0.426558; 25 s
+lloyd20 hmeans seed 99: F0 0.400926 (score_sets 0.400926; stored train 0.401485, rel -2.8e-15); re-ranked rows 1, low-gap rows 1
+  Q1: P_ub / F0 1.8316211290093998e-05, deleted cluster of 43 rows (rank 1044), tries 1
+    theta 1e-04 round 0: 48 pairs, sum delta / F0 1.155e-03, F 0.400926 -> 0.400609 (1 s + analysis 2 s)
+    theta 1e-04 round 1: 6 pairs, sum delta / F0 1.467e-04, F 0.400609 -> 0.400533 (1 s + analysis 2 s)
+    theta 1e-04 round 2: 1 pairs, sum delta / F0 2.566e-05, F 0.400533 -> 0.400508 (1 s + analysis 2 s)
+  end: d 1.041e-03 b 1.155e-03 b_seq 2.074e-04 (over F0); d_L 6.132e-06; test paper 0.431888 -> 0.431518, aux 0.427836 -> 0.427430; 22 s
+raw hmeans seed 99: F0 0.401485 (score_sets 0.401485; stored train 0.401485, rel -2.8e-15); re-ranked rows 1, low-gap rows 3
+  Q1: P_ub / F0 1.806865651786736e-05, deleted cluster of 43 rows (rank 1051), tries 1
+    theta 1e-04 round 0: 56 pairs, sum delta / F0 1.326e-03, F 0.401485 -> 0.400806 (1 s + analysis 2 s)
+    theta 1e-04 round 1: 8 pairs, sum delta / F0 1.964e-04, F 0.400806 -> 0.400629 (1 s + analysis 2 s)
+    theta 1e-04 round 2: 3 pairs, sum delta / F0 7.763e-05, F 0.400629 -> 0.400544 (1 s + analysis 2 s)
+  end: d 2.345e-03 b 1.326e-03 b_seq 2.172e-04 (over F0); d_L 1.221e-03; test paper 0.432044 -> 0.431502, aux 0.428008 -> 0.427389; 18 s
+end 2026-11-23T16:03:52

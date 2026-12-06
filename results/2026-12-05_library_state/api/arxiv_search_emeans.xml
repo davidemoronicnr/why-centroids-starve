@@ -1,0 +1,381 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/luQRmWyJsMqzL4t4+pNVRy32dto</id>
+  <title>arXiv Query: search_query=abs:"e-means" OR ti:"e-means"&amp;id_list=&amp;start=0&amp;max_results=60</title>
+  <updated>2026-12-05T08:47:22Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22e-means%22+OR+ti:%22e-means%22&amp;start=0&amp;max_results=60&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>60</opensearch:itemsPerPage>
+  <opensearch:totalResults>18</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.39066v1</id>
+    <title>Placing and Reallocating Cluster Centers with Language Models</title>
+    <updated>2026-11-28T19:48:32Z</updated>
+    <link href="https://arxiv.org/abs/2611.39066v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.39066v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study whether a language model can use a small sample of unlabeled vectors to decide where to place cluster centers. Across 13 datasets, the model read three batches in sequence and proposed one set of initial centers. In 238 of 240 draws, these centers had lower squared error on the full dataset than the best of 20 greedy k-means++ starts. The median reduction was 22.91 percent. On eight published point clouds, Lloyd's algorithm reached 9.34 percent lower error in 55.6 percent fewer iterations on average than it did from a single greedy start. When the numerical method fitted 20 candidates on the same sample and selected the best, the model's mean advantage narrowed to 0.43 percent. We also asked the model to design rules for reallocating centers during online training. On two datasets of one million vectors each, its split rule achieved lower error at the first reallocation than a matched numerical rule in all 12 comparisons. A second rule weighed the benefit of splitting one cluster against the cost of removing a center elsewhere. After five epochs, this rule reduced distortion on held out data by 0.15 to 0.30 percent relative to native e-means, without calling the model during training.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-28T19:48:32Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Haokun Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.39057v2</id>
+    <title>MA-Means: Bounded-Memory $k$-Means via Elastic Multi-Candidate Contraction, Coordinate-Wise Over-Relaxation, and Zero-Error Out-of-Core Bypass</title>
+    <updated>2026-12-01T11:10:21Z</updated>
+    <link href="https://arxiv.org/abs/2611.39057v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.39057v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large-scale k-means faces a memory-convergence trilemma: full-batch Lloyd needs O(nKD) per step and traps in local minima; memoryless EMA solvers (Sculley's MBKM, Meta FAIR's e-means) match 25-epoch Lloyd at a fraction of the cost on uniform embeddings using scalar counts, but cannot cross uphill barriers, destroy rare modes under mass-gated revival, and do no out-of-core filtering; staleness methods hold an unbounded Theta(n) table. Extending the EMA scaling law beyond convex single-trajectory updates, MA-Means holds O(1)-in-n statistics (0.1-51 MB for n=1e4 to 1e10) on a fused Triton BF16 + C++17 pipeline, uniting (i) an elastic K-&gt;K'-&gt;K candidate pool that spans non-monotone barriers and contracts via Benzecri Ward merging plus O(K) distortion-aware revival; (ii) coordinate-wise Aitken over-relaxation (w&gt;1), proving the O(1/(T^2 rho_min)) optimality of fixed-basin linear EMA schedules yet eliminating moving-boundary bias in one step; and (iii) int8_chord checkpoints with zero-error transfer refusal. Across five public benchmarks (n up to 2e7, 10 seeds for Layer-2 and 5 for Layer-1, zero tuning) and 14 baselines, MA-Means wins 12 of 15 Layer-1 cells at 5 epochs (three 1M-row K=4096 cells are +0.05-0.07% MSE), including 1.69-1.78x equal-MSE speedup at 3 epochs vs. 5-epoch e-means on full 10M Deep10M. In Layer-2 BF16 it reaches equal MSE 1.32-1.90x faster, wins 10/10 seeds on ImageNet-CLIP (-0.61% MSE at K=1024, beating 25ep e-means and exact Hamerly; -0.26% at K=4096), cuts NYC-Taxi-20M MSE by 54.8-63.3% vs. e-means, eliminates 14.4-26.4% of out-of-core traffic with 0 false positives, and on one RTX 4090 runs 1.85x faster than e-means at n=100M with -0.7% to -1.0% MSE.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-28T19:35:24Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Meng Zhu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.36708v1</id>
+    <title>Revive What Pays: Evidence-Weighted Net-Gain Revival for Mini-Batch k-Means</title>
+    <updated>2026-11-26T22:48:08Z</updated>
+    <link href="https://arxiv.org/abs/2611.36708v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.36708v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Mini-batch k-means algorithms such as e-means periodically move rarely used centers to where they reduce the error more, a step called revival. The strongest rule so far, the cost-based revival proposed for the FAISS library, compares running estimates of the cost of removing a center and of the gain of splitting another. These estimates are precise for large, long-lived clusters and mostly noise for small or young ones, and the rule trusts them alike. We treat each move as a decision under uncertainty: a center is moved only if the predicted gain of the split it funds is more likely than not to exceed the predicted cost of its removal. Each estimate is shrunk toward the population of centers according to its evidence (Gamma-Poisson rates, empirical-Bayes cost ratios, and log-gains with a precision-weighted Paule-Mandel prior), and the decision uses posterior medians, which, unlike posterior means, give no credit to centers about which nothing is known. The rule has no tuning parameter. In a pre-registered study on 14 datasets, 34 dataset-size combinations and 20 previously unused seeds, it lowers the test error by 2.9% and the training error by 8.9% relative to cost-based revival, and by 5% and 7% with five epochs, where an earlier version based on posterior means broke down. With its decision in C++ it takes about 7% longer than cost-based revival; an automatic early end of the move phase, which stops revival once it has stopped paying, saves about 5% of the running time with five or ten epochs at a cost of at most 0.33% in error. The rule is a function of per-center statistics only and runs unchanged inside GPU e-means and o-means.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-26T22:48:08Z</published>
+    <arxiv:comment>29 pages, 4 figures. Code, protocols and run records: https://github.com/eyal-weiss/emeans-net-gain-revival (doi:10.5281/zenodo.24389631)</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Eyal Weiss</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.29241v1</id>
+    <title>Fuzzy e-Means: Fuzzy c-Means on Large Data with Moving-Average Mini-Batch Updates</title>
+    <updated>2026-11-22T05:24:47Z</updated>
+    <link href="https://arxiv.org/abs/2611.29241v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.29241v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Fuzzy c-means (FCM) gives every point a degree of membership in every cluster. Its standard solver, alternating optimization (AO), needs a full pass over the data per iteration and often many iterations, while methods built for large data stop at a worse objective or still need tens of passes. We run FCM with the optimizer of e-means, a recent mini-batch k-means that keeps moving averages of the number and the sum of the points in each cluster and sets its batch size and step size by scaling laws. The optimizer carries over because an FCM centroid is also a weighted sum divided by a total weight, but this direct transfer fails in two ways: the e-means rule that relocates nearly empty clusters also removes the centroids of small, distant groups, and FCM started from random points can settle in poor local minima. Fuzzy e-means (e-FCM) therefore starts with one pass of e-means with hard assignments and then runs fuzzy moving-average passes without relocation. On 28 configurations with up to 109.5 million points and 16,384 clusters, e-FCM reaches the objective of 25 AO iterations in two to four passes when clusters hold several hundred points or more, 11 to 20 times faster than AO on one-million-point embedding sets with 1,024 clusters. It ends within 0.16% of converged AO on these sets and below converged AO where AO from random points lands in poor minima, but it is slower than AO on small low-dimensional problems, where an AO pass takes milliseconds. Finally, the common fuzzifier m=2 makes the centroids collapse or merge on most high-dimensional sets, and e-FCM can choose the fuzzifier by matching a known overlap at about two passes per candidate value.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-22T05:24:47Z</published>
+    <arxiv:comment>20 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Paritosh Tiwari</name>
+    </author>
+    <author>
+      <name>Punit Rathore</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.22065v1</id>
+    <title>Two Counterexamples for e-means</title>
+    <updated>2026-11-17T01:42:16Z</updated>
+    <link href="https://arxiv.org/abs/2611.22065v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.22065v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>e-means (Bessa et al., 2026) combines exponential averaging and cluster revival. We give two counterexamples to its published recipe with higher final loss than standard k-means (Lloyd, 1982) from identical initial centers. Mass-based revival can destroy a global optimum and make the ratio of expected losses unbounded even with k-means++ seeding.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-17T01:42:16Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Zhenisbek Assylbekov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.18529v1</id>
+    <title>eDIAR: Training-Free Open-Speaker Streaming Diarization for Long Meetings and Large Archives via e-means</title>
+    <updated>2026-11-13T18:43:11Z</updated>
+    <link href="https://arxiv.org/abs/2611.18529v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.18529v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Meetings last up to an hour, and nobody knows in advance how many people will speak. Neural diarizers with a fixed number of output slots, such as Streaming Sortformer and Nemotron-3, are accurate and run online, but they cannot name more speakers than they have slots. We remove this limit without retraining. The slot head keeps deciding who is active and when speech overlaps, and speaker embeddings are clustered inside a single slot, with the official e-means algorithm, only after every slot has been used. In the streaming system, re-clustering is confined to a bounded window, labels are revised for a few seconds, and identities are anchored to the slots of the head. The resulting system has no limit on the number of speakers and stays accurate when speakers outnumber the slots, where fixed-slot models break down. On meetings that grow to an hour it stays far more accurate than Streaming Sortformer, which accumulates errors, and its cost per update does not grow with the meeting. The same recipe turns the four-slot Streaming Sortformer into an open-speaker system. Across recordings, e-means makes it affordable to link the speakers of a large archive frame by frame, a task that arises when conversational corpora are prepared, and it reaches the clustering quality of Lloyd's $k$-means several times faster. The method needs little tuning, and e-means runs with its default recipe from a few hundred to more than a million embeddings.</summary>
+    <category term="cs.SD" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-13T18:43:11Z</published>
+    <arxiv:comment>Demo &amp; Project page: https://kyudan1.github.io/eDIAR/</arxiv:comment>
+    <arxiv:primary_category term="cs.SD"/>
+    <author>
+      <name>Kyudan Jung</name>
+    </author>
+    <author>
+      <name>Jihwan Kim</name>
+    </author>
+    <author>
+      <name>Minwoo Lee</name>
+    </author>
+    <author>
+      <name>Eunji Shin</name>
+    </author>
+    <author>
+      <name>Jaegul Choo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.18238v1</id>
+    <title>Small Is Not Dead: Distance-Aware Cluster Revival for e-means</title>
+    <updated>2026-11-13T14:32:35Z</updated>
+    <link href="https://arxiv.org/abs/2611.18238v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.18238v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>e-means (Bessa et al., 2026) is a recent mini-batch k-means algorithm, now part of the FAISS library, that reaches the error of Lloyd's algorithm about an order of magnitude faster on large embedding datasets. Every five mini-batches, it removes every cluster whose running point count falls below a tenth of the average and reuses its centre to split a large cluster. In the authors' ablation, removing this mechanism, called dead-cluster revival, raises the error more than removing any other component added to the moving-average update. The rule, however, considers only cluster size: it cannot distinguish a cluster that is small because it is redundant from one that covers a rare, isolated group of points, and on data with such groups it repeatedly removes centres whose removal is costly. We add a second condition, based on the distance between centres: a small cluster is removed only if its centre is close to another centre, relative to a running estimate of the mean squared error. When a centre equals the mean of its points, this squared distance is an upper bound on the average increase in squared error, per point of the cluster, caused by removing the centre. The condition costs one nearest-centre search for the small clusters every five mini-batches and adds no measurable running time. On the e-means paper's embedding benchmarks, it never prevents a removal, so the results are identical to those of FAISS. On datasets with small isolated groups not used during development, it reduces the test error after two epochs by roughly 10% to 80% relative to count-based revival, and it preserves the advantage of k-means++ initialization; on the other evaluation datasets, it stays within about 1% of the better of revival enabled and disabled. We also report two failure modes that the analysis predicts. This is a CPU proof of concept; GPU implementations are left to future work.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-13T14:32:35Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Eyal Weiss</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.09501v2</id>
+    <title>e-means: outperforming k-means (in one-tenth the epochs)</title>
+    <updated>2026-11-27T19:28:58Z</updated>
+    <link href="https://arxiv.org/abs/2611.09501v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.09501v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Lloyd's k-means algorithm is a long-running standard for clustering, with applications in data analysis, retrieval, quantization and data curation. In this paper, we introduce an exponential moving average optimization procedure for k-means with mini-batch updates, powered by modern deep learning machinery and new insights. We also establish scaling laws on how decay rate and batch size impact final performance. This gives us a formulaic rule to fix them for multiple problem sizes and embedding datasets, without the need for any hyperparameter sweep. The resulting clustering algorithm, coined e-means, is much faster than Lloyd k-means and converges to lower losses, frequently even beating k-means++. On a wide array of embeddings datasets, it beats the loss of Lloyd k-means at 25 epochs in 0.7 to 1.6 epochs, which translates to 12-102x GPU wall-clock speedups compared to state-of-the-art k-means implementations. As an example, e-means partitions DINO10B, a dataset of 10 billion DINO embeddings, into 16 million clusters in only 1.5 epochs with approximate assignment, reaching a loss below Lloyd's at 25 epochs.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-06T14:22:43Z</published>
+    <arxiv:comment>Code : https://github.com/facebookresearch/faiss/tree/main/contrib/e_means Website : https://e-means.github.io</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Swann Bessa</name>
+    </author>
+    <author>
+      <name>Pierre-Emmanuel Mazaré</name>
+    </author>
+    <author>
+      <name>Gergely Szilvasy</name>
+    </author>
+    <author>
+      <name>Loic Cabannes</name>
+    </author>
+    <author>
+      <name>Hugo Touvron</name>
+    </author>
+    <author>
+      <name>David Picard</name>
+    </author>
+    <author>
+      <name>Matthijs Douze</name>
+    </author>
+    <author>
+      <name>Hervé Jégou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.04838v1</id>
+    <title>Found by Search, Broken by a Shortcut: Transfer and Tampering of Searched Intrinsic Rewards</title>
+    <updated>2026-11-03T13:06:42Z</updated>
+    <link href="https://arxiv.org/abs/2611.04838v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.04838v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Can a search over innate drives find intrinsic rewards that help a reinforcement-learning agent learn, transfer to a task it never saw, and resist an exploit that was absent during the search? Each candidate reward combines four generic events (a new view, a pickup, a drop and a toggle), each with a weight, a relief and a refill rate. We ran three pre-registered stages; the search protocol was locked in a public, timestamped commit before any search result existed. CMA-ES and an equal-budget random search used 1,560 PPO training runs, and the final evaluation and tamper test used 340. On the held-out task, KeyCorridorS3R2, the CMA-ES-selected reward (E) beat task-only PPO, episodic novelty and the random-search-selected reward (R) in all 3 registered comparisons, all of them meaningful by the registered size rule. Among these generic rewards E transferred best; the earlier paper's satiation reward, which on this task is given hand-wired key and locked-door events, did better (20 of 20 seeds solved against 4 of 20; descriptive). On UnlockPickup, where that reward uses generic events, E's mean area exceeded it by 0.276 (descriptive). On the training tasks there was no registered difference between E and R: both E-over-R tests missed. A free reset action, absent during the search, collapsed E's learning on DoorKey-8x8 (mean area 0.829 without it, 0.136 with it; registered) to below task-only PPO (descriptive). The searched drives helped on every task tested, but a reward given task-specific events did better on the held-out task, and selection gave E no protection against an exploit absent from the search.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-03T13:06:42Z</published>
+    <arxiv:comment>22 pages, 7 figures, 11 tables. Code and data: https://github.com/chasemetoyer/found-by-search</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Chase J. Metoyer</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.02081v1</id>
+    <title>Understanding the relationship between retrospective soundscape attributes and continuous pleasantness and eventfulness ratings</title>
+    <updated>2026-11-01T17:38:02Z</updated>
+    <link href="https://arxiv.org/abs/2611.02081v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.02081v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Soundscape studies ask listeners to rate perceived affective quality (PAQ) attributes, such as pleasant and vibrant, after listening to recordings or experiencing acoustic environments. These retrospective ratings summarise an experience during which impressions may change. International Organization for Standardization (ISO) procedures convert these PAQ ratings into Pleasantness and Eventfulness scores. Pleasantness and Eventfulness (P/E) can also be rated directly and continuously during listening, capturing changes in reported perception over time. Retrospective PAQ ratings and continuous direct P/E describe the same soundscape experience from different perspectives. We examine how PAQs relate to direct P/E and how ISO-derived P/E corresponds to direct judgements, using 1,782 paired 30-s trials involving audiovisual recordings from 18 streets. The results show that PAQs retain a predominantly two-dimensional structure. Vibrant and Monotonous lie closer to the Eventfulness-Uneventfulness axis in the direct P/E plane than in the ISO 2025 reference geometry. The full 30-s direct P/E mean has lower calibrated error against ISO-derived P/E than three 10-s means. An empirical mapping using the same 8 PAQs reduces held-out joint root-mean-square error by 4.9% relative to affine-calibrated ISO 2025 scoring. The findings show that retrospective and continuous assessments offer related but distinct soundscape descriptions.</summary>
+    <category term="eess.AS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SD" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-01T17:38:02Z</published>
+    <arxiv:primary_category term="eess.AS"/>
+    <author>
+      <name>Yuanbo Hou</name>
+    </author>
+    <author>
+      <name>Kening Guo</name>
+    </author>
+    <author>
+      <name>Francesco Aletta</name>
+    </author>
+    <author>
+      <name>Woon-Seng Gan</name>
+    </author>
+    <author>
+      <name>Dick Botteldooren</name>
+    </author>
+    <author>
+      <name>Jian Kang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.02270v3</id>
+    <title>Beyond the ensemble paradigm in low dimensional quantum gravity: Schwarzian density, quantum chaos and wormhole contributions</title>
+    <updated>2025-06-02T12:08:59Z</updated>
+    <link href="https://arxiv.org/abs/2410.02270v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.02270v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Based on periodic orbit theory we address the individual-system versus ensemble interpretation of quantum gravity from a quantum chaos perspective. To this end we show that the spectrum of geodesic motion on high-dimensional hyperbolic manifolds, described by the Selberg trace formula, displays a Schwarzian ($\sinh 2π\sqrt{E}$) mean level density. Due to its chaotic classical limit, this quantum system also shows all universal signatures of quantum chaos. These two properties imply a possible duality to Jackiw-Teitelboim-type quantum gravity at the level of a single system instead of an ensemble of systems like matrix theories and SYK models. Beyond the universal regime we show how the full wormhole geometry on the gravity side emerges from the discreteness of the set of periodic orbits. Thereby, we take initial steps towards a duality between gravitational and mesoscopic chaotic quantum systems through the topological, respectively, periodic orbit expansions of their correlators.</summary>
+    <category term="hep-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="gr-qc" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nlin.CD" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-03T07:45:39Z</published>
+    <arxiv:comment>9 pages, 2 figures. Matches version to be published in Physical Review D</arxiv:comment>
+    <arxiv:primary_category term="hep-th"/>
+    <arxiv:journal_ref>Phys. Rev. D 111, 126015, 2025</arxiv:journal_ref>
+    <author>
+      <name>Fabian Haneder</name>
+    </author>
+    <author>
+      <name>Juan Diego Urbina</name>
+    </author>
+    <author>
+      <name>Camilo Moreno</name>
+    </author>
+    <author>
+      <name>Torsten Weber</name>
+    </author>
+    <author>
+      <name>Klaus Richter</name>
+    </author>
+    <arxiv:doi>10.1103/rsrq-l6z8</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/rsrq-l6z8" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2403.03260v1</id>
+    <title>Kinematical small-scale fluctuations do not affect the measurement of the dynamical mass of galaxies</title>
+    <updated>2024-03-05T19:00:14Z</updated>
+    <link href="https://arxiv.org/abs/2403.03260v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2403.03260v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The stellar kinematics of low-mass galaxies are usually observed to be very unsmooth with significant kinematical fluctuations in small scales, which cannot be consistent with the projected centrosymmetric stellar kinematics obtained from commonly used dynamical models. In this work, we aim to test whether the high degree of kinematical fluctuations affects the dynamical mass estimate of galaxies. We use the asymmetry parameter $η$ obtained from the $180^{\circ}$ rotation self-subtraction of stellar kinematics of galaxies to quantify the degree of kinematical small-scale fluctuations. We use TNG50 numerical simulation to construct a large sample of mock galaxies with known total masses, and then obtained the virial dynamical mass estimator of these mock galaxies. We find that the dynamical masses within three-dimensional $R_{\rm e}$ to the mock galaxy centres are overall averagely accurate within around 0.1 dex under the symmetric assumption, while $R_{\rm e}$ means the projected circularized half-stellar mass radius in this work. We study the local virial mass estimation bias for mock galaxies of different $η$. The maximum bias difference of two $η$ bins is around 0.16 dex, which with other local biases may help apply the observational virial mass estimators obtained from massive galaxies to other types of galaxies. We find that the Spearman's $ρ$ of $η$ with the intrinsic mass estimation deviations is near zero if the local bias is eliminated properly. The results indicate that even for low-mass galaxies, the existence of high degree of kinematical small-scale fluctuations does not affect the measurement of the dynamical mass of galaxies.</summary>
+    <category term="astro-ph.GA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-03-05T19:00:14Z</published>
+    <arxiv:comment>9 pages, 8 figures, accepted for publication in MNRAS</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.GA"/>
+    <author>
+      <name>Zehao Zhong</name>
+    </author>
+    <author>
+      <name>Gang Zhao</name>
+    </author>
+    <arxiv:doi>10.1093/mnras/stae529</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1093/mnras/stae529" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2007.03286v3</id>
+    <title>An Entropy Equation for Energy</title>
+    <updated>2020-08-11T09:33:58Z</updated>
+    <link href="https://arxiv.org/abs/2007.03286v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2007.03286v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper describes an entropy equation, but one that should be used for measuring energy and not information. In relation to the human brain therefore, both of these quantities can be used to represent the stored information. The human brain makes use of energy efficiency to form its structures, which is likely to be linked to the neuron wiring. This energy efficiency can also be used as the basis for a clustering algorithm, which is described in a different paper. This paper is more of a discussion about global properties, where the rules used for the clustering algorithm can also create the entropy equation E = (mean * variance). This states that work is done through the energy released by the 'change' in entropy. The equation is so simplistic and generic that it can offer arguments for completely different domains, where the journey ends with a discussion about global energy properties in physics and beyond. A comparison with Einstein's relativity equation is made and also the audacious suggestion that a black hole has zero-energy inside.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-07-07T09:01:00Z</published>
+    <arxiv:comment>Incorrectly edited on journal web site, read arXiv version</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <arxiv:journal_ref>IOSR Journal of Engineering (IOSRJEN), Vol. 10, No. 7, pp. 16-19, 2020</arxiv:journal_ref>
+    <author>
+      <name>Kieran Greer</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1606.06663v2</id>
+    <title>Contraction of graphs and spanning k-end trees</title>
+    <updated>2016-12-29T20:55:47Z</updated>
+    <link href="https://arxiv.org/abs/1606.06663v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1606.06663v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A tree with at most k leaves is called k-ended tree, and a tree with exactly k leaves is called k-end tree, where a leaf is a vertex of degree one. Contraction of a graph G along the edge e means deleting the edge e and identifying its end vertices and deleting all edges between every two vertex except one edge to gain again a simple graph and is denoted bye G/e. In this paper we prove some theorems related to a graph and its contraction. For example we prove the following theorem. If G is a connected graph that has a spanning k-end tree and |V (G)| &gt; K + 1 then there exist an edge e such G/e has a spanning k-end tree.</summary>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2016-06-21T17:08:03Z</published>
+    <arxiv:primary_category term="math.CO"/>
+    <author>
+      <name>Hamed Ghasemian Zoeram</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1509.05637v3</id>
+    <title>The Shortest Path Problem with Edge Information Reuse is NP-Complete</title>
+    <updated>2016-07-15T10:34:08Z</updated>
+    <link href="https://arxiv.org/abs/1509.05637v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1509.05637v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We show that the following variation of the single-source shortest path problem is NP-complete. Let a weighted, directed, acyclic graph $G=(V,E,w)$ with source and sink vertices $s$ and $t$ be given. Let in addition a mapping $f$ on $E$ be given that associates information with the edges (e.g., a pointer), such that $f(e)=f(e')$ means that edges $e$ and $e'$ carry the same information; for such edges it is required that $w(e)=w(e')$. The length of a simple $st$ path $U$ is the sum of the weights of the edges on $U$ but edges with $f(e)=f(e')$ are counted only once. The problem is to determine a shortest such $st$ path. We call this problem the \emph{edge information reuse shortest path problem}. It is NP-complete by reduction from 3SAT.</summary>
+    <category term="cs.CC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2015-09-18T14:17:59Z</published>
+    <arxiv:primary_category term="cs.CC"/>
+    <author>
+      <name>Jesper Larsson Träff</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1303.1841v1</id>
+    <title>Hölder continuity of pluricomplex Green function and Markov brothers' inequality</title>
+    <updated>2013-03-07T22:45:10Z</updated>
+    <link href="https://arxiv.org/abs/1303.1841v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1303.1841v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Let V_E be the pluricomplex Green function associated to a compact subset E of C^N. The well known Hölder Continuity Property of E means that there exist constants B &gt; 0, 0&lt; c =&lt; 1 such that V_E(z) =&lt; B dist(z,E)^c. The main result of this paper says that this condition is equivalent to a Vladimir Markov type inequality, i.e. || D^αP ||_E =&lt; M^{|α|} (deg P)^{m|α|} (|α|!)^{1-m} ||P||_E, where m,M&gt;0 are independent of the polynomial P of N variables. We give some applications of this equivalence and we present its generalization related to a notion of a fit majorant. Moreover, as a consequence of the main result we obtain a criterion for the Hölder Continuity Property in several complex variables of the type of Siciak's L-regularity criterion.</summary>
+    <category term="math.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2013-03-07T22:45:10Z</published>
+    <arxiv:primary_category term="math.CV"/>
+    <author>
+      <name>Miroslaw Baran</name>
+    </author>
+    <author>
+      <name>Leokadia Bialas-Ciez</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1208.4942v2</id>
+    <title>A Unifying Survey of Reinforced, Sensitive and Stigmergic Agent-Based Approaches for E-GTSP</title>
+    <updated>2014-02-13T11:02:59Z</updated>
+    <link href="https://arxiv.org/abs/1208.4942v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1208.4942v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Generalized Traveling Salesman Problem (GTSP) is one of the NP-hard combinatorial optimization problems. A variant of GTSP is E-GTSP where E, meaning equality, has the constraint: exactly one node from a cluster of a graph partition is visited. The main objective of the E-GTSP is to find a minimum cost tour passing through exactly one node from each cluster of an undirected graph. Agent-based approaches involving are successfully used nowadays for solving real life complex problems. The aim of the current paper is to illustrate some variants of agent-based algorithms including ant-based models with specific properties for solving E-GTSP.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2012-08-24T10:23:37Z</published>
+    <arxiv:comment>9 pages, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <arxiv:journal_ref>Informatica. 26(3) (2015). 509-522</arxiv:journal_ref>
+    <author>
+      <name>Camelia-M. Pintea</name>
+    </author>
+    <arxiv:doi>10.15388/Informatica.2015.61</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.15388/Informatica.2015.61" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/astro-ph/9906090v1</id>
+    <title>Non-equilibrium excitation of methanol in Galactic molecular clouds: multi-transitional observations at 2 mm</title>
+    <updated>1999-06-04T15:28:43Z</updated>
+    <link href="https://arxiv.org/abs/astro-ph/9906090v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/astro-ph/9906090v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  We observed 14 methanol transitions near lambda=2 mm in Galactic star-forming regions. Broad, quasi-thermal J(0)-J(-1)E methanol lines near 157 GHz were detected toward 73 sources. Together with the 6(-1)-5(0)E and 5(-2)-6(-1)E lines at 133 GHz and the 7(1)-7(0)E line at 165 GHz, they were used to study the methanol excitation. In the majority of the observed objects, the Class I 6(-1)-5(0)E transition is inverted, and the Class II 5(-2)-6(-1)E and 6(0)-6(-1)E transitions are overcooled. This is exactly as predicted by models of low gain Class I masers. The absence of the inversion of Class II transitions 5(-2)-6(-1)E and 6(0)-6(-1)E means that quasi-thermal methanol emission in all objects arises in areas without a strong radiation field, which is required for the inversion.</summary>
+    <category term="astro-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>1999-06-04T15:28:43Z</published>
+    <arxiv:comment>23 pages paper (uses aasms4.sty), 12 pages tables (uses apjpt4.sty), 10 Jpeg figures, submitted to the ApJS</arxiv:comment>
+    <arxiv:primary_category term="astro-ph"/>
+    <arxiv:journal_ref>Astrophys.J.Suppl. 123 (1999) 515-536</arxiv:journal_ref>
+    <author>
+      <name>V. I. Slysh</name>
+      <arxiv:affiliation>Astro Space Center, Lebedev Physical Institute, Moscow, Russia</arxiv:affiliation>
+    </author>
+    <author>
+      <name>S. V. Kalenskii</name>
+      <arxiv:affiliation>Astro Space Center, Lebedev Physical Institute, Moscow, Russia</arxiv:affiliation>
+    </author>
+    <author>
+      <name>I. E. Val'tts</name>
+      <arxiv:affiliation>Astro Space Center, Lebedev Physical Institute, Moscow, Russia</arxiv:affiliation>
+    </author>
+    <author>
+      <name>V. V. Golubev</name>
+      <arxiv:affiliation>Astro Space Center, Lebedev Physical Institute, Moscow, Russia</arxiv:affiliation>
+    </author>
+    <author>
+      <name>K. Mead</name>
+      <arxiv:affiliation>National Radio Astronomy Observatory, Arizona Operations, Tucson, AZ</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.1086/313240</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1086/313240" title="doi"/>
+  </entry>
+</feed>

@@ -1,0 +1,39 @@
+{
+ "script": "at_scale/sh_paper.py",
+ "profile": "reduced",
+ "n": 250000,
+ "k": 4096,
+ "T": 3,
+ "seeds": [
+  99
+ ],
+ "variants": [
+  "L_rev",
+  "L_norev",
+  "H_rev",
+  "H_norev",
+  "lloyd25"
+ ],
+ "started": "2026-11-22T08:56:23",
+ "host": "laptop",
+ "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB",
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "faiss": "1.16.0",
+  "faiss_install": "PyPI wheel faiss-cpu, not built from source",
+  "torch": "2.15.0+cu132",
+  "triton": "3.9.0"
+ },
+ "git_commit": "b81745d",
+ "git_dirty": false,
+ "data": {
+  "file": "data/deep1b/base.1B.fbin",
+  "fingerprints_match": {
+   "val": true,
+   "test": true,
+   "train_rows": true
+  },
+  "n_test": 5000
+ }
+}

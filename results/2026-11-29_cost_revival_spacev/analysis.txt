@@ -1,0 +1,73 @@
+spacev: results/2026-11-29_cost_revival_spacev/runs.jsonl; seeds [1, 2, 3, 4, 5]; n = 1,000,000, k = 16,384, T = 3; code at git da7ff50 (dirty: False); pinned Faiss 6074b69e; held-out = test_mse_aux (100,000 rows)
+  step 0: start heads match the stored ones: True; L_norev seed 1 rerun: train +0.000000 %, held-out +0.000000 %, starved 6001 (stored 6001) -> PASS
+  medians: arm, revivals, starved clusters (range), train, held-out; backend, closing
+    C_cost   11461      0 (0-1) =  0.00 % of k       6861.48      7447.99   triton, second_nearest
+    C_mass   10211      2 (1-5) =  0.01 % of k       6901.86      7487.68   triton, None
+    C_none       0   5958 (5917-5981) = 36.36 % of k       7145.37      7680.87   triton, None
+    R_mass    9961      3 (1-5) =  0.02 % of k       6911.87       7497.8   triton, None
+    R_none       0   5958 (5917-5981) = 36.36 % of k       7145.37      7680.87   triton, None
+    stored lloyd25       0     63 (50-76) =  0.38 % of k       6934.14      7530.98
+    stored L_rev      9966      4 (2-11) =  0.02 % of k       6912.82      7497.66
+    stored L_norev       0   5974 (5876-6001) = 36.46 % of k       7146.73      7680.89
+    stored H_norev       0      0 (0-0) =  0.00 % of k       6885.54      7486.69
+  per-seed differences, %: median (range)
+    cost-based against Lloyd 25 (stored)
+      train -1.048 (-1.063 to -1.030)   held-out -1.099 (-1.126 to -1.053)
+    cost-based against HK without revival (stored H_norev)
+      train -0.355 (-0.362 to -0.324)   held-out -0.490 (-0.528 to -0.444)
+    cost-based against e-means on our path (stored L_rev)
+      train -0.743 (-0.761 to -0.724)   held-out -0.635 (-0.705 to -0.612)
+    cost-based against no revival, same code
+      train -3.985 (-4.032 to -3.947)   held-out -3.032 (-3.100 to -2.972)
+    cost-based against mass-based, same path, release
+      train -0.733 (-0.749 to -0.718)   held-out -0.637 (-0.689 to -0.619)
+    mass-based, new split against old split
+      train -0.142 (-0.181 to -0.123)   held-out -0.107 (-0.168 to -0.099)
+  per seed: seed, C_cost train / held-out, H_norev train / held-out (stored), C_cost - H_norev in %
+    1  6861.49 / 7448.6   6885.54 / 7488.11   -0.349 / -0.528
+    2  6861 / 7447.99   6885.92 / 7486.69   -0.362 / -0.517
+    3  6860.47 / 7447.64   6884.91 / 7484.35   -0.355 / -0.490
+    4  6862.23 / 7451.4   6886.78 / 7487.17   -0.356 / -0.478
+    5  6861.48 / 7446.94   6883.76 / 7480.13   -0.324 / -0.444
+  S1  |C_none / R_none - 1| <= 1e-6 in every seed: max 0.00e+00 (True); C_none vs stored L_norev: max |train| 0.0211 %, max |starved| 41; R_none vs stored L_norev: max |train| 0.0211 %, max |starved| 41 -> HOLDS  (tolerances are DEEP1M's, 0.11 % and 210 clusters, taken over: no second machine ran these sets)
+  S2  C_cost revivals 11461 > 3000 and starved 0.000 % < 0.5 -> HOLDS
+  S3  C_cost below R_mass in train in 5 of 5 seeds, below stored L_rev in 5 of 5 -> HOLDS
+  S4  C_cost vs stored H_norev: train -0.355 %, held-out -0.490 %, each in [-0.3, 0] -> FAILS
+
+sift1m: results/2026-11-29_cost_revival_sift1m/runs.jsonl; seeds [1, 2, 3, 4, 5]; n = 1,000,000, k = 16,384, T = 3; code at git da7ff50 (dirty: False); pinned Faiss 6074b69e; held-out = test_mse_aux (100,000 rows)
+  step 0: start heads match the stored ones: True; L_norev seed 1 rerun: train +0.000000 %, held-out +0.000000 %, starved 2229 (stored 2229) -> PASS
+  medians: arm, revivals, starved clusters (range), train, held-out; backend, closing
+    C_cost    6794      1 (0-3) =  0.01 % of k       37993.9      41704.6   triton, second_nearest
+    C_mass    5412      1 (1-2) =  0.01 % of k       38099.6      41734.2   triton, None
+    C_none       0   2269 (2214-2303) = 13.85 % of k         38860      42364.8   triton, None
+    R_mass    5312      1 (0-2) =  0.01 % of k       38130.2      41734.1   triton, None
+    R_none       0   2269 (2214-2303) = 13.85 % of k         38860      42364.8   triton, None
+    stored lloyd25       0     46 (35-58) =  0.28 % of k       38249.4      41835.5
+    stored L_rev      5334      0 (0-0) =  0.00 % of k       38129.8      41720.8
+    stored L_norev       0   2236 (2229-2309) = 13.65 % of k       38864.7      42345.3
+    stored H_norev       0      0 (0-0) =  0.00 % of k       38007.2      41669.1
+  per-seed differences, %: median (range)
+    cost-based against Lloyd 25 (stored)
+      train -0.668 (-0.709 to -0.661)   held-out -0.301 (-0.332 to -0.285)
+    cost-based against HK without revival (stored H_norev)
+      train -0.035 (-0.066 to -0.016)   held-out +0.085 (+0.004 to +0.135)
+    cost-based against e-means on our path (stored L_rev)
+      train -0.359 (-0.379 to -0.340)   held-out -0.054 (-0.114 to -0.020)
+    cost-based against no revival, same code
+      train -2.227 (-2.313 to -2.208)   held-out -1.548 (-1.573 to -1.487)
+    cost-based against mass-based, same path, release
+      train -0.363 (-0.389 to -0.344)   held-out -0.072 (-0.123 to -0.002)
+    mass-based, new split against old split
+      train -0.080 (-0.107 to -0.060)   held-out -0.024 (-0.047 to +0.046)
+  per seed: seed, C_cost train / held-out, H_norev train / held-out (stored), C_cost - H_norev in %
+    1  37991.8 / 41698.3   38016.9 / 41696.8   -0.066 / +0.004
+    2  37995 / 41712.1   38001.7 / 41655.6   -0.018 / +0.135
+    3  37988.4 / 41704.6   38009.2 / 41669.1   -0.055 / +0.085
+    4  37996.1 / 41700.6   38002.1 / 41678.9   -0.016 / +0.052
+    5  37993.9 / 41705   38007.2 / 41668.4   -0.035 / +0.088
+  S1  |C_none / R_none - 1| <= 1e-6 in every seed: max 0.00e+00 (True); C_none vs stored L_norev: max |train| 0.0163 %, max |starved| 37; R_none vs stored L_norev: max |train| 0.0163 %, max |starved| 37 -> HOLDS  (tolerances are DEEP1M's, 0.11 % and 210 clusters, taken over: no second machine ran these sets)
+  S2  C_cost revivals 6794 > 3000 and starved 0.006 % < 0.5 -> HOLDS
+  S3  C_cost below R_mass in train in 5 of 5 seeds, below stored L_rev in 5 of 5 -> HOLDS
+  S4  C_cost vs stored H_norev: train -0.035 %, held-out +0.085 %, each in [-0.3, 0] -> FAILS
+
+Decision for the paper: Mixed (sift1m: H_norev at or below C_cost on the held-out rows in the median)

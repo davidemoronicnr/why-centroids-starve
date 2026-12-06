@@ -1,0 +1,12 @@
+line 2 n=27: kappa    4.3  n*eps*kappa 1.3e-14  residual 6.5e-16
+line 2 n=27: kappa    3.4  n*eps*kappa 1.0e-14  residual 5.2e-16
+line 2 n=27: kappa    3.8  n*eps*kappa 1.1e-14  residual 1.3e-15
+line 2 n=27: kappa    3.5  n*eps*kappa 1.1e-14  residual 1.0e-15
+line 2 n=27: kappa    3.4  n*eps*kappa 1.0e-14  residual 2.0e-16
+line 2 n=27: kappa    3.1  n*eps*kappa 9.3e-15  residual 3.7e-16
+line 3 n=40: kappa    3.1  n*eps*kappa 1.4e-14  residual 0.0e+00
+line 3 n=40: kappa    3.1  n*eps*kappa 1.4e-14  residual 2.5e-16
+line 3 n=40: kappa    3.1  n*eps*kappa 1.4e-14  residual 1.2e-16
+line 3 n=40: kappa    3.0  n*eps*kappa 1.3e-14  residual 6.0e-16
+line 3 n=40: kappa    2.9  n*eps*kappa 1.3e-14  residual 1.2e-16
+line 3 n=40: kappa    2.8  n*eps*kappa 1.2e-14  residual 2.2e-16

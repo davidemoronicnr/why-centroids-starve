@@ -1,0 +1,13 @@
+Checked on 2026-11-22T15:42:46+01:00, no action taken (we stay on faiss-cpu 1.16.0):
+PR 5915: 'e-means: cost-based cluster revival'; state closed; merged_at None; updated 2026-11-22T14:28:10Z
+faiss-cpu (1.16.0)
+Available versions: 1.16.0, 1.15.1, 1.15.0, 1.14.3, 1.14.2, 1.13.2, 1.13.1, 1.13.0, 1.12.0, 1.11.0.post1, 1.11.0, 1.10.0, 1.9.0.post1, 1.9.0, 1.8.0.post1, 1.8.0
+16a95d63f2 2026-11-22T09:07:26Z e-means: cost-based cluster revival (#5915)
+108b92a248 2026-11-18T03:05:33Z ROCm 10 Update for CI Runner (#5922)
+2b648f0605 2026-11-11T04:27:56Z Add DeterministicNNDescent, a KNN graph build that does not depend on the thread count, and faster e
+fc1095a931 2026-11-09T17:07:32Z e-means: add benchmarks reproducing the paper (#5845)
+2079677d10 2026-11-09T16:40:54Z e-means: add max_points_per_centroid (#5855)
+741138a12b 2026-11-09T14:35:28Z E-means: quality batch at d <= 16 and no revival at d <= 2 by default (#5854)
+731286f8bf 2026-11-07T13:57:24Z e-means: faiss-style verbose output that reports epochs and asks for a citation (#5841)
+277b3c76b7 2026-11-06T23:15:36Z e-means: rename niter to nepochs (#5848)
+Reading: PR 5915 (cost-based revival as the default of NumpyEmeans and Emeans, unused_threshold=None selecting it) landed on faiss main on 22 Nov 2026 at 09:07 UTC as commit 16a95d63f2; no faiss-cpu release after 1.16.0 on PyPI at the time of the check.

@@ -1,0 +1,6 @@
+data/
+.venv/
+venv/
+centroids/
+__pycache__/
+*.pyc

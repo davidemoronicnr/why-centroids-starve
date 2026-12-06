@@ -1,0 +1,31 @@
+External baselines on the CPU: DEEP*, n = 1,000,000, k = 16,384, T = 3; seeds [1, 2, 3, 4, 5]; 3 threads on 11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz
+run 2026-11-22T16:22:23 on laptop; faiss 1.16.0, numpy 2.5.5, numba 0.68.1; huggingface.co/Nabidnur/PISCES commit c09a3f48ced3bdadce2f3402cc67c0609006cd82; github.com/heldernoid/hmeans commit f7a11428f5597acdf1e76979a4bad5dee78f6608; code at git 72f2d06; data fingerprints match: {'val': True, 'test': True, 'train_rows': True}
+GPU references: results/2026-11-22_sh_paper
+
+Medians over the seeds (range). starved = clusters below 5 % of the mean size; times in seconds
+method       n  train MSE  test paper  test aux  starved  empty  splits   fit s  score s  peak MB
+faiss25      5   0.362093    0.389476  0.385563       72      0       0   566.7     25.2     1800
+emeans_cpu   5   0.360684    0.387553  0.384065        1      0    6867    73.5     26.2     1800
+pisces       5   0.359547    0.386653  0.382991        0      0   14444    43.0     26.0     1800
+hmeans       5   0.358964    0.387808  0.383862        0      0    1783   182.4     26.9     1800
+
+Per-seed relative differences, % (median, range); same start where the method takes one
+  faiss25    vs emeans_cpu  train_mse       +0.393 (+0.357 to +0.400)
+  faiss25    vs emeans_cpu  test_mse_paper  +0.478 (+0.296 to +0.656)
+  faiss25    vs emeans_cpu  test_mse_aux    +0.402 (+0.331 to +0.447)
+  pisces     vs emeans_cpu  train_mse       -0.320 (-0.334 to -0.293)
+  pisces     vs emeans_cpu  test_mse_paper  -0.283 (-0.344 to -0.192)
+  pisces     vs emeans_cpu  test_mse_aux    -0.266 (-0.326 to -0.265)
+
+P1  faiss25 against lloyd25 of S-H (seeds [1, 2, 3, 4, 5]): train -0.001 (-0.005 to -0.000) %, test -0.004 (-0.023 to +0.002) %; every seed within 0.1 % -> HOLDS
+P2  emeans_cpu against L_rev of S-H (seeds [1, 2, 3, 4, 5]): train +0.001 (-0.010 to +0.038) % (median within 0.05 %?), test -0.109 (-0.346 to +0.102) % (median within 0.1 %?) -> FAILS
+P3  pisces against emeans_cpu, test (paper) -0.283 (-0.344 to -0.192) %: median in [-0.35, -0.19] and 5 of 5 seeds below -> HOLDS; (reported) test aux -0.266 (-0.326 to -0.265) %, train -0.320 (-0.334 to -0.293) %
+P4  hmeans train MSE, median 0.358964 against the median of emeans_cpu 0.360684: -0.477 % (in [-0.8, -0.2]?), 5 of 5 seeds below that median -> HOLDS
+    (no prediction) hmeans test_mse_paper: +0.066 % against the median of emeans_cpu
+    (no prediction) hmeans test_mse_aux: -0.053 % against the median of emeans_cpu
+
+No prediction: H (H_norev, GPU) against pisces and hmeans
+  pisces  vs H_norev of S-H           paired (seeds [1, 2, 3, 4, 5]) train_mse       +0.012 (-0.000 to +0.025) %
+  pisces  vs H_norev of S-H           paired (seeds [1, 2, 3, 4, 5]) test_mse_paper  -0.186 (-0.323 to -0.046) %
+  hmeans  vs H_norev of S-H           medians (h-means 5 seeds, H 10) train_mse       -0.153 %
+  hmeans  vs H_norev of S-H           medians (h-means 5 seeds, H 10) test_mse_paper  +0.095 %

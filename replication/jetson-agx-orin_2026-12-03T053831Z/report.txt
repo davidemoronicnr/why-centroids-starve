@@ -1,0 +1,8 @@
+verify.py, label jetson-agx-orin, 2026-12-03T053831Z UTC
+machine: Linux 5.15.199-tegra (native), ARMv8 Processor rev 1 (v8l), 8 logical CPUs; GPU: Orin; Python 3.10.12; packages {'numpy': '2.2.6', 'scipy': '1.15.3', 'torch': '2.11.0', 'faiss': '1.16.0', 'triton': None, 'pytest': '9.2.0'}
+
+== tier 3
+  reproduce_central.sh: exit 127
+tier 3: FAIL (a run ended with a non-zero exit (see runs)) [3.4 s]
+
+summary: tier 3 FAIL

@@ -1,0 +1,25 @@
+DGX step d1: n = 1,000,000, k = 16,384, T = 3; NVIDIA A100-SXM4-40GB, 39.49 GiB (driver 580.196.07), host dgx; parts 2; code at git 5a0946c; torch 2.15.0+cu132 (CUDA 13.2), triton 3.9.0
+  data: 16,100,784 rows in the file; fingerprints {'val': True, 'test': True, 'train_rows': True}; extra training rows from None
+
+Medians over seeds [1, 2, 3, 4, 5] (measurements 'full'); starved = below 5 % of the mean size, % of k, at the end
+  arm        n starved % revivals     train      test       aux   run s  ms/upd
+  lloyd25    5      0.44        0  0.362093  0.389485  0.385541    11.9     nan
+  L_rev      5      0.00     6899  0.360707  0.387819  0.384228     7.7    31.6
+  L_norev    5     28.68        0  0.371547  0.396544  0.392928     7.7    31.6
+  H_norev    5      0.00        0  0.359521  0.387606  0.383722     8.0    38.1
+  H_rev      5      0.00       14  0.359539  0.387473  0.383822     8.0    38.1
+
+R1  L_norev starved at the end 28.68 % against 28.66 % +- 2 (S-H, laptop) -> HOLDS
+R2  H_norev starved at the end 0.000 % (fewer than 0.1 %?) -> HOLDS
+R3  lloyd25  against block 2 (seeds [1, 2, 3, 4, 5]): train -0.000 %, test (paper) +0.002 %, test (aux) +0.001 % -> HOLDS
+R3  L_rev    against block 2 (seeds [1, 2, 3, 4, 5]): train +0.013 %, test (paper) +0.033 %, test (aux) +0.037 % -> HOLDS
+R3  L_norev  against S-H (seeds [1, 2, 3, 4, 5]): train -0.003 %, test (paper) -0.063 % -> HOLDS
+R3  H_norev  against block 2 (seeds [1, 2, 3, 4, 5]): train +0.002 %, test (paper) +0.109 %, test (aux) +0.003 % -> FAILS
+R3  H_rev    against S-H (seeds [1, 2, 3, 4, 5]): train +0.005 %, test (paper) +0.023 % -> HOLDS
+R3' lloyd25  against block 2: train -0.000 %, test (aux) +0.001 %; laptop repeat (block 2 against S-H, same seeds): train +0.000 %, test (paper) +0.001 % -> HOLDS
+R3' L_rev    against block 2: train +0.013 %, test (aux) +0.037 %; laptop repeat (block 2 against S-H, same seeds): train +0.004 %, test (paper) -0.080 % -> HOLDS
+R3' L_norev  against S-H: train -0.003 % -> HOLDS
+R3' H_norev  against block 2: train +0.002 %, test (aux) +0.003 %; laptop repeat (block 2 against S-H, same seeds): train +0.000 %, test (paper) +0.000 % -> HOLDS
+R3' H_rev    against S-H: train +0.005 % -> HOLDS
+-> R1 HOLDS, R2 HOLDS, R3 FAILS, R3' HOLDS; kill (machine independence) TRIGGERED: no D2 until the cause is found
+   cause counted as found by the rule added after the code test: yes, R3 fails only on the paper's 5,000 test rows; D2 starts

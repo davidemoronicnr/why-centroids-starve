@@ -1,0 +1,88 @@
+S0, profile reduced: n = 250,000, k = 4,096, T = 3, d = 96, seeds [0, 1, 2, 3, 4]; 5,000 test rows
+run 2026-11-21T17:41:32 on laptop with 4 threads; python 3.12.3, numpy 2.5.5, faiss 1.16.0; code at git 8603496 + uncommitted changes
+data identical to the paper's fingerprints: {'val': True, 'test': True, 'train_rows': True}
+library: B = 16,384, alpha0 = 0.366546, initial mass 1.53e-05, delta 0.0001   |   paper: B = 16,384, alpha0 = 0.367844, initial mass 1e-10, delta 0.0078125
+seed 0: the library started by itself gives exactly the centroids it gives when handed the same start: True; driven batch by batch it gives exactly the centroids of its train(): True
+
+variant          train MSE   test MSE  revived  <10 pts      %  <5% mean  imbal. updates  alpha0    sec
+ref               0.403281   0.433213   1591.8      8.4   0.21       0.4   1.186      48  0.3665    6.5
+ref_norev         0.414522   0.441858      0.0   1157.2  28.25    1042.0   1.727      48  0.3665    6.1
+ours              0.403479   0.432828   1597.8      3.8   0.09       0.0   1.185      45  0.3678   13.7
+ours_norev        0.414989   0.442526      0.0   1174.4  28.67    1062.2   1.737      45  0.3678   12.7
+aligned           0.403162   0.432953   1613.4      4.6   0.11       0.2   1.186      48  0.3665   13.2
+aligned_norev     0.414829   0.442469      0.0   1191.2  29.08    1085.4   1.744      48  0.3665   13.2
+mirror            0.403262   0.432823   1589.6      6.6   0.16       0.2   1.185      48  0.3665    6.5
+mirror_norev      0.414494   0.441906      0.0   1152.6  28.14    1040.6   1.725      48  0.3665    6.1
+mirror-tail       0.403579   0.433232   1555.6      6.4   0.16       0.0   1.183      45  0.3665    6.3
+mirror-mass       0.403261   0.433028   1591.0      7.4   0.18       0.0   1.186      48  0.3665    6.0
+mirror-delta      0.403283   0.432582   1596.0      6.0   0.15       0.0   1.185      48  0.3665    6.2
+mirror-alpha      0.403263   0.433067   1594.8      5.8   0.14       0.0   1.186      48  0.3678    6.1
+mirror-reset      0.403260   0.432821   1589.6      6.4   0.16       0.0   1.185      48  0.3665    6.1
+ref_ulp           0.403226   0.432750   1592.2      4.4   0.11       0.0   1.185      48  0.3665    7.2
+lloyd25           0.404652   0.434466      0.0     35.2   0.86       9.4   1.217      25  1.0000  121.1
+(means over the seeds)
+
+spread of ref over the seeds (standard deviation / mean): train 0.026 %, test 0.157 %
+
+C1  ours against ref, per-seed relative difference (criterion: |mean| <= 0.3 %)
+    ours        vs ref        train  +0.049 % (sd 0.013, +0.028 to +0.064)
+    ours        vs ref        test   -0.088 % (sd 0.229, -0.392 to +0.163)
+    ours_norev  vs ref_norev  train  +0.113 % (sd 0.240, -0.019 to +0.541)
+    ours_norev  vs ref_norev  test   +0.152 % (sd 0.200, -0.066 to +0.454)
+    -> C1 HOLDS
+
+C2  mirror against ref, seed by seed (criterion: every |difference| <= spread of ref / 5; revived within 2 %)
+    mirror       vs ref        train  max |difference| 0.01831 %   limit 0.00522 %   per seed: +0.00170 +0.00770 -0.00485 -0.01831 -0.00966
+    mirror       vs ref        test   max |difference| 0.18430 %   limit 0.03138 %   per seed: -0.12677 +0.02561 -0.03840 -0.12553 -0.18430
+    mirror_norev vs ref_norev  train  max |difference| 0.01325 %   limit 0.04303 %   per seed: -0.00952 -0.00480 -0.01325 -0.00031 -0.00547
+    mirror_norev vs ref_norev  test   max |difference| 0.03032 %   limit 0.04586 %   per seed: +0.02120 -0.00427 -0.00611 +0.01368 +0.03032
+    revived clusters, mirror / ref per seed: 1508/1496 1638/1642 1558/1561 1639/1640 1605/1620
+    -> C2 FAILS
+C2b mirror against ref compared with ref_ulp against ref (criterion: root-mean-square differences within a factor 3)
+    train  rms mirror-ref 0.01014 %   rms ref_ulp-ref 0.01723 %   ratio 0.59   ref_ulp per seed: +0.00573 -0.01301 -0.02396 -0.02201 -0.01496
+    test   rms mirror-ref 0.11656 %   rms ref_ulp-ref 0.12522 %   ratio 0.93   ref_ulp per seed: -0.13422 -0.04965 -0.21154 -0.11159 -0.02690
+    revived clusters, ref_ulp / ref per seed: 1514/1496 1635/1642 1568/1561 1633/1640 1611/1620
+    -> C2b HOLDS
+    aligned (own draws, own assignment code) against ref:
+    aligned       vs ref        train  -0.029 % (sd 0.027, -0.062 to +0.009)
+    aligned       vs ref        test   -0.060 % (sd 0.238, -0.355 to +0.133)
+    aligned_norev vs ref_norev  train  +0.074 % (sd 0.227, -0.042 to +0.479)
+    aligned_norev vs ref_norev  test   +0.139 % (sd 0.241, -0.140 to +0.474)
+
+C3  one choice put back to what emeans_np.py did before S0, against mirror (prediction: |mean| <= 0.1 % each)
+    mirror-tail   train  +0.079 % (sd 0.020, +0.052 to +0.102)
+    mirror-tail   test   +0.094 % (sd 0.064, +0.037 to +0.195)
+    mirror-tail   revived 1555.6 (mirror 1589.6), updates 45
+    mirror-mass   train  -0.000 % (sd 0.008, -0.009 to +0.009)
+    mirror-mass   test   +0.047 % (sd 0.130, -0.091 to +0.237)
+    mirror-mass   revived 1591.0 (mirror 1589.6), updates 48
+    mirror-delta  train  +0.005 % (sd 0.026, -0.019 to +0.045)
+    mirror-delta  test   -0.056 % (sd 0.167, -0.218 to +0.138)
+    mirror-delta  revived 1596.0 (mirror 1589.6), updates 48
+    mirror-alpha  train  +0.000 % (sd 0.023, -0.020 to +0.035)
+    mirror-alpha  test   +0.056 % (sd 0.100, -0.081 to +0.184)
+    mirror-alpha  revived 1594.8 (mirror 1589.6), updates 48
+    mirror-reset  train  -0.001 % (sd 0.000, -0.001 to -0.000)
+    mirror-reset  test   -0.000 % (sd 0.001, -0.001 to +0.000)
+    mirror-reset  revived 1589.6 (mirror 1589.6), updates 48
+    -> prediction C3 HOLDS
+
+P4  without revival against with revival (paper, n = 10^6, k = 16,384, T = 3: train +2.97 %, test +2.24 %;
+    clusters under ten points 26.3 % without revival and 0.3 % with it)
+    ref_norev     vs ref     train  +2.787 % (sd 0.203, +2.442 to +2.950)
+    ref_norev     vs ref     test   +1.996 % (sd 0.304, +1.555 to +2.380)
+    clusters under ten points: ref_norev 28.25 % (1034 1210 1159 1194 1189 of 4,096), ref 0.21 %; under 5 % of the mean size: 25.44 % and 0.01 %; empty: 0.00 % and 0.00 %
+    ours_norev    vs ours    train  +2.853 % (sd 0.078, +2.767 to +2.946)
+    ours_norev    vs ours    test   +2.240 % (sd 0.078, +2.154 to +2.330)
+    clusters under ten points: ours_norev 28.67 % (1182 1179 1148 1183 1180 of 4,096), ours 0.09 %; under 5 % of the mean size: 25.93 % and 0.00 %; empty: 0.00 % and 0.00 %
+    mirror_norev  vs mirror  train  +2.785 % (sd 0.208, +2.431 to +2.937)
+    mirror_norev  vs mirror  test   +2.099 % (sd 0.240, +1.705 to +2.350)
+    clusters under ten points: mirror_norev 28.14 % (1034 1207 1150 1191 1181 of 4,096), mirror 0.16 %; under 5 % of the mean size: 25.41 % and 0.00 %; empty: 0.00 % and 0.00 %
+    -> predicted for ref_norev: test +1.5 to +3 % (inside: +2.00 %), 18 to 35 % under ten points (inside: 28.3 %)
+
+Reference line: against Lloyd at 25 iterations from the same starts (empty clusters kept)
+    ref         train -0.339 % (sd 0.053, -0.417 to -0.267)   test -0.288 % (sd 0.149, -0.497 to -0.095)
+    ours        train -0.290 % (sd 0.059, -0.368 to -0.211)   test -0.377 % (sd 0.167, -0.606 to -0.144)
+    ref_norev   train +2.439 % (sd 0.242, +2.015 to +2.593)   test +1.701 % (sd 0.169, +1.458 to +1.871)
+    ours_norev  train +2.555 % (sd 0.034, +2.497 to +2.587)   test +1.855 % (sd 0.131, +1.661 to +2.007)
+    lloyd25: clusters under ten points 0.86 %, empty 0.00 %, imbalance 1.217

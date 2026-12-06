@@ -1,0 +1,50 @@
+== (a) the abstract in the checklist's form
+  snapshot of 3c50deccda2c: 1908 characters (limit 1,920), ASCII True
+
+== (b) section and lemma numbers
+  sec:mechanism: section 3
+  lem:di: section 5, lemma counter 1
+  sec:certificate: section 5.2
+
+== (c) tests/test_two_implementations.py
+  docstring: No pass mark is set (the brief): the numbers are the result.
+  docstring: The test only requires both runs to end with finite centroids.
+  docstring: Needs CUDA and the DEEP1M file; skipped otherwise.
+  jetson-agx-orin_2026-12-03T054332Z: PASS: gpu_driver train 0.401834, starved 0; emeans_np train 0.401803, starved 0; difference -0.0076 % and +0 clusters (no pass mark)
+  jetson-agx-orin_2026-12-03T095821Z: PASS: gpu_driver train 0.401596, starved 0; emeans_np train 0.401921, starved 0; difference +0.0812 % and +0 clusters (no pass mark)
+  laptop-clean_2026-11-29T1043Z: PASS: gpu_driver train 0.401857, starved 0; emeans_np train 0.401823, starved 0; difference -0.0086 % and +0 clusters (no pass mark)
+  laptop-clean_2026-11-29T160107Z: PASS: gpu_driver train 0.401857, starved 0; emeans_np train 0.401823, starved 0; difference -0.0086 % and +0 clusters (no pass mark)
+  laptop-clean_2026-11-29T205915Z: PASS: gpu_driver train 0.401857, starved 0; emeans_np train 0.401823, starved 0; difference -0.0086 % and +0 clusters (no pass mark)
+  laptop-clean_2026-12-03T094807Z: PASS: gpu_driver train 0.401857, starved 0; emeans_np train 0.401823, starved 0; difference -0.0086 % and +0 clusters (no pass mark)
+  laptop-windows-native_2026-11-29T105523Z: SKIPPED: needs an NVIDIA GPU (CUDA)
+  laptop-windows-native_2026-11-29T111145Z: SKIPPED: needs an NVIDIA GPU (CUDA)
+  nvidia-a100_2026-12-03T102006Z: PASS: gpu_driver train 0.401875, starved 0; emeans_np train 0.401967, starved 0; difference +0.0227 % and +0 clusters (no pass mark)
+  pc-yourname_2026-12-02T205353Z: SKIPPED: needs an NVIDIA GPU (CUDA)
+
+== (d) the Jetson's first attempts and first complete run
+  jetson-agx-orin_2026-12-03T053831Z: exit 127, report False, stderr: './reproduce_central.sh: line 39: curl: command not found'
+  jetson-agx-orin_2026-12-03T053953Z: exit 127, report False, stderr: './reproduce_central.sh: line 39: curl: command not found'
+  054332Z tier 1, check 1 of 10: PASS  test_kish.test_kish_recursion_matches_explicit_weights
+  054332Z tier 1, check 2 of 10: PASS  test_kish.test_kish_weight_formula
+  054332Z tier 1, check 3 of 10: PASS  test_identities.test_hartigan_factor
+  054332Z tier 1, check 4 of 10: PASS  test_identities.test_new_row
+  054332Z tier 1, check 5 of 10: PASS  test_identities.test_row_in_centroid
+  054332Z tier 1, check 6 of 10: PASS  test_section5.test_certificate_never_below_exact_merge_level
+  054332Z tier 1, check 7 of 10: PASS  test_section5.test_lemma1_and_deletion_cost
+  054332Z tier 1, check 8 of 10: PASS  test_section5.test_tie_example_merges_at_two_ninths
+  054332Z tier 1, check 9 of 10: PASS  test_two_implementations.test_two_implementations
+  054332Z tier 1, check 10 of 10: FAIL  probes/test_theory.py (output against probes/test_theory.txt)
+
+== (e) reports with a failed tier, and whether git tracks them
+  jetson-agx-orin_2026-12-03T053831Z: tiers failed ['3']; report.txt and report.json tracked: True
+  jetson-agx-orin_2026-12-03T053953Z: tiers failed ['3']; report.txt and report.json tracked: True
+  jetson-agx-orin_2026-12-03T054242Z: no report (an empty folder: a run stopped before writing); tracked: no files
+  jetson-agx-orin_2026-12-03T054332Z: tiers failed ['1']; report.txt and report.json tracked: True
+  laptop-clean_2026-11-29T1043Z: tiers failed ['0']; report.txt and report.json tracked: True
+  laptop-windows-native_2026-11-29T1054Z: tiers failed ['0']; report.txt and report.json tracked: True
+  laptop-windows-native_2026-11-29T105523Z: tiers failed ['1']; report.txt and report.json tracked: True
+  pc-yourname_2026-12-02T202700Z: no report (an empty folder: a run stopped before writing); tracked: no files
+
+== (f) NC without revival on the Jetson, seed 1
+  earlier run 0.3716381596245255, later run 0.37143935646747467: later relative to earlier -0.05349 % (rounds to 0.053 %); starved 4754 and 4673
+  main.tex prints: 0.053 %

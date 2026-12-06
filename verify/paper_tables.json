@@ -1,0 +1,2426 @@
+{
+ "source": "main_b1e3f9de.tex",
+ "source_sha256": "b1e3f9deafa932c039cdcc6fd1ba96237e262126e76316c2315732a4c5e13bda",
+ "abstract": "On embedding benchmarks, e-means reaches the loss of 25 Lloyd iterations in under three passes, but relies on dead-cluster revival: mini-batch $k$-means with exponential averaging can leave centroids with few assigned points on fixed data. We study a feedback mechanism behind this starvation. For independent observations and fixed weights, a centroid of effective size $m$ inflates expected squared distances to new rows by $\\mathrm{tr}(\\Sigma)/m$, where $\\Sigma$ is the covariance. With forgetting, a stationary approximation links effective sample size to occupancy. Poorly averaged centroids can then lose further assignments when memory is short relative to effective dimension. Without revival, 13.6, 28.7 and 36.5\\% of 16,384 centroids end starved (below 5\\% of mean cluster size) on SIFT1M, DEEP1M and SPACEV-1M, versus under 0.5\\% for Lloyd. Weighting distances by Hartigan's factor $m/(m+1)$ cancels this effect when averaging over independent new rows and centroid estimates from the same population. At this setting, the weighted rule leaves none starved without revival; at three passes, losses are 0.3--0.4\\% lower in training and 0.1--0.2\\% on held-out data than e-means with its original mass-based revival. Gains persist on DEEP with 65,536 and 262,144 centroids. The rule also avoids the revival-induced damage seen on low-dimensional tabular data. Cost-based revival reaches lower held-out loss than the weighted rule on DEEP1M and SPACEV-1M (not on SIFT1M); PISCES also does so on DEEP1M. The weighted rule offers a revival-free alternative. A delete--insert certificate bounds loss increases using deletion costs. On DEEP1M, after Lloyd refinement, codebooks from seven methods connect to codebooks 0.06--3.2\\% lower along paths rising at most $1.6\\times10^{-4}$ of their initial loss. Numerical checks support a zero-dimensional persistence bound below $10^{-6}$ of the loss for nearby Hartigan minima.",
+ "tables": [
+  {
+   "label": "tab:main",
+   "caption": "DEEP1M, $k = 16{,}384$, $T = 3$, ten seeds; medians over seeds. Starved clusters at the end, revivals per run, and error relative to Lloyd's algorithm at 25 iterations from the same starts (training error 0.36208, test error 0.38947 on the paper's 5{,}000 rows). $^\\dagger$Ratio of medians of two runs with the same starts, not a per-seed statistic.",
+   "rows": [
+    [
+     {
+      "tex": "Lloyd, 25 iterations",
+      "numbers": [
+       "25"
+      ]
+     },
+     {
+      "tex": "full data",
+      "numbers": []
+     },
+     {
+      "tex": "--",
+      "numbers": []
+     },
+     {
+      "tex": "0.45",
+      "numbers": [
+       "0.45"
+      ]
+     },
+     {
+      "tex": "--",
+      "numbers": []
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "\\NC{} (e-means)",
+      "numbers": []
+     },
+     {
+      "tex": "mini-batches",
+      "numbers": []
+     },
+     {
+      "tex": "yes",
+      "numbers": []
+     },
+     {
+      "tex": "0.00",
+      "numbers": [
+       "0.00"
+      ]
+     },
+     {
+      "tex": "6{,}877",
+      "numbers": [
+       "6877"
+      ]
+     },
+     {
+      "tex": "$-0.38$",
+      "numbers": [
+       "-0.38"
+      ]
+     },
+     {
+      "tex": "$-0.36$",
+      "numbers": [
+       "-0.36"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "\\NC{}",
+      "numbers": []
+     },
+     {
+      "tex": "mini-batches",
+      "numbers": []
+     },
+     {
+      "tex": "no",
+      "numbers": []
+     },
+     {
+      "tex": "28.66",
+      "numbers": [
+       "28.66"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "$+2.61$",
+      "numbers": [
+       "+2.61"
+      ]
+     },
+     {
+      "tex": "$+1.83$",
+      "numbers": [
+       "+1.83"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "\\NC{}",
+      "numbers": []
+     },
+     {
+      "tex": "independent batches",
+      "numbers": []
+     },
+     {
+      "tex": "no",
+      "numbers": []
+     },
+     {
+      "tex": "31.24",
+      "numbers": [
+       "31.24"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "$+4.48$",
+      "numbers": [
+       "+4.48"
+      ]
+     },
+     {
+      "tex": "$+3.11$",
+      "numbers": [
+       "+3.11"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "\\NC{}",
+      "numbers": []
+     },
+     {
+      "tex": "full data",
+      "numbers": []
+     },
+     {
+      "tex": "no",
+      "numbers": []
+     },
+     {
+      "tex": "0.45",
+      "numbers": [
+       "0.45"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "$+0.43$",
+      "numbers": [
+       "+0.43"
+      ]
+     },
+     {
+      "tex": "$+0.19$",
+      "numbers": [
+       "+0.19"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "\\NC{}",
+      "numbers": []
+     },
+     {
+      "tex": "mini-batches, no cold start",
+      "numbers": []
+     },
+     {
+      "tex": "no",
+      "numbers": []
+     },
+     {
+      "tex": "8.67",
+      "numbers": [
+       "8.67"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "$+0.25^\\dagger$",
+      "numbers": [
+       "+0.25"
+      ]
+     },
+     {
+      "tex": "$+0.23^\\dagger$",
+      "numbers": [
+       "+0.23"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "\\HK{}",
+      "numbers": []
+     },
+     {
+      "tex": "mini-batches",
+      "numbers": []
+     },
+     {
+      "tex": "yes",
+      "numbers": []
+     },
+     {
+      "tex": "0.00",
+      "numbers": [
+       "0.00"
+      ]
+     },
+     {
+      "tex": "14",
+      "numbers": [
+       "14"
+      ]
+     },
+     {
+      "tex": "$-0.71$",
+      "numbers": [
+       "-0.71"
+      ]
+     },
+     {
+      "tex": "$-0.53$",
+      "numbers": [
+       "-0.53"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "\\HK{}",
+      "numbers": []
+     },
+     {
+      "tex": "mini-batches",
+      "numbers": []
+     },
+     {
+      "tex": "no",
+      "numbers": []
+     },
+     {
+      "tex": "0.00",
+      "numbers": [
+       "0.00"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "$-0.71$",
+      "numbers": [
+       "-0.71"
+      ]
+     },
+     {
+      "tex": "$-0.51$",
+      "numbers": [
+       "-0.51"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "label": "tab:2x2",
+   "caption": "DEEP1M, $k = 16{,}384$, five seeds; medians over seeds. Error relative to Lloyd's algorithm at 25 iterations (\\%; training / paper's test rows) and revivals per run, for three and five epochs.",
+   "rows": [
+    [
+     {
+      "tex": "mini-batches (e-means)",
+      "numbers": []
+     },
+     {
+      "tex": "yes",
+      "numbers": []
+     },
+     {
+      "tex": "$-0.39$ / $-0.42$",
+      "numbers": [
+       "-0.39",
+       "-0.42"
+      ]
+     },
+     {
+      "tex": "6{,}875",
+      "numbers": [
+       "6875"
+      ]
+     },
+     {
+      "tex": "$-1.03$ / $-0.74$",
+      "numbers": [
+       "-1.03",
+       "-0.74"
+      ]
+     },
+     {
+      "tex": "7{,}492",
+      "numbers": [
+       "7492"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "mini-batches",
+      "numbers": []
+     },
+     {
+      "tex": "no",
+      "numbers": []
+     },
+     {
+      "tex": "$+2.62$ / $+1.78$",
+      "numbers": [
+       "+2.62",
+       "+1.78"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "$+2.13$ / $+1.58$",
+      "numbers": [
+       "+2.13",
+       "+1.58"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "full data",
+      "numbers": []
+     },
+     {
+      "tex": "yes",
+      "numbers": []
+     },
+     {
+      "tex": "$+0.38$ / $+0.13$",
+      "numbers": [
+       "+0.38",
+       "+0.13"
+      ]
+     },
+     {
+      "tex": "188",
+      "numbers": [
+       "188"
+      ]
+     },
+     {
+      "tex": "$+0.14$ / $+0.03$",
+      "numbers": [
+       "+0.14",
+       "+0.03"
+      ]
+     },
+     {
+      "tex": "188",
+      "numbers": [
+       "188"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "full data",
+      "numbers": []
+     },
+     {
+      "tex": "no",
+      "numbers": []
+     },
+     {
+      "tex": "$+0.43$ / $+0.19$",
+      "numbers": [
+       "+0.43",
+       "+0.19"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "$+0.20$ / $+0.11$",
+      "numbers": [
+       "+0.20",
+       "+0.11"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "independent batches",
+      "numbers": []
+     },
+     {
+      "tex": "yes",
+      "numbers": []
+     },
+     {
+      "tex": "$+1.75$ / $+1.02$",
+      "numbers": [
+       "+1.75",
+       "+1.02"
+      ]
+     },
+     {
+      "tex": "7{,}436",
+      "numbers": [
+       "7436"
+      ]
+     },
+     {
+      "tex": "$+1.06$ / $+0.48$",
+      "numbers": [
+       "+1.06",
+       "+0.48"
+      ]
+     },
+     {
+      "tex": "8{,}417",
+      "numbers": [
+       "8417"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "mini-batches, no cold start",
+      "numbers": []
+     },
+     {
+      "tex": "yes",
+      "numbers": []
+     },
+     {
+      "tex": "$-0.47$ / $-0.45$",
+      "numbers": [
+       "-0.47",
+       "-0.45"
+      ]
+     },
+     {
+      "tex": "2{,}466",
+      "numbers": [
+       "2466"
+      ]
+     },
+     {
+      "tex": "$-1.07$ / $-0.65$",
+      "numbers": [
+       "-1.07",
+       "-0.65"
+      ]
+     },
+     {
+      "tex": "3{,}148",
+      "numbers": [
+       "3148"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "mini-batches, \\HK{}",
+      "numbers": []
+     },
+     {
+      "tex": "yes",
+      "numbers": []
+     },
+     {
+      "tex": "$-0.72$ / $-0.61$",
+      "numbers": [
+       "-0.72",
+       "-0.61"
+      ]
+     },
+     {
+      "tex": "13",
+      "numbers": [
+       "13"
+      ]
+     },
+     {
+      "tex": "$-1.28$ / $-0.65$",
+      "numbers": [
+       "-1.28",
+       "-0.65"
+      ]
+     },
+     {
+      "tex": "11",
+      "numbers": [
+       "11"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "label": "tab:scale",
+   "caption": "Scale. Deep1B rows, approximately 61 per cluster, $T = 3$, the laws' recipe, on an A100; five seeds, three at the largest size. Starved clusters at the end without revival (\\% of $k$); e-means against Lloyd's algorithm at 25 iterations in training error; \\HK{} without revival against e-means in training error and on the auxiliary rows. Medians of per-seed differences in \\%, with ranges.",
+   "rows": [
+    [
+     {
+      "tex": "16{,}384",
+      "numbers": [
+       "16384"
+      ]
+     },
+     {
+      "tex": "1{,}000{,}000",
+      "numbers": [
+       "1000000"
+      ]
+     },
+     {
+      "tex": "28.68",
+      "numbers": [
+       "28.68"
+      ]
+     },
+     {
+      "tex": "0.000",
+      "numbers": [
+       "0.000"
+      ]
+     },
+     {
+      "tex": "$-0.387$",
+      "numbers": [
+       "-0.387"
+      ]
+     },
+     {
+      "tex": "$-0.329$ ($-0.335$, $-0.321$)",
+      "numbers": [
+       "-0.329",
+       "-0.335",
+       "-0.321"
+      ]
+     },
+     {
+      "tex": "$-0.133$ ($-0.178$, $-0.027$)",
+      "numbers": [
+       "-0.133",
+       "-0.178",
+       "-0.027"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "65{,}536",
+      "numbers": [
+       "65536"
+      ]
+     },
+     {
+      "tex": "3{,}997{,}696",
+      "numbers": [
+       "3997696"
+      ]
+     },
+     {
+      "tex": "30.09",
+      "numbers": [
+       "30.09"
+      ]
+     },
+     {
+      "tex": "0.000",
+      "numbers": [
+       "0.000"
+      ]
+     },
+     {
+      "tex": "$-0.393$",
+      "numbers": [
+       "-0.393"
+      ]
+     },
+     {
+      "tex": "$-0.360$ ($-0.375$, $-0.354$)",
+      "numbers": [
+       "-0.360",
+       "-0.375",
+       "-0.354"
+      ]
+     },
+     {
+      "tex": "$-0.107$ ($-0.180$, $-0.092$)",
+      "numbers": [
+       "-0.107",
+       "-0.180",
+       "-0.092"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "262{,}144",
+      "numbers": [
+       "262144"
+      ]
+     },
+     {
+      "tex": "15{,}990{,}784",
+      "numbers": [
+       "15990784"
+      ]
+     },
+     {
+      "tex": "30.95",
+      "numbers": [
+       "30.95"
+      ]
+     },
+     {
+      "tex": "0.001",
+      "numbers": [
+       "0.001"
+      ]
+     },
+     {
+      "tex": "$-0.389$",
+      "numbers": [
+       "-0.389"
+      ]
+     },
+     {
+      "tex": "$-0.404$ ($-0.404$, $-0.402$)",
+      "numbers": [
+       "-0.404",
+       "-0.404",
+       "-0.402"
+      ]
+     },
+     {
+      "tex": "$-0.123$ ($-0.175$, $-0.081$)",
+      "numbers": [
+       "-0.123",
+       "-0.175",
+       "-0.081"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "label": "tab:sets",
+   "caption": "Three embedding sets at $n = 10^6$, $k = 16{,}384$, $T = 3$, five seeds, in the order of the participation ratio $D$ of Lloyd's clusters (plug-in estimate on clusters of at least 200 rows; U-statistic on clusters of at least 20). Starved clusters at the end (\\% of $k$) for Lloyd's algorithm at 25 iterations and for \\NC{} and \\HK{} without revival; revivals per run when revival is enabled; e-means against Lloyd's algorithm in training error, and \\HK{} without revival against e-means in training error and on 100{,}000 held-out rows (medians of per-seed differences, \\%). The row of DEEP1M is that of Table~\\ref{tab:scale}, run on the A100; the other two sets ran on the laptop GPU. Dimension estimates use one Lloyd solution per data set and distinct cluster-size subsets; their displayed spans are not confidence intervals.",
+   "rows": [
+    [
+     {
+      "tex": "SIFT1M",
+      "numbers": [
+       "1"
+      ]
+     },
+     {
+      "tex": "128",
+      "numbers": [
+       "128"
+      ]
+     },
+     {
+      "tex": "23--31",
+      "numbers": [
+       "23",
+       "31"
+      ]
+     },
+     {
+      "tex": "0.28",
+      "numbers": [
+       "0.28"
+      ]
+     },
+     {
+      "tex": "13.65",
+      "numbers": [
+       "13.65"
+      ]
+     },
+     {
+      "tex": "0.00",
+      "numbers": [
+       "0.00"
+      ]
+     },
+     {
+      "tex": "5{,}334",
+      "numbers": [
+       "5334"
+      ]
+     },
+     {
+      "tex": "24",
+      "numbers": [
+       "24"
+      ]
+     },
+     {
+      "tex": "$-0.322$",
+      "numbers": [
+       "-0.322"
+      ]
+     },
+     {
+      "tex": "$-0.324$",
+      "numbers": [
+       "-0.324"
+      ]
+     },
+     {
+      "tex": "$-0.155$",
+      "numbers": [
+       "-0.155"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "DEEP1M",
+      "numbers": [
+       "1"
+      ]
+     },
+     {
+      "tex": "96",
+      "numbers": [
+       "96"
+      ]
+     },
+     {
+      "tex": "31--44",
+      "numbers": [
+       "31",
+       "44"
+      ]
+     },
+     {
+      "tex": "0.44",
+      "numbers": [
+       "0.44"
+      ]
+     },
+     {
+      "tex": "28.68",
+      "numbers": [
+       "28.68"
+      ]
+     },
+     {
+      "tex": "0.00",
+      "numbers": [
+       "0.00"
+      ]
+     },
+     {
+      "tex": "6{,}899",
+      "numbers": [
+       "6899"
+      ]
+     },
+     {
+      "tex": "14",
+      "numbers": [
+       "14"
+      ]
+     },
+     {
+      "tex": "$-0.387$",
+      "numbers": [
+       "-0.387"
+      ]
+     },
+     {
+      "tex": "$-0.329$",
+      "numbers": [
+       "-0.329"
+      ]
+     },
+     {
+      "tex": "$-0.133$",
+      "numbers": [
+       "-0.133"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "SPACEV-1M",
+      "numbers": [
+       "-1"
+      ]
+     },
+     {
+      "tex": "100",
+      "numbers": [
+       "100"
+      ]
+     },
+     {
+      "tex": "51--64",
+      "numbers": [
+       "51",
+       "64"
+      ]
+     },
+     {
+      "tex": "0.38",
+      "numbers": [
+       "0.38"
+      ]
+     },
+     {
+      "tex": "36.46",
+      "numbers": [
+       "36.46"
+      ]
+     },
+     {
+      "tex": "0.00",
+      "numbers": [
+       "0.00"
+      ]
+     },
+     {
+      "tex": "9{,}966",
+      "numbers": [
+       "9966"
+      ]
+     },
+     {
+      "tex": "26",
+      "numbers": [
+       "26"
+      ]
+     },
+     {
+      "tex": "$-0.307$",
+      "numbers": [
+       "-0.307"
+      ]
+     },
+     {
+      "tex": "$-0.396$",
+      "numbers": [
+       "-0.396"
+      ]
+     },
+     {
+      "tex": "$-0.178$",
+      "numbers": [
+       "-0.178"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "label": "tab:decompose",
+   "caption": "DEEP1M, $k = 16{,}384$, $T = 3$; ten seeds, or five ($\\ddagger$). Variants of the weighted rule and Hartigan's exact algorithm. Starved clusters after update 4 and at the end; error relative to Lloyd at 25 iterations on the training set and on the 100{,}000 auxiliary rows.",
+   "rows": [
+    [
+     {
+      "tex": "none (\\NC{}, e-means)",
+      "numbers": []
+     },
+     {
+      "tex": "--",
+      "numbers": []
+     },
+     {
+      "tex": "yes",
+      "numbers": []
+     },
+     {
+      "tex": "25.42",
+      "numbers": [
+       "25.42"
+      ]
+     },
+     {
+      "tex": "0.01",
+      "numbers": [
+       "0.01"
+      ]
+     },
+     {
+      "tex": "$-0.39$",
+      "numbers": [
+       "-0.39"
+      ]
+     },
+     {
+      "tex": "$-0.37$",
+      "numbers": [
+       "-0.37"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "effective size (\\HK{})",
+      "numbers": []
+     },
+     {
+      "tex": "all updates",
+      "numbers": []
+     },
+     {
+      "tex": "no",
+      "numbers": []
+     },
+     {
+      "tex": "0.12",
+      "numbers": [
+       "0.12"
+      ]
+     },
+     {
+      "tex": "0.00",
+      "numbers": [
+       "0.00"
+      ]
+     },
+     {
+      "tex": "$-0.71$",
+      "numbers": [
+       "-0.71"
+      ]
+     },
+     {
+      "tex": "$-0.49$",
+      "numbers": [
+       "-0.49"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "decayed count $N_j$\\,$^\\ddagger$",
+      "numbers": []
+     },
+     {
+      "tex": "all updates",
+      "numbers": []
+     },
+     {
+      "tex": "no",
+      "numbers": []
+     },
+     {
+      "tex": "9.42",
+      "numbers": [
+       "9.42"
+      ]
+     },
+     {
+      "tex": "0.00",
+      "numbers": [
+       "0.00"
+      ]
+     },
+     {
+      "tex": "$-0.36$",
+      "numbers": [
+       "-0.36"
+      ]
+     },
+     {
+      "tex": "$-0.68$",
+      "numbers": [
+       "-0.68"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "population $N_j n/B$",
+      "numbers": []
+     },
+     {
+      "tex": "from epoch 2",
+      "numbers": [
+       "2"
+      ]
+     },
+     {
+      "tex": "no",
+      "numbers": []
+     },
+     {
+      "tex": "25.42",
+      "numbers": [
+       "25.42"
+      ]
+     },
+     {
+      "tex": "0.64",
+      "numbers": [
+       "0.64"
+      ]
+     },
+     {
+      "tex": "$+0.85$",
+      "numbers": [
+       "+0.85"
+      ]
+     },
+     {
+      "tex": "$-0.01$",
+      "numbers": [
+       "-0.01"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "population $N_j n/B$",
+      "numbers": []
+     },
+     {
+      "tex": "from epoch 2",
+      "numbers": [
+       "2"
+      ]
+     },
+     {
+      "tex": "yes",
+      "numbers": []
+     },
+     {
+      "tex": "25.42",
+      "numbers": [
+       "25.42"
+      ]
+     },
+     {
+      "tex": "0.00",
+      "numbers": [
+       "0.00"
+      ]
+     },
+     {
+      "tex": "$-0.62$",
+      "numbers": [
+       "-0.62"
+      ]
+     },
+     {
+      "tex": "$-0.57$",
+      "numbers": [
+       "-0.57"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "effective size\\,$^\\ddagger$",
+      "numbers": []
+     },
+     {
+      "tex": "updates 1--5",
+      "numbers": [
+       "1",
+       "5"
+      ]
+     },
+     {
+      "tex": "no",
+      "numbers": []
+     },
+     {
+      "tex": "0.10",
+      "numbers": [
+       "0.10"
+      ]
+     },
+     {
+      "tex": "4.01",
+      "numbers": [
+       "4.01"
+      ]
+     },
+     {
+      "tex": "$-0.14$",
+      "numbers": [
+       "-0.14"
+      ]
+     },
+     {
+      "tex": "$+0.04$",
+      "numbers": [
+       "+0.04"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "effective size\\,$^\\ddagger$",
+      "numbers": []
+     },
+     {
+      "tex": "updates 1--16",
+      "numbers": [
+       "1",
+       "16"
+      ]
+     },
+     {
+      "tex": "no",
+      "numbers": []
+     },
+     {
+      "tex": "0.10",
+      "numbers": [
+       "0.10"
+      ]
+     },
+     {
+      "tex": "0.11",
+      "numbers": [
+       "0.11"
+      ]
+     },
+     {
+      "tex": "$-0.62$",
+      "numbers": [
+       "-0.62"
+      ]
+     },
+     {
+      "tex": "$-0.36$",
+      "numbers": [
+       "-0.36"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "Hartigan, exact, 3 passes",
+      "numbers": [
+       "3"
+      ]
+     },
+     {
+      "tex": "--",
+      "numbers": []
+     },
+     {
+      "tex": "--",
+      "numbers": []
+     },
+     {
+      "tex": "--",
+      "numbers": []
+     },
+     {
+      "tex": "0.00",
+      "numbers": [
+       "0.00"
+      ]
+     },
+     {
+      "tex": "$-0.17$",
+      "numbers": [
+       "-0.17"
+      ]
+     },
+     {
+      "tex": "$-0.15$",
+      "numbers": [
+       "-0.15"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "Hartigan, exact, 25 passes",
+      "numbers": [
+       "25"
+      ]
+     },
+     {
+      "tex": "--",
+      "numbers": []
+     },
+     {
+      "tex": "--",
+      "numbers": []
+     },
+     {
+      "tex": "--",
+      "numbers": []
+     },
+     {
+      "tex": "0.00",
+      "numbers": [
+       "0.00"
+      ]
+     },
+     {
+      "tex": "$-1.67$",
+      "numbers": [
+       "-1.67"
+      ]
+     },
+     {
+      "tex": "$-0.64$",
+      "numbers": [
+       "-0.64"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "label": "tab:others",
+   "caption": "DEEP1M, $k = 16{,}384$, three passes (25 iterations for Faiss $k$-means), from the same starts except h-means, which uses its own warm start. Error relative to Faiss $k$-means (\\%). Public implementations on CPU, seeds 1--5, ratios of medians; cost-based revival with the library's main branch (commit 6074b69e) on GPU, seeds 1--5, ratios of medians; \\HK{} on GPU, ten seeds, medians of per-seed differences against Lloyd.",
+   "rows": [
+    [
+     {
+      "tex": "e-means, release 1.16.0 \\citep{bessa2026emeans}",
+      "numbers": [
+       "1.16",
+       "0"
+      ]
+     },
+     {
+      "tex": "6{,}867",
+      "numbers": [
+       "6867"
+      ]
+     },
+     {
+      "tex": "$-0.39$",
+      "numbers": [
+       "-0.39"
+      ]
+     },
+     {
+      "tex": "$-0.49$",
+      "numbers": [
+       "-0.49"
+      ]
+     },
+     {
+      "tex": "$-0.39$",
+      "numbers": [
+       "-0.39"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "PISCES \\citep{aryan2026pisces}",
+      "numbers": []
+     },
+     {
+      "tex": "14{,}444",
+      "numbers": [
+       "14444"
+      ]
+     },
+     {
+      "tex": "$-0.70$",
+      "numbers": [
+       "-0.70"
+      ]
+     },
+     {
+      "tex": "$-0.72$",
+      "numbers": [
+       "-0.72"
+      ]
+     },
+     {
+      "tex": "$-0.67$",
+      "numbers": [
+       "-0.67"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "h-means \\citep{monteiro2026hmeans}",
+      "numbers": []
+     },
+     {
+      "tex": "1{,}783",
+      "numbers": [
+       "1783"
+      ]
+     },
+     {
+      "tex": "$-0.86$",
+      "numbers": [
+       "-0.86"
+      ]
+     },
+     {
+      "tex": "$-0.43$",
+      "numbers": [
+       "-0.43"
+      ]
+     },
+     {
+      "tex": "$-0.44$",
+      "numbers": [
+       "-0.44"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "e-means, cost-based revival \\citep{cabannes2026costrevival}",
+      "numbers": []
+     },
+     {
+      "tex": "8{,}558",
+      "numbers": [
+       "8558"
+      ]
+     },
+     {
+      "tex": "$-0.86$",
+      "numbers": [
+       "-0.86"
+      ]
+     },
+     {
+      "tex": "$-0.71$",
+      "numbers": [
+       "-0.71"
+      ]
+     },
+     {
+      "tex": "$-0.68$",
+      "numbers": [
+       "-0.68"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "\\HK{}, no revival (this work)",
+      "numbers": []
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "$-0.71$",
+      "numbers": [
+       "-0.71"
+      ]
+     },
+     {
+      "tex": "$-0.51$",
+      "numbers": [
+       "-0.51"
+      ]
+     },
+     {
+      "tex": "$-0.49$",
+      "numbers": [
+       "-0.49"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "label": "tab:synthetic",
+   "caption": "Synthetic Gaussian mixtures with two centroids per component, no cold start and no revival: starved centroids at the end (\\% of $k$, medians over three seeds) against the window per centroid $w$, for components of participation ratio $D$.",
+   "rows": [
+    [
+     {
+      "tex": "2, 4, 8",
+      "numbers": [
+       "2",
+       "4",
+       "8"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "16",
+      "numbers": [
+       "16"
+      ]
+     },
+     {
+      "tex": "0.20",
+      "numbers": [
+       "0.20"
+      ]
+     },
+     {
+      "tex": "0.20",
+      "numbers": [
+       "0.20"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "32",
+      "numbers": [
+       "32"
+      ]
+     },
+     {
+      "tex": "7.23",
+      "numbers": [
+       "7.23"
+      ]
+     },
+     {
+      "tex": "10.16",
+      "numbers": [
+       "10.16"
+      ]
+     },
+     {
+      "tex": "11.13",
+      "numbers": [
+       "11.13"
+      ]
+     },
+     {
+      "tex": "10.74",
+      "numbers": [
+       "10.74"
+      ]
+     },
+     {
+      "tex": "1.17",
+      "numbers": [
+       "1.17"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "64",
+      "numbers": [
+       "64"
+      ]
+     },
+     {
+      "tex": "50.0",
+      "numbers": [
+       "50.0"
+      ]
+     },
+     {
+      "tex": "50.0",
+      "numbers": [
+       "50.0"
+      ]
+     },
+     {
+      "tex": "50.0",
+      "numbers": [
+       "50.0"
+      ]
+     },
+     {
+      "tex": "50.0",
+      "numbers": [
+       "50.0"
+      ]
+     },
+     {
+      "tex": "50.0",
+      "numbers": [
+       "50.0"
+      ]
+     },
+     {
+      "tex": "6.25",
+      "numbers": [
+       "6.25"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "label": "tab:lowd",
+   "caption": "Tabular data, $T = 2$, five seeds. Participation ratio $D$ of Lloyd's clusters with at least 200 rows ($^\\ast$with at least 20); starved clusters of \\NC{} without revival in excess of Lloyd's (\\% of $k$); test error relative to Lloyd at 25 iterations (\\%, medians of per-seed differences). Test errors use the held-out split of the deduplicated, globally standardised data.",
+   "rows": [
+    [
+     {
+      "tex": "Covertype",
+      "numbers": []
+     },
+     {
+      "tex": "256",
+      "numbers": [
+       "256"
+      ]
+     },
+     {
+      "tex": "5.0",
+      "numbers": [
+       "5.0"
+      ]
+     },
+     {
+      "tex": "$+1.56$",
+      "numbers": [
+       "+1.56"
+      ]
+     },
+     {
+      "tex": "$+15$",
+      "numbers": [
+       "+15"
+      ]
+     },
+     {
+      "tex": "$-85$",
+      "numbers": [
+       "-85"
+      ]
+     },
+     {
+      "tex": "$-85$",
+      "numbers": [
+       "-85"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "Covertype",
+      "numbers": []
+     },
+     {
+      "tex": "1{,}024",
+      "numbers": [
+       "1024"
+      ]
+     },
+     {
+      "tex": "4.8",
+      "numbers": [
+       "4.8"
+      ]
+     },
+     {
+      "tex": "$+0.29$",
+      "numbers": [
+       "+0.29"
+      ]
+     },
+     {
+      "tex": "$+1{,}114$",
+      "numbers": [
+       "+1114"
+      ]
+     },
+     {
+      "tex": "$-0.1$",
+      "numbers": [
+       "-0.1"
+      ]
+     },
+     {
+      "tex": "$+0.05$",
+      "numbers": [
+       "+0.05"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "Covertype",
+      "numbers": []
+     },
+     {
+      "tex": "4{,}096",
+      "numbers": [
+       "4096"
+      ]
+     },
+     {
+      "tex": "4.8",
+      "numbers": [
+       "4.8"
+      ]
+     },
+     {
+      "tex": "$-0.24$",
+      "numbers": [
+       "-0.24"
+      ]
+     },
+     {
+      "tex": "$+2{,}261$",
+      "numbers": [
+       "+2261"
+      ]
+     },
+     {
+      "tex": "$+0.5$",
+      "numbers": [
+       "+0.5"
+      ]
+     },
+     {
+      "tex": "$-0.04$",
+      "numbers": [
+       "-0.04"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "KDD Cup 99",
+      "numbers": [
+       "99"
+      ]
+     },
+     {
+      "tex": "256",
+      "numbers": [
+       "256"
+      ]
+     },
+     {
+      "tex": "4.1",
+      "numbers": [
+       "4.1"
+      ]
+     },
+     {
+      "tex": "$+0.39$",
+      "numbers": [
+       "+0.39"
+      ]
+     },
+     {
+      "tex": "$+22$",
+      "numbers": [
+       "+22"
+      ]
+     },
+     {
+      "tex": "$-62$",
+      "numbers": [
+       "-62"
+      ]
+     },
+     {
+      "tex": "$-70$",
+      "numbers": [
+       "-70"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "KDD Cup 99",
+      "numbers": [
+       "99"
+      ]
+     },
+     {
+      "tex": "1{,}024",
+      "numbers": [
+       "1024"
+      ]
+     },
+     {
+      "tex": "4.0",
+      "numbers": [
+       "4.0"
+      ]
+     },
+     {
+      "tex": "$-20.80$",
+      "numbers": [
+       "-20.80"
+      ]
+     },
+     {
+      "tex": "$+29$",
+      "numbers": [
+       "+29"
+      ]
+     },
+     {
+      "tex": "$-34$",
+      "numbers": [
+       "-34"
+      ]
+     },
+     {
+      "tex": "$-52$",
+      "numbers": [
+       "-52"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "KDD Cup 99",
+      "numbers": [
+       "99"
+      ]
+     },
+     {
+      "tex": "4{,}096",
+      "numbers": [
+       "4096"
+      ]
+     },
+     {
+      "tex": "3.2$^\\ast$",
+      "numbers": [
+       "3.2"
+      ]
+     },
+     {
+      "tex": "$-1.95$",
+      "numbers": [
+       "-1.95"
+      ]
+     },
+     {
+      "tex": "$+6$",
+      "numbers": [
+       "+6"
+      ]
+     },
+     {
+      "tex": "$-8$",
+      "numbers": [
+       "-8"
+      ]
+     },
+     {
+      "tex": "$-27$",
+      "numbers": [
+       "-27"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "Shuttle",
+      "numbers": []
+     },
+     {
+      "tex": "256",
+      "numbers": [
+       "256"
+      ]
+     },
+     {
+      "tex": "3.5",
+      "numbers": [
+       "3.5"
+      ]
+     },
+     {
+      "tex": "$-1.56$",
+      "numbers": [
+       "-1.56"
+      ]
+     },
+     {
+      "tex": "$+185$",
+      "numbers": [
+       "+185"
+      ]
+     },
+     {
+      "tex": "$+2.1$",
+      "numbers": [
+       "+2.1"
+      ]
+     },
+     {
+      "tex": "$-5.6$",
+      "numbers": [
+       "-5.6"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "Shuttle",
+      "numbers": []
+     },
+     {
+      "tex": "1{,}024",
+      "numbers": [
+       "1024"
+      ]
+     },
+     {
+      "tex": "2.7$^\\ast$",
+      "numbers": [
+       "2.7"
+      ]
+     },
+     {
+      "tex": "$+0.39$",
+      "numbers": [
+       "+0.39"
+      ]
+     },
+     {
+      "tex": "$+58$",
+      "numbers": [
+       "+58"
+      ]
+     },
+     {
+      "tex": "$+0.8$",
+      "numbers": [
+       "+0.8"
+      ]
+     },
+     {
+      "tex": "$-0.7$",
+      "numbers": [
+       "-0.7"
+      ]
+     }
+    ]
+   ]
+  },
+  {
+   "label": "tab:depth",
+   "caption": "DEEP1M, $k = 16{,}384$, seeds 1--5; each method's final codebook after 20 further Lloyd iterations ($C_0$). Error: $F(C_0)$. First move: deletion cost accepted by the separate single-move search and rows of the cluster it deletes. Barrier: certified upper bound on the largest path increase above $F(C_0)$, median (largest). Costs and barriers are in units of $10^{-7}F(C_0)$, in which the term of one median row in \\eqref{eq:delta} is 1.4 and the mean error of one cluster, $F/k$, is 610. Depth: relative training-loss reduction from $C_0$ to the path endpoint. Lloyd: relative reduction from the same number of Lloyd iterations without moves. Aux.: relative error change from start to end on the 100{,}000 auxiliary rows; negative values indicate improvement. Medians over the seeds, with ranges where shown.",
+   "rows": [
+    [
+     {
+      "tex": "\\NC{}, no revival",
+      "numbers": []
+     },
+     {
+      "tex": "0.36956",
+      "numbers": [
+       "0.36956"
+      ]
+     },
+     {
+      "tex": "0.93",
+      "numbers": [
+       "0.93"
+      ]
+     },
+     {
+      "tex": "1",
+      "numbers": [
+       "1"
+      ]
+     },
+     {
+      "tex": "0.93 (2.2)",
+      "numbers": [
+       "0.93",
+       "2.2"
+      ]
+     },
+     {
+      "tex": "3.16 (3.10--3.20)",
+      "numbers": [
+       "3.16",
+       "3.10",
+       "3.20"
+      ]
+     },
+     {
+      "tex": "0.016",
+      "numbers": [
+       "0.016"
+      ]
+     },
+     {
+      "tex": "$-2.30$",
+      "numbers": [
+       "-2.30"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "Lloyd, 25 iterations",
+      "numbers": [
+       "25"
+      ]
+     },
+     {
+      "tex": "0.36190",
+      "numbers": [
+       "0.36190"
+      ]
+     },
+     {
+      "tex": "6.2",
+      "numbers": [
+       "6.2"
+      ]
+     },
+     {
+      "tex": "29",
+      "numbers": [
+       "29"
+      ]
+     },
+     {
+      "tex": "6.2 (7.7)",
+      "numbers": [
+       "6.2",
+       "7.7"
+      ]
+     },
+     {
+      "tex": "0.60 (0.58--0.63)",
+      "numbers": [
+       "0.60",
+       "0.58",
+       "0.63"
+      ]
+     },
+     {
+      "tex": "0.004",
+      "numbers": [
+       "0.004"
+      ]
+     },
+     {
+      "tex": "$-0.45$",
+      "numbers": [
+       "-0.45"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "\\NC{} (e-means)",
+      "numbers": []
+     },
+     {
+      "tex": "0.35943",
+      "numbers": [
+       "0.35943"
+      ]
+     },
+     {
+      "tex": "4.7",
+      "numbers": [
+       "4.7"
+      ]
+     },
+     {
+      "tex": "22",
+      "numbers": [
+       "22"
+      ]
+     },
+     {
+      "tex": "77 (745)",
+      "numbers": [
+       "77",
+       "745"
+      ]
+     },
+     {
+      "tex": "0.28 (0.25--0.28)",
+      "numbers": [
+       "0.28",
+       "0.25",
+       "0.28"
+      ]
+     },
+     {
+      "tex": "0.003",
+      "numbers": [
+       "0.003"
+      ]
+     },
+     {
+      "tex": "$-0.16$",
+      "numbers": [
+       "-0.16"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "\\HK{}, no revival",
+      "numbers": []
+     },
+     {
+      "tex": "0.35879",
+      "numbers": [
+       "0.35879"
+      ]
+     },
+     {
+      "tex": "8.0",
+      "numbers": [
+       "8.0"
+      ]
+     },
+     {
+      "tex": "52",
+      "numbers": [
+       "52"
+      ]
+     },
+     {
+      "tex": "1{,}070 (1{,}250)",
+      "numbers": [
+       "1070",
+       "1250"
+      ]
+     },
+     {
+      "tex": "0.16 (0.15--0.16)",
+      "numbers": [
+       "0.16",
+       "0.15",
+       "0.16"
+      ]
+     },
+     {
+      "tex": "0.002",
+      "numbers": [
+       "0.002"
+      ]
+     },
+     {
+      "tex": "$-0.12$",
+      "numbers": [
+       "-0.12"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "h-means",
+      "numbers": []
+     },
+     {
+      "tex": "0.35846",
+      "numbers": [
+       "0.35846"
+      ]
+     },
+     {
+      "tex": "36.9",
+      "numbers": [
+       "36.9"
+      ]
+     },
+     {
+      "tex": "23",
+      "numbers": [
+       "23"
+      ]
+     },
+     {
+      "tex": "1{,}440 (1{,}570)",
+      "numbers": [
+       "1440",
+       "1570"
+      ]
+     },
+     {
+      "tex": "0.11 (0.10--0.11)",
+      "numbers": [
+       "0.11",
+       "0.10",
+       "0.11"
+      ]
+     },
+     {
+      "tex": "0.001",
+      "numbers": [
+       "0.001"
+      ]
+     },
+     {
+      "tex": "$-0.11$",
+      "numbers": [
+       "-0.11"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "PISCES",
+      "numbers": []
+     },
+     {
+      "tex": "0.35821",
+      "numbers": [
+       "0.35821"
+      ]
+     },
+     {
+      "tex": "12.8",
+      "numbers": [
+       "12.8"
+      ]
+     },
+     {
+      "tex": "77",
+      "numbers": [
+       "77"
+      ]
+     },
+     {
+      "tex": "1{,}210 (1{,}320)",
+      "numbers": [
+       "1210",
+       "1320"
+      ]
+     },
+     {
+      "tex": "0.064 (0.061--0.073)",
+      "numbers": [
+       "0.064",
+       "0.061",
+       "0.073"
+      ]
+     },
+     {
+      "tex": "0.001",
+      "numbers": [
+       "0.001"
+      ]
+     },
+     {
+      "tex": "$-0.025$",
+      "numbers": [
+       "-0.025"
+      ]
+     }
+    ],
+    [
+     {
+      "tex": "Hartigan, 25 passes",
+      "numbers": [
+       "25"
+      ]
+     },
+     {
+      "tex": "0.35603",
+      "numbers": [
+       "0.35603"
+      ]
+     },
+     {
+      "tex": "7.4",
+      "numbers": [
+       "7.4"
+      ]
+     },
+     {
+      "tex": "55",
+      "numbers": [
+       "55"
+      ]
+     },
+     {
+      "tex": "7.4 (9.3)",
+      "numbers": [
+       "7.4",
+       "9.3"
+      ]
+     },
+     {
+      "tex": "0.086 (0.078--0.097)",
+      "numbers": [
+       "0.086",
+       "0.078",
+       "0.097"
+      ]
+     },
+     {
+      "tex": "0",
+      "numbers": [
+       "0"
+      ]
+     },
+     {
+      "tex": "$-0.077$",
+      "numbers": [
+       "-0.077"
+      ]
+     }
+    ]
+   ]
+  }
+ ]
+}

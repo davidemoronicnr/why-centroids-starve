@@ -1,0 +1,66 @@
+{
+ "script": "at_scale/s0_paper_row.py",
+ "n": 250000,
+ "k": 4096,
+ "T": 3,
+ "d": 96,
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30
+ ],
+ "arms": [
+  "bf16"
+ ],
+ "subset": 200000,
+ "profile": "reduced",
+ "batch_law": "throughput",
+ "started": "2026-11-21T21:26:10",
+ "host": "laptop",
+ "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB, capability 8.6",
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "faiss": "1.16.0",
+  "torch": "2.15.0+cu132",
+  "triton": "3.9.0"
+ },
+ "git_commit": "b148010",
+ "git_dirty": false,
+ "data": {
+  "file": "data/deep1b/base.1B.fbin",
+  "fingerprints_match": {
+   "val": true,
+   "test": true,
+   "train_rows": true
+  },
+  "n_test": 5000
+ }
+}

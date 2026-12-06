@@ -1,0 +1,66 @@
+Decomposition of H: DEEP*, n = 1,000,000, k = 16,384, T = 3; the authors' GPU class (FP32) on NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB
+run 2026-11-22T21:28:26 on laptop; torch 2.15.0+cu132, faiss 1.16.0; code at git e3e6ff2 + uncommitted changes; data fingerprints match: {'val': True, 'test': True, 'train_rows': True}; auxiliary test rows data/deep1b/base.1B.rows_1010000_1109999.f32
+
+Medians over the seeds. starved = below 5 % of the mean size, % of k, at the end; test on the paper's 5,000 rows and on the auxiliary 100,000; +20 = after 20 more Lloyd iterations
+arm               n  starved revivals     train      test       aux  train+20  imbal     r   r_P  run s  ms/upd
+L_rev            10    0.01%     6895  0.360697  0.387785  0.384132  0.359435  1.186   792   270   72.8   297.8
+H_norev          10    0.00%        0  0.359516  0.387438  0.383726  0.358792  1.185   316   100   75.8   358.4
+H_hm_norev       10    0.64%        0  0.365129  0.389448  0.385561  0.360896  1.210  1405   558   73.3   310.6
+H_hm_rev         10    0.00%     6405  0.359840  0.387120  0.383377  0.358674  1.162   444   126   75.3   315.1
+H_cnt_norev       5    0.00%        0  0.360786  0.387164  0.382911  0.359101  1.050   nan   nan   63.9   303.5
+H_until5_norev    5    4.01%        0  0.361586  0.389396  0.385844  0.360479  1.349   nan   nan   60.4   244.8
+H_until16_norev   5    0.11%        0  0.359852  0.388007  0.384187  0.359004  1.241   nan   nan   60.8   251.1
+H_until5_rev      5    0.00%     1401  0.360393  0.387974  0.384461  0.359186  1.239   nan   nan   60.2   243.9
+Hartigan25       10    0.00%        0  0.356023  0.386837  0.383132  0.356021  1.158   173    47  172.6     nan
+Hartigan3        10    0.00%        0  0.361492  0.388975  0.385042  0.360331  1.182   574   177   24.5     nan
+lloyd25          10    0.45%        0  0.362077  0.389473  0.385563  0.361865  1.230   994   468  114.7     nan
+L_rev_lib         5    0.01%     6872  0.360667  0.387989  0.384024  0.359389  1.186   nan   nan   53.1    94.7
+
+Per-seed relative differences against L_rev (same starts), %: median (range)
+  H_norev          seeds 10  train -0.326 (-0.354 to -0.311)  test -0.129 (-0.410 to +0.119)  aux -0.120 (-0.168 to -0.046)
+  H_hm_norev       seeds 10  train +1.238 (+1.178 to +1.295)  test +0.379 (+0.189 to +0.615)  aux +0.376 (+0.311 to +0.422)
+  H_hm_rev         seeds 10  train -0.236 (-0.254 to -0.222)  test -0.190 (-0.319 to -0.076)  aux -0.190 (-0.220 to -0.171)
+  H_cnt_norev      seeds  5  train +0.035 (+0.024 to +0.045)  test -0.123 (-0.530 to -0.060)  aux -0.311 (-0.320 to -0.293)
+  H_until5_norev   seeds  5  train +0.259 (+0.246 to +0.268)  test +0.416 (+0.269 to +0.537)  aux +0.463 (+0.385 to +0.472)
+  H_until16_norev  seeds  5  train -0.226 (-0.229 to -0.221)  test +0.088 (-0.159 to +0.251)  aux +0.026 (-0.017 to +0.096)
+  H_until5_rev     seeds  5  train -0.068 (-0.085 to -0.067)  test +0.025 (-0.043 to +0.149)  aux +0.098 (+0.017 to +0.140)
+  Hartigan25       seeds 10  train -1.290 (-1.322 to -1.273)  test -0.318 (-0.511 to -0.133)  aux -0.265 (-0.316 to -0.211)
+  Hartigan3        seeds 10  train +0.224 (+0.181 to +0.238)  test +0.297 (-0.016 to +0.431)  aux +0.234 (+0.180 to +0.264)
+  lloyd25          seeds 10  train +0.390 (+0.349 to +0.397)  test +0.421 (+0.049 to +0.535)  aux +0.373 (+0.328 to +0.421)
+  L_rev_lib        seeds  5  train +0.013 (-0.008 to +0.018)  test -0.023 (-0.114 to +0.159)  aux -0.009 (-0.023 to +0.022)
+
+Per-seed relative differences against lloyd25 (same starts), %: median (range)
+  L_rev            seeds 10  train -0.388 (-0.396 to -0.347)  test -0.419 (-0.532 to -0.049)  aux -0.372 (-0.420 to -0.327)
+  H_norev          seeds 10  train -0.712 (-0.717 to -0.684)  test -0.514 (-0.797 to -0.258)  aux -0.491 (-0.566 to -0.428)
+  H_hm_norev       seeds 10  train +0.851 (+0.810 to +0.894)  test -0.016 (-0.152 to +0.173)  aux -0.012 (-0.045 to +0.050)
+  H_hm_rev         seeds 10  train -0.621 (-0.632 to -0.601)  test -0.589 (-0.711 to -0.331)  aux -0.570 (-0.610 to -0.506)
+  H_cnt_norev      seeds  5  train -0.361 (-0.368 to -0.347)  test -0.592 (-0.854 to -0.502)  aux -0.682 (-0.730 to -0.664)
+  H_until5_norev   seeds  5  train -0.138 (-0.147 to -0.128)  test -0.043 (-0.058 to +0.026)  aux +0.044 (-0.028 to +0.090)
+  H_until16_norev  seeds  5  train -0.619 (-0.619 to -0.614)  test -0.438 (-0.518 to -0.190)  aux -0.364 (-0.410 to -0.287)
+  H_until5_rev     seeds  5  train -0.464 (-0.479 to -0.458)  test -0.394 (-0.433 to -0.369)  aux -0.296 (-0.395 to -0.243)
+  Hartigan25       seeds 10  train -1.669 (-1.694 to -1.655)  test -0.701 (-0.858 to -0.490)  aux -0.641 (-0.675 to -0.593)
+  Hartigan3        seeds 10  train -0.167 (-0.183 to -0.154)  test -0.144 (-0.229 to -0.010)  aux -0.149 (-0.172 to -0.108)
+  L_rev_lib        seeds  5  train -0.379 (-0.402 to -0.374)  test -0.424 (-0.555 to -0.300)  aux -0.389 (-0.442 to -0.365)
+
+DR1  H_hm_norev starved at the end 0.64 % against L without revival 28.66 % (S-H); thresholds 5.73 and 14.33 % -> Kish's m is not what removes starvation
+DR2  G(Hartigan25) = 1.669 %, G(H_norev) = 0.712 %, half of it 0.356 % -> H's gain does not need the bias-under-noise reading: the noise-free Hartigan rule gets most of it
+DR2b G(Hartigan3) = 0.167 %, G(H_norev) = 0.712 %, half of it 0.356 % -> the noise-free Hartigan rule accounts for at most half of H's gain
+DR3  H_until5_norev   keeps -0.81 of H_norev's train gain over L_rev (seeds [1, 2, 3, 4, 5]; range -0.86 to -0.75)
+DR3  H_until16_norev  keeps +0.70 of H_norev's train gain over L_rev (seeds [1, 2, 3, 4, 5]; range +0.69 to +0.72)
+DR3  H_until5_rev     keeps +0.21 of H_norev's train gain over L_rev (seeds [1, 2, 3, 4, 5]; range +0.21 to +0.26)
+
+Time course: median starved, % of k (u = update; closing = the closing means)
+  L_rev            start:0.72  1:22.57  2:24.53  3:25.12  4:25.42  6:1.26  8:1.62  12:0.42  16:0.12  24:0.16  32:0.00  48:0.00  closing:0.01
+  H_norev          start:0.72  1:22.57  2:4.60  3:0.56  4:0.12  6:0.02  8:0.01  12:0.01  16:0.00  24:0.00  32:0.00  48:0.00  closing:0.00
+  H_hm_norev       start:0.72  1:22.57  2:24.53  3:25.12  4:25.42  6:26.06  8:26.90  12:28.39  16:29.21  24:15.40  32:0.41  48:0.72  closing:0.64
+  H_hm_rev         start:0.72  1:22.57  2:24.53  3:25.12  4:25.42  6:1.26  8:1.62  12:0.42  16:0.12  24:0.01  32:0.00  48:0.00  closing:0.00
+  H_cnt_norev      start:0.71  1:22.87  2:19.42  3:13.71  4:9.42  6:4.00  8:1.54  12:0.12  16:0.01  24:0.00  32:0.00  48:0.00  closing:0.00
+  H_until5_norev   start:0.71  1:22.87  2:4.60  3:0.54  4:0.10  6:0.03  8:0.09  12:0.65  16:1.42  24:3.70  32:4.01  48:3.99  closing:4.01
+  H_until16_norev  start:0.71  1:22.87  2:4.60  3:0.54  4:0.10  6:0.02  8:0.01  12:0.01  16:0.00  24:0.05  32:0.07  48:0.10  closing:0.11
+  H_until5_rev     start:0.71  1:22.87  2:4.60  3:0.54  4:0.10  6:0.02  8:0.09  12:0.21  16:0.15  24:0.22  32:0.00  48:0.00  closing:0.00
+  L_rev_lib        start:0.71  1:22.87  2:24.87  3:25.49  4:25.74  6:1.20  8:1.62  12:0.43  16:0.12  24:0.14  32:0.00  48:0.00  closing:0.01
+
+Wall-clock per update (median over seeds of each run's median), against L_rev on the same code path: L_rev 297.8 ms (+0 %), H_norev 358.4 ms (+20 %), H_hm_norev 310.6 ms (+4 %), H_hm_rev 315.1 ms (+6 %), H_cnt_norev 303.5 ms (+2 %), H_until5_norev 244.8 ms (-18 %), H_until16_norev 251.1 ms (-16 %), H_until5_rev 243.9 ms (-18 %), L_rev_lib 94.7 ms (-68 %)
+Wall-clock of Hartigan25: median 172.6 s per run
+Wall-clock of Hartigan3: median 24.5 s per run
+Wall-clock of lloyd25: median 114.7 s per run

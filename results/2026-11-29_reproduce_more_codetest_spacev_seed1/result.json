@@ -1,0 +1,118 @@
+{
+ "started": "2026-11-29T10:33:20+00:00",
+ "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+ "python": "3.12.3",
+ "records": [
+  {
+   "data": "spacev",
+   "seed": 1,
+   "arm": "lloyd25",
+   "measure": "train",
+   "value": 6934.137275366693,
+   "stored": 6934.137275366693,
+   "diff": 0.0,
+   "tol": 0.002,
+   "ok": true
+  },
+  {
+   "data": "spacev",
+   "seed": 1,
+   "arm": "lloyd25",
+   "measure": "aux",
+   "value": 7531.575517597294,
+   "stored": 7531.575517597294,
+   "diff": 0.0,
+   "tol": 0.01,
+   "ok": true
+  },
+  {
+   "data": "spacev",
+   "seed": 1,
+   "arm": "lloyd25",
+   "measure": "starved",
+   "value": 63,
+   "stored": 63,
+   "diff": 0,
+   "tol": 5,
+   "ok": true
+  },
+  {
+   "data": "spacev",
+   "seed": 1,
+   "arm": "L_norev",
+   "measure": "train",
+   "value": 7149.780440537761,
+   "stored": 7149.780440537761,
+   "diff": 0.0,
+   "tol": 0.11,
+   "ok": true
+  },
+  {
+   "data": "spacev",
+   "seed": 1,
+   "arm": "L_norev",
+   "measure": "aux",
+   "value": 7687.870038719743,
+   "stored": 7687.870038719743,
+   "diff": 0.0,
+   "tol": 0.17,
+   "ok": true
+  },
+  {
+   "data": "spacev",
+   "seed": 1,
+   "arm": "L_norev",
+   "measure": "starved",
+   "value": 6001,
+   "stored": 6001,
+   "diff": 0,
+   "tol": 210,
+   "ok": true
+  },
+  {
+   "data": "spacev",
+   "seed": 1,
+   "arm": "H_norev",
+   "measure": "train",
+   "value": 6885.537085872057,
+   "stored": 6885.537085872057,
+   "diff": 0.0,
+   "tol": 0.04,
+   "ok": true
+  },
+  {
+   "data": "spacev",
+   "seed": 1,
+   "arm": "H_norev",
+   "measure": "aux",
+   "value": 7488.108804590559,
+   "stored": 7488.108804590559,
+   "diff": 0.0,
+   "tol": 0.17,
+   "ok": true
+  },
+  {
+   "data": "spacev",
+   "seed": 1,
+   "arm": "H_norev",
+   "measure": "starved",
+   "value": 0,
+   "stored": 0,
+   "diff": 0,
+   "tol": 16,
+   "ok": true
+  },
+  {
+   "data": "spacev",
+   "seed": 1,
+   "claims": {
+    "F1 L_norev starves >= 10 %": true,
+    "F2 H_norev starves < 0.1 %": true,
+    "F3 H_norev train below lloyd25": true,
+    "F4 L_norev train above lloyd25": true
+   }
+  }
+ ],
+ "within_tolerance": true,
+ "claims": true
+}

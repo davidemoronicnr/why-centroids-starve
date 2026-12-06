@@ -1,0 +1,16 @@
+Block 2 of 29 Nov, read with the cross-path check (b) of T1 waived (Davide, 29 Nov, after the run).
+The registered decision, in analysis.txt, is 'not readable'. Test MSE on the held-out rows; medians over seeds 1-5.
+
+configuration         (a)  (c) R_mass/R_none  C_cost/C_none  C_cost/C_mass |log| none |log| mass     T2  train C_cost/C_none  starved C_cost/C_none (% k)
+shuttle 256       0.0e+00            +187.2%         -46.0%         -79.7%      0.616      1.597  holds               -63.3%         20.31 / 7.03        
+shuttle 1024      0.0e+00             +51.6%         -77.3%         -85.0%      1.481      1.896  holds               -92.8%         13.96 / 0.78        
+kddcup99 256      0.0e+00            +227.0%         -69.1%         -91.4%      1.175      2.451  holds               -18.0%         35.16 / 15.62       
+kddcup99 1024     0.0e+00            +102.2%         -79.0%         -90.7%      1.560      2.376  holds               -32.8%         33.89 / 5.37        
+kddcup99 4096     0.0e+00             +18.9%         -68.0%         -72.6%      1.139      1.295  holds               -47.1%         42.43 / 1.98        
+covertype 256     0.0e+00            +677.3%        +572.2%         -14.3%      1.905      0.154  FAILS               +10.4%          0.39 / 3.12        
+covertype 1024    0.0e+00           +1129.6%       +1119.2%          -1.5%      2.501      0.015  FAILS               +29.9%          0.10 / 1.46        
+covertype 4096    0.0e+00           +2251.3%       +1530.7%         -27.3%      2.792      0.318  FAILS               +50.7%          0.15 / 0.10        
+
+(a) C_none = R_none to 1e-6 in every configuration: held; (c) R_mass above R_none in every damaged configuration: held; (b) waived.
+Decision under the waiver: Also hurts (covertype 256, covertype 1024, covertype 4096)
+Reported without prediction: the training error and the starved fraction (columns on the right).

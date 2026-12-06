@@ -1,0 +1,39 @@
+S2: DEEP*, n = 1,000,000, k = 16,384, T = 3; the authors' GPU class (FP32) on NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB; seeds [1, 2, 3, 4, 5]
+run 2026-11-22T06:45:21 on laptop; torch 2.15.0+cu132, faiss 1.16.0 (PyPI wheel faiss-cpu, not built from source); code at git 894e91b; data fingerprints match: {'val': True, 'test': True, 'train_rows': True}
+
+Medians over the seeds (range). Shares in units of the mean cluster size; cost = SSE increase if deleted, fraction of the SSE
+variant             revivals  at 1st check         median share     median cost (1e-6)  share <= 0.05  n_j <= 1  train MSE  test MSE
+mb_0.1    6875 (6799 to 6961)          5020 0.033 (0.033 to 0.033)    1.70 (1.68 to 1.70)          0.675     0.722   0.360671  0.388031
+mb_0.3    9791 (9580 to 9884)          6625 0.082 (0.082 to 0.082)    2.12 (2.11 to 2.16)          0.443     0.589   0.360839  0.387223
+full_0.1    188 (179 to 226)           179 0.066 (0.066 to 0.066)    2.78 (2.72 to 2.83)          0.412     0.995   0.363476  0.390082
+full_0.3  1242 (1202 to 1352)          1124 0.246 (0.229 to 0.246)    4.25 (4.19 to 4.35)          0.064     0.963   0.362991  0.389223
+
+Total cost of all deletions in a run, as a fraction of the SSE (median over the seeds):
+  mb_0.1    0.01292
+  mb_0.3    0.02599
+  full_0.1  0.00053
+  full_0.3  0.00534
+
+Children that starve again within one window (fraction of splits; size criterion / mass criterion):
+  mb_0.1    size 0.021 (0.020 to 0.024)   mass 0.045 (0.041 to 0.046)   (splits per run 6875; truncated by the end of the run 1)
+  mb_0.3    size 0.005 (0.004 to 0.006)   mass 0.194 (0.191 to 0.199)   (splits per run 9791; truncated by the end of the run 5)
+  full_0.1  size 0.000 (0.000 to 0.000)   mass 0.006 (0.000 to 0.011)   (splits per run 188; truncated by the end of the run 0)
+  full_0.3  size 0.000 (0.000 to 0.000)   mass 0.095 (0.092 to 0.113)   (splits per run 1242; truncated by the end of the run 0)
+
+Duplicate criterion (distance to the nearest other centroid below that centroid's RMS radius), descriptive:
+  mb_0.1    first check: targets 0.259, all live centroids 0.964;  all checks pooled: targets 0.400
+  mb_0.3    first check: targets 0.394, all live centroids 0.987;  all checks pooled: targets 0.579
+  full_0.1  first check: targets 0.737, all live centroids 0.993;  all checks pooled: targets 0.744
+  full_0.3  first check: targets 0.942, all live centroids 0.993;  all checks pooled: targets 0.943
+
+Q1  mb_0.1: median share of revived clusters at most 0.05 (0.033) and median cost at most a tenth of full_0.3's (1.70e-06 against 4.25e-06) -> FAILS
+Q2  full_0.1 at most 2 % of mb_0.1's revivals: 188 against 6875 (2.73 %) -> FAILS
+Q3  full_0.3: median share at least 0.15 (0.246); does not end below full_0.1 by more than 0.1 % in train MSE (per seed, median -0.124 %, range -0.143 to -0.103) -> FAILS
+Q4  mb_0.1: at least a fifth of the splits have a child that starves again (size criterion): 0.021 -> FAILS; KILL (fewer than a twentieth)
+Q5  mb_0.1: at least half of the revivals at the first check (0.727) and at least 70 % of those had n_j <= 1 (0.870) -> HOLDS
+
+Revivals per check (median over the seeds, where the check revived any):
+  mb_0.1    5:5020  10:906  15:470  20:225  25:164  30:74  35:25  40:6  45:1
+  mb_0.3    5:6625  10:1355  15:779  20:479  25:293  30:142  35:60  40:17  45:5
+  full_0.1  5:179  10:4  15:2  20:1  25:1  35:1
+  full_0.3  5:1124  10:101  15:16  20:6  25:4  30:2  35:2  40:1  45:1

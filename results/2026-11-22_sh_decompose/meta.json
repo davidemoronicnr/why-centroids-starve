@@ -1,0 +1,160 @@
+{
+ "script": "at_scale/sh_decompose.py",
+ "profile": "paper",
+ "n": 1000000,
+ "k": 16384,
+ "T": 3,
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "variants": [
+  "L_rev",
+  "H_norev",
+  "H_hm_norev",
+  "H_hm_rev",
+  "H_cnt_norev",
+  "H_until5_norev",
+  "H_until16_norev",
+  "H_until5_rev",
+  "Hartigan25",
+  "Hartigan3",
+  "lloyd25",
+  "L_rev_lib"
+ ],
+ "arms": {
+  "L_rev": {
+   "settings": {
+    "mode": "epoch_own",
+    "rule": "nearest",
+    "tau": 0.1
+   },
+   "seeds": 10,
+   "audit": true
+  },
+  "H_norev": {
+   "settings": {
+    "mode": "epoch_own",
+    "rule": "hartigan_kish",
+    "tau": 0.0
+   },
+   "seeds": 10,
+   "audit": true
+  },
+  "H_hm_norev": {
+   "settings": {
+    "mode": "epoch_own",
+    "rule": "hartigan_hm",
+    "tau": 0.0
+   },
+   "seeds": 10,
+   "audit": true
+  },
+  "H_hm_rev": {
+   "settings": {
+    "mode": "epoch_own",
+    "rule": "hartigan_hm",
+    "tau": 0.1
+   },
+   "seeds": 10,
+   "audit": true
+  },
+  "H_cnt_norev": {
+   "settings": {
+    "mode": "epoch_own",
+    "rule": "hartigan_count",
+    "tau": 0.0
+   },
+   "seeds": 5,
+   "audit": false
+  },
+  "H_until5_norev": {
+   "settings": {
+    "mode": "epoch_own",
+    "rule": "hartigan_kish",
+    "tau": 0.0,
+    "until": 5
+   },
+   "seeds": 5,
+   "audit": false
+  },
+  "H_until16_norev": {
+   "settings": {
+    "mode": "epoch_own",
+    "rule": "hartigan_kish",
+    "tau": 0.0,
+    "until": 16
+   },
+   "seeds": 5,
+   "audit": false
+  },
+  "H_until5_rev": {
+   "settings": {
+    "mode": "epoch_own",
+    "rule": "hartigan_kish",
+    "tau": 0.1,
+    "until": 5
+   },
+   "seeds": 5,
+   "audit": false
+  },
+  "Hartigan25": {
+   "settings": null,
+   "seeds": 10,
+   "audit": true
+  },
+  "Hartigan3": {
+   "settings": null,
+   "seeds": 10,
+   "audit": true
+  },
+  "lloyd25": {
+   "settings": null,
+   "seeds": 10,
+   "audit": true
+  },
+  "L_rev_lib": {
+   "settings": {
+    "mode": "epoch_lib",
+    "rule": "nearest",
+    "tau": 0.1
+   },
+   "seeds": 5,
+   "audit": false
+  }
+ },
+ "centroids_folder": "centroids/2026-11-22_sh_decompose",
+ "started": "2026-11-22T21:28:26",
+ "host": "laptop",
+ "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB",
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "faiss": "1.16.0",
+  "faiss_install": "PyPI wheel faiss-cpu, not built from source",
+  "torch": "2.15.0+cu132",
+  "triton": "3.9.0"
+ },
+ "hmeans_source": "github.com/heldernoid/hmeans commit f7a11428f5597acdf1e76979a4bad5dee78f6608",
+ "git_commit": "e3e6ff2",
+ "git_dirty": true,
+ "data": {
+  "file": "data/deep1b/base.1B.fbin",
+  "fingerprints_match": {
+   "val": true,
+   "test": true,
+   "train_rows": true
+  },
+  "n_test": 5000,
+  "aux_file": "data/deep1b/base.1B.rows_1010000_1109999.f32",
+  "aux_sha256": "2a3b1c38a9cfb9c2beede4eef8df3be8a9a81c3044a72a48bcfcfa4075e08b73"
+ }
+}

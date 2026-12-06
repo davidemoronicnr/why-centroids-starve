@@ -1,0 +1,10 @@
+Summary of runs.jsonl (24 Nov 2026; written by the one-off command quoted in the findings, section 4.4): per arm, min-max over seeds 1-5
+arm         rows changed   (F(M32)-F)/F             min gap at M32         rows gap<1e-6  max|M-C|             empty
+L_norev     486-674        -2.4e-05 to -1.6e-05     2.44e-08 to 7.94e-07   1-5            3.0e-02 to 9.1e-02   0-0
+lloyd25     140-176        -5.9e-06 to -4.4e-06     9.20e-08 to 1.59e-06   0-3            8.1e-03 to 1.2e-02   0-0
+L_rev       151-192        -6.1e-06 to -4.2e-06     1.55e-07 to 1.90e-06   0-3            7.9e-03 to 1.1e-02   0-0
+H_norev     66-102         -2.5e-06 to -1.5e-06     1.45e-07 to 3.47e-07   1-4            5.1e-03 to 7.5e-03   0-0
+Hartigan25  0-0            -3.0e-14 to -2.9e-14     5.13e-06 to 3.29e-05   0-0            1.7e-07 to 1.9e-07   0-0
+pisces      50-92          -2.4e-06 to -1.4e-06     2.31e-07 to 6.29e-07   1-2            7.1e-03 to 8.9e-03   0-0
+hmeans      53-167         -2.5e-06 to -1.1e-06     2.87e-07 to 1.15e-06   0-4            4.9e-03 to 1.1e-02   0-0
+max |M - M32| over all codebooks: 1.49e-08

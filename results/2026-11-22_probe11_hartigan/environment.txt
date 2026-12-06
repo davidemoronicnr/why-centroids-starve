@@ -1,0 +1,1 @@
+python 3.12.3, numpy 2.5.5; faiss not used; run on laptop (2026-11-22 00:21)

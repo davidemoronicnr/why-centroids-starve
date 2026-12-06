@@ -1,0 +1,151 @@
+{
+ "started": "2026-11-29T10:30:16+00:00",
+ "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+ "python": "3.12.3",
+ "records": [
+  {
+   "data": "deep",
+   "seed": 2,
+   "arm": "lloyd25",
+   "measure": "train",
+   "value": 0.36209366539931265,
+   "stored": 0.3620936653994636,
+   "diff": -4.168887457467463e-11,
+   "tol": 0.002,
+   "ok": true
+  },
+  {
+   "data": "deep",
+   "seed": 2,
+   "arm": "lloyd25",
+   "measure": "paper",
+   "value": 0.38962048464270954,
+   "stored": 0.3896204846289971,
+   "diff": 3.5194291925222387e-09,
+   "tol": 0.03,
+   "ok": true
+  },
+  {
+   "data": "deep",
+   "seed": 2,
+   "arm": "lloyd25",
+   "measure": "aux",
+   "value": 0.38572580510100446,
+   "stored": 0.38572580510789195,
+   "diff": -1.7855938949651318e-09,
+   "tol": 0.01,
+   "ok": true
+  },
+  {
+   "data": "deep",
+   "seed": 2,
+   "arm": "lloyd25",
+   "measure": "starved",
+   "value": 85,
+   "stored": 85,
+   "diff": 0,
+   "tol": 5,
+   "ok": true
+  },
+  {
+   "data": "deep",
+   "seed": 2,
+   "arm": "L_norev",
+   "measure": "train",
+   "value": 0.37157615827140666,
+   "stored": 0.37157615827050844,
+   "diff": 2.417399613818816e-10,
+   "tol": 0.11,
+   "ok": true
+  },
+  {
+   "data": "deep",
+   "seed": 2,
+   "arm": "L_norev",
+   "measure": "paper",
+   "value": 0.39606806351768337,
+   "stored": 0.39606806353757656,
+   "diff": -5.022671167864701e-09,
+   "tol": 0.25,
+   "ok": true
+  },
+  {
+   "data": "deep",
+   "seed": 2,
+   "arm": "L_norev",
+   "measure": "aux",
+   "value": 0.39291341859036066,
+   "stored": 0.393017485728842,
+   "diff": -0.02647900977951201,
+   "tol": 0.17,
+   "ok": true
+  },
+  {
+   "data": "deep",
+   "seed": 2,
+   "arm": "L_norev",
+   "measure": "starved",
+   "value": 4736,
+   "stored": 4736,
+   "diff": 0,
+   "tol": 210,
+   "ok": true
+  },
+  {
+   "data": "deep",
+   "seed": 2,
+   "arm": "H_norev",
+   "measure": "train",
+   "value": 0.35951257335990616,
+   "stored": 0.35951257336016124,
+   "diff": -7.095435350379375e-11,
+   "tol": 0.04,
+   "ok": true
+  },
+  {
+   "data": "deep",
+   "seed": 2,
+   "arm": "H_norev",
+   "measure": "paper",
+   "value": 0.3871831704503617,
+   "stored": 0.38718317045262945,
+   "diff": -5.856981566410013e-10,
+   "tol": 0.51,
+   "ok": true
+  },
+  {
+   "data": "deep",
+   "seed": 2,
+   "arm": "H_norev",
+   "measure": "aux",
+   "value": 0.3838270095730727,
+   "stored": 0.38382700957498267,
+   "diff": -4.976130618672414e-10,
+   "tol": 0.17,
+   "ok": true
+  },
+  {
+   "data": "deep",
+   "seed": 2,
+   "arm": "H_norev",
+   "measure": "starved",
+   "value": 0,
+   "stored": 0,
+   "diff": 0,
+   "tol": 16,
+   "ok": true
+  },
+  {
+   "data": "deep",
+   "seed": 2,
+   "claims": {
+    "C1 L_norev starves >= 25 %": true,
+    "C2 H_norev starves < 0.1 %": true,
+    "C3 H_norev train >= 0.6 % below lloyd25": true,
+    "C4 L_norev train >= 2 % above lloyd25": true
+   }
+  }
+ ],
+ "within_tolerance": true,
+ "claims": true
+}

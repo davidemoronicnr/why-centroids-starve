@@ -1,0 +1,4 @@
+macroscopic spurious minima: 56; with a profitable delete-insert move: 16; violations of the bound: 0
+persistence / bound: median 0.105, quartiles 0.042-0.153, share within 10% of the bound: 0.00, share below half: 1.00
+the cheapest profitable deletion is the lightest cluster in 94% of the cases
+Spearman correlation between persistence and the bound: 0.274

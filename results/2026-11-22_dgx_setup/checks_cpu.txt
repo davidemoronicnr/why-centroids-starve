@@ -1,0 +1,9 @@
+== pip freeze against requirements.lock.txt (lines only in one of the two)
+identical
+== at_scale/deep_data.py (CPU only)
+DEEP* 1M against the fingerprints of the paper (True = identical): {'val': True, 'test': True, 'train_rows': True}
+train prefix (250000, 96), test (5000, 96); mean squared norm of the first 250,000 rows: 1.000000
+auxiliary test set (100000, 96), SHA-256 checked; mean squared norm 1.000000
+== imports (CPU only; NVML-based CUDA check, no CUDA context)
+python 3.12.3 numpy 2.5.5 faiss 1.16.0 torch 2.15.0+cu132 (CUDA 13.2 ) triton 3.9.0
+cuda available (NVML): True devices: 8

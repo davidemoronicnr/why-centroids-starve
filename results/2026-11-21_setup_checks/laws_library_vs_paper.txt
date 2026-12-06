@@ -1,0 +1,11 @@
+Laws: printed coefficients of the paper's Table 2 (law() of at_scale/emeans_np.py) against the coefficients shipped in faiss 1.16.0 (base._resolve_recipe, throughput law)
+          n       k   T |  B paper alpha0 paper updates | B library alpha0 library updates tail rows
+    250,000   4,096   3 |   16,384     0.367844      45 |    16,384       0.366546      48     4,240
+  1,000,000  16,384   3 |   65,536     0.362779      45 |    65,536       0.360899      48    16,960
+  1,000,000  16,384   5 |   65,536     0.342957      75 |    65,536       0.341929      80    16,960
+  1,000,000  16,384  25 |  262,144     1.000000      75 |   262,144       1.000000     100   213,568
+    100,000   1,024   5 |    8,192     0.532542      60 |     8,192       0.532876      65     1,696
+
+BF16: machine epsilon 0.0078125 (2**-7 = 0.0078125); float32: 1.1920928955078125e-07
+delta = 0.0001: 1,000 random unit vectors in dimension 96, the two children c*(1 -+ delta*sign) cast to BF16: 96.3 % of the coordinates are equal; 19 pairs are equal in every coordinate; median number of coordinates that differ: 3
+delta = 0.0078125: 1,000 random unit vectors in dimension 96, the two children c*(1 -+ delta*sign) cast to BF16: 0.0 % of the coordinates are equal; 0 pairs are equal in every coordinate; median number of coordinates that differ: 96

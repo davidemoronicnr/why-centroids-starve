@@ -1,0 +1,15 @@
+DGX step d0: n = 1,000,000, k = 16,384, T = 3; NVIDIA A100-SXM4-40GB, 39.49 GiB (driver 580.196.07), host dgx; parts 1; code at git d33c2ca; torch 2.15.0+cu132 (CUDA 13.2), triton 3.9.0
+  data: 16,100,784 rows in the file; fingerprints {'val': True, 'test': True, 'train_rows': True}; extra training rows from None
+
+Medians over seeds [1] (measurements 'full'); starved = below 5 % of the mean size, % of k, at the end
+  arm        n starved % revivals     train      test       aux   run s  ms/upd
+  lloyd25    1      0.38        0  0.362093  0.390007  0.385774    11.9     nan
+  L_rev      1      0.01     6819  0.360739  0.388088  0.383996     8.2    31.6
+  H_norev    1      0.00        0  0.359526  0.387901  0.383676     8.0    38.1
+
+D0: each run against the laptop's run of the same arm and seed (block 2); pass if the train MSE is within 0.1 %
+  H_norev   seed 1: train +0.002 %, test +0.025 %, aux +0.041 %; run 8.0 s against 89.5 s (x11.2), per update x11.1; starts equal to the laptop's: False; GPU memory peak 2.53 GiB
+  L_rev     seed 1: train +0.011 %, test +0.129 %, aux -0.044 %; run 8.2 s against 80.3 s (x9.8), per update x10.4; starts equal to the laptop's: False; GPU memory peak 2.52 GiB
+  lloyd25   seed 1: train -0.007 %, test +0.183 %, aux +0.061 %; run 11.9 s against 93.2 s (x7.8); starts equal to the laptop's: False; GPU memory peak 2.53 GiB
+   train-MSE criterion HOLDS; fingerprints match; the library's Triton path (arm L_rev_lib) FAILS: no L_rev_lib record (see the log of the run)
+-> D0 FAILS

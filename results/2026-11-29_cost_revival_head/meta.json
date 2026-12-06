@@ -1,0 +1,53 @@
+{
+ "script": "at_scale/cost_revival_head.py",
+ "profile": "main",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "arms": [
+  "C_none_head",
+  "C_cost_head",
+  "C_cost_rep"
+ ],
+ "head_commit": "b14b3d693161c7b1cbc5f2e398c8234b42b04c8b",
+ "pinned_commit": "6074b69e98a736f5be370c69043b346370a1b3be",
+ "embedding": {
+  "n": 1000000,
+  "k": 16384,
+  "T": 3
+ },
+ "tabular": {
+  "shuttle": [
+   256,
+   1024
+  ],
+  "kddcup99": [
+   256,
+   1024,
+   4096
+  ],
+  "covertype": [
+   256,
+   1024,
+   4096
+  ]
+ },
+ "tabular_T": 2,
+ "started": "2026-11-29T16:36:45",
+ "host": "laptop",
+ "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB",
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "faiss": "1.16.0",
+  "torch": "2.15.0+cu132",
+  "torch_cuda": "13.2",
+  "triton": "3.9.0"
+ },
+ "git_commit": "16ccbc0",
+ "git_dirty": false
+}

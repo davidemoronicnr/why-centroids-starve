@@ -1,0 +1,105 @@
+{
+ "script": "at_scale/sn_negative.py",
+ "profile": "registered",
+ "T": 2,
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "configs": {
+  "shuttle": [
+   256,
+   1024
+  ],
+  "kddcup99": [
+   256,
+   1024,
+   4096
+  ],
+  "covertype": [
+   256,
+   1024,
+   4096
+  ]
+ },
+ "arms": {
+  "L_rev": {
+   "mode": "epoch_own",
+   "rule": "nearest",
+   "tau": 0.1
+  },
+  "L_norev": {
+   "mode": "epoch_own",
+   "rule": "nearest",
+   "tau": 0.0
+  },
+  "H_rev": {
+   "mode": "epoch_own",
+   "rule": "hartigan_kish",
+   "tau": 0.1
+  },
+  "H_norev": {
+   "mode": "epoch_own",
+   "rule": "hartigan_kish",
+   "tau": 0.0
+  }
+ },
+ "data": {
+  "shuttle": {
+   "archive": "data/uci/shuttle/statlog+shuttle.zip",
+   "archive_sha256": "a03e1f23755093eff5b8d9656f944ae3240a376065cf4360d090f5fe0aff9bef",
+   "n_raw": 58000,
+   "n_unique": 58000,
+   "d_before_drop": 9,
+   "dropped_constant": 0,
+   "d": 9,
+   "n_train": 38000,
+   "n_test": 10000,
+   "train_sha256": "f587ae0aa5831dca95a88916a71ecf9172eda0ec8a156453d13ea2bfdd7b34f3",
+   "test_sha256": "766527beed3ac00f694d6e432477c0d4a722d328ac20eb3873a9bdceca9784d4"
+  },
+  "kddcup99": {
+   "archive": "data/uci/kddcup99/kddcup.data_10_percent.gz",
+   "archive_sha256": "8045aca0d84e70e622d1148d7df782496f6333bf6eb979a1b0837c42a9fd9561",
+   "n_raw": 494021,
+   "n_unique": 145584,
+   "d_before_drop": 118,
+   "dropped_constant": 2,
+   "d": 116,
+   "n_train": 125584,
+   "n_test": 10000,
+   "train_sha256": "face562c909c361abc13a0f1d034a57f1e528c852faa985eba53db5482d8ebb0",
+   "test_sha256": "88fa7f3c7480f1b8ffbb0fecbba12adc9a751a2f49bf08de70042251a8b9b487"
+  },
+  "covertype": {
+   "archive": "data/uci/covertype/covertype.zip",
+   "archive_sha256": "89a975c2457cd48e824238ae43c5a3cb762e42c4b4078d9b44a4514055105f6d",
+   "n_raw": 581012,
+   "n_unique": 581012,
+   "d_before_drop": 54,
+   "dropped_constant": 0,
+   "d": 54,
+   "n_train": 561012,
+   "n_test": 10000,
+   "train_sha256": "6eada0958a5ccfa12cc6e093b9459263fec29db3cb317300af588155028f0c71",
+   "test_sha256": "a76afc88c6ac261662c8c244fc709478fcfe1230efdcae1f3e15fbccd28cb93b"
+  }
+ },
+ "centroids_folder": "centroids/2026-11-23_sn_negative",
+ "started": "2026-11-23T03:37:29",
+ "host": "laptop",
+ "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB",
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "faiss": "1.16.0",
+  "faiss_install": "PyPI wheel faiss-cpu, not built from source",
+  "torch": "2.15.0+cu132",
+  "triton": "3.9.0"
+ },
+ "git_commit": "604f6f6",
+ "git_dirty": false
+}

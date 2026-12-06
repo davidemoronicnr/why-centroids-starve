@@ -1,0 +1,6 @@
+# Enough for tiers 0-2 of verify.py on any OS (Windows, macOS, Linux). Tier 0 needs none of these.
+numpy==2.5.5
+scipy==1.18.1
+pytest==9.2.0
+# Optional, for the test of the Kish recursion (tier 1); the CPU build is enough:
+#   pip install torch==2.15.0

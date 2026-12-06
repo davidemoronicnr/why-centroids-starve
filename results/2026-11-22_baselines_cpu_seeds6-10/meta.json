@@ -1,0 +1,64 @@
+{
+ "script": "at_scale/baselines_cpu.py",
+ "profile": "paper",
+ "n": 1000000,
+ "k": 16384,
+ "T": 3,
+ "seeds": [
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "methods": [
+  "emeans_cpu",
+  "pisces"
+ ],
+ "threads": 3,
+ "centroids_folder": "centroids/2026-11-22_baselines_cpu_seeds6-10",
+ "started": "2026-11-22T18:03:45",
+ "host": "laptop",
+ "cpu": "11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz",
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "faiss": "1.16.0",
+  "faiss_install": "PyPI wheel faiss-cpu, not built from source",
+  "numba": "0.68.1"
+ },
+ "pisces_source": "huggingface.co/Nabidnur/PISCES commit c09a3f48ced3bdadce2f3402cc67c0609006cd82",
+ "pisces_sha256": {
+  "aries/__init__.py": "eaaa710f25ee60e6f8f4bc71b30a8d5584c19497bcdc64385ef5cc04511dea35",
+  "aries/_kernels.py": "9384798ffd3ecc28581dc28b278cb4937e974e98f4953fe2b0de0dc3af180cad",
+  "aries/pemeans.py": "694ef3908e3fd84f821def84561163e6e858bb4645aca25c9bef9942021ae73a",
+  "aries/pisces.py": "d661bc68c052ece4d0583aaa3adbda2ff5d95fd5afe71ef76b200aaf41904ee8"
+ },
+ "pisces_config": {
+  "split": "principal",
+  "gain": "greedy",
+  "split_pass": true,
+  "tau": 0.2,
+  "alpha_scale": 1.4,
+  "every_until": 0.3,
+  "approx": "auto",
+  "approx_last": "auto",
+  "fused": true,
+  "codec": "sq8r"
+ },
+ "hmeans_source": "github.com/heldernoid/hmeans commit f7a11428f5597acdf1e76979a4bad5dee78f6608",
+ "starts": "torch.randperm on the CUDA device, generator seeded with the seed, first k rows (starts.npz)",
+ "git_commit": "67dd976",
+ "git_dirty": false,
+ "data": {
+  "file": "data/deep1b/base.1B.fbin",
+  "fingerprints_match": {
+   "val": true,
+   "test": true,
+   "train_rows": true
+  },
+  "n_test": 5000,
+  "aux_file": "data/deep1b/base.1B.rows_1010000_1109999.f32",
+  "aux_sha256": "2a3b1c38a9cfb9c2beede4eef8df3be8a9a81c3044a72a48bcfcfa4075e08b73"
+ }
+}

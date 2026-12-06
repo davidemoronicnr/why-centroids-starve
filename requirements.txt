@@ -1,0 +1,13 @@
+# Environment of the at-scale work (Python 3.12.3 on Ubuntu 24.04 in WSL 2, 21 Nov 2026).
+# Direct dependencies, pinned to the versions the stored results were produced with.
+# The full list of installed packages, CUDA libraries included, is requirements.lock.txt.
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+faiss-cpu==1.16.0      # contains faiss.contrib.e_means; enough for GPU runs too (they go through PyTorch)
+torch==2.15.0          # the Linux build brings CUDA 13.2 libraries and Triton 3.9.0
+pytest==9.2.0          # added 29 Nov 2026 for tests/ (the verification kit); verify.py runs them without it too
+numba==0.68.1          # added 22 Nov 2026, 16:06, for PISCES's kernels (at_scale/baselines_cpu.py); brings llvmlite 0.50.0
+# Third-party code run by at_scale/baselines_cpu.py, not installed as packages: kept in .venv/src/
+#   .venv/src/pisces_c09a3f48   files of huggingface.co/Nabidnur/PISCES at commit c09a3f48ced3bdadce2f3402cc67c0609006cd82
+#   .venv/src/hmeans_f7a11428   clone of github.com/heldernoid/hmeans at commit f7a11428f5597acdf1e76979a4bad5dee78f6608

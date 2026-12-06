@@ -1,0 +1,29 @@
+{
+ "script": "at_scale/s4_effective_dimension.py",
+ "started": "2026-11-22T06:40:31",
+ "host": "laptop",
+ "numpy": "2.5.5",
+ "git_commit": "3de774f",
+ "git_dirty": false,
+ "d_targets": [
+  2,
+  4,
+  8,
+  16,
+  32,
+  64
+ ],
+ "ms": [
+  20,
+  30,
+  61,
+  100,
+  200
+ ],
+ "dists": [
+  "gauss",
+  "box",
+  "t5"
+ ],
+ "reps": 300
+}

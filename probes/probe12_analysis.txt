@@ -1,0 +1,26 @@
+Probe 12: the delete-insert certificate against the exact 1-D merge tree (toy: k = 3, n = 600, 40 data sets)
+run 2026-11-23 15:38, 144 s; settings in the docstring
+
+cases: 222 (A: 200 Lloyd endpoints, B: 22 spurious minima of the tree)
+chains with an accepted round: 9 (A 6, B 3), on 3 of 40 data sets
+undone rounds (end not below start): 0
+K   C_0 and C_final not connected at F(C_0) + b or + b_seq: 0 cases; B with persistence > P_ub: 0 -> not triggered
+V1  data sets with a non-trivial chain: 3 (>= 20?) -> FAILS
+(exact merge level - F(C_0)) / b      over non-trivial chains: median 0.118, quartiles 0.118-0.322, max 0.328 (n = 9)
+(exact merge level - F(C_0)) / b_seq  over non-trivial chains: median 0.118, quartiles 0.118-0.322, max 0.328 (n = 9)
+b_seq / b: median 1.000, quartiles 1.000-1.000, max 1.000 (n = 9)
+depth d / F(C_0): median 0.450, quartiles 0.290-0.558, max 0.558 (n = 9)
+non-trivial chains whose exact merge level equals F(C_0) (a descending path exists): 0
+B: exact persistence / P_ub (Q1): median 0.043, quartiles 0.012-0.118, max 0.328 (n = 5 of 22)
+Q1 found a certified move in 14 of 222 cases
+
+per case: kind ds F0 d/F0 b/F0 b_seq/F0 (merge-F0)/F0 rounds ok
+  A 17 6.28896 0.2900 0.5517 0.5517 0.1779 1 True
+  A 17 6.28896 0.2900 0.5517 0.5517 0.1779 1 True
+  B 17 6.28815 0.2899 0.5435 0.5435 0.1780 1 True
+  A 23 9.38328 0.5577 0.2867 0.2867 0.0338 1 True
+  A 23 9.38328 0.5577 0.2867 0.2867 0.0338 1 True
+  A 23 9.38328 0.5577 0.2867 0.2867 0.0338 1 True
+  B 23 9.38328 0.5577 0.2867 0.2867 0.0338 1 True
+  A 27 7.80092 0.4501 0.4353 0.4353 0.0017 1 True
+  B 27 7.80092 0.4501 0.4353 0.4353 0.0017 1 True

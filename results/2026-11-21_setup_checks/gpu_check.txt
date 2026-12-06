@@ -1,0 +1,17 @@
+torch 2.15.0+cu132 (CUDA build 13.2), faiss 1.16.0, numpy 2.5.5
+GPU: NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB, compute capability 8.6
+triton 3.9.0
+
+reduced: n = 250,000, k = 4,096, d = 96, T = 3, seed 0; data on the GPU: 92 MiB
+  Emeans, default (BF16 operands)          kernels: triton; B = 16,384, alpha0 = 0.3665, 48 updates, 1615 revived
+                                           first call 6.68 s, second call 0.18 s; peak GPU memory 123 MiB; test MSE 0.433375 and 0.433375; train MSE 0.403217 and 0.403217
+  QuantizedEmeans, quantizer=None (FP32)   kernels: triton; B = 16,384, alpha0 = 0.3665, 48 updates, 1640 revived
+                                           first call 1.66 s, second call 0.46 s; peak GPU memory 123 MiB; test MSE 0.432272 and 0.432402; train MSE 0.403307 and 0.403359
+  Emeans, assignment_backend="native"      kernels: native; B = 16,384, alpha0 = 0.3665, 48 updates, 1615 revived
+                                           first call 1.20 s, second call 0.55 s; peak GPU memory 371 MiB; test MSE 0.433375 and 0.433375; train MSE 0.403217 and 0.403217
+
+ablation size: n = 1,000,000, k = 16,384, d = 96, T = 3, seed 0; data on the GPU: 366 MiB
+  Emeans, default (BF16 operands)          kernels: triton; B = 65,536, alpha0 = 0.3609, 48 updates, 6840 revived
+                                           first call 2.34 s, second call 2.21 s; peak GPU memory 492 MiB; test MSE 0.387832 and 0.387832
+  QuantizedEmeans, quantizer=None (FP32)   kernels: triton; B = 65,536, alpha0 = 0.3609, 48 updates, 6853 revived
+                                           first call 4.56 s, second call 4.35 s; peak GPU memory 492 MiB; test MSE 0.388071 and 0.388487

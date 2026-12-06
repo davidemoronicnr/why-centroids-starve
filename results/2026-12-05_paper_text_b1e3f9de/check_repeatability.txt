@@ -1,0 +1,9 @@
+laptop executions of seed 1 of NC without revival in replication/: 6
+outcomes at nine significant digits: 2
+  train 0.371397414, test rows 0.396793581, aux 0.39239106, starved 4630: 2 runs ['laptop-clean_2026-11-29T1043Z', 'laptop-clean_2026-12-03T094807Z']
+  train 0.371396724, test rows 0.396512906, aux 0.392501865, starved 4636: 4 runs ['laptop-clean_2026-11-29T160107Z', 'laptop-clean_2026-11-29T205915Z', 'laptop-clean_2026-12-03T125257Z', 'laptop-clean_2026-12-05T100534Z']
+  apart, train: 0.00019 % (0.00019 % with the other base)
+  apart, test rows: 0.07079 % (0.07074 % with the other base)
+  apart, aux: 0.02823 % (0.02824 % with the other base)
+  apart, starved: 6
+the run of 5 Dec is in the outcome with 4 runs: ('0.371396724', '0.396512906', '0.392501865', 4636)

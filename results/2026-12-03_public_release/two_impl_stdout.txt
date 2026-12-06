@@ -1,0 +1,3 @@
+gpu_driver train 0.401857, starved 0; emeans_np train 0.401823, starved 0; difference -0.0086 % and +0 clusters (no pass mark)
+.
+1 passed in 48.89s

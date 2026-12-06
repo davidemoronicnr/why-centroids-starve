@@ -1,0 +1,8 @@
+snapshot of b1e3f9deafa932c039cdcc6fd1ba96237e262126e76316c2315732a4c5e13bda ; tables identical to the snapshot of 6711f777: True; abstract identical: True
+abstract in the checklist's form: 1915 characters (limit 1,920), ASCII True
+  verify/derived/derived_numbers.py: identical to its stored output
+  verify/derived/derived_pairs.py: identical to its stored output
+  297 table cells compared (347 numbers): 297 match, 0 do not; abstract: 12 of 12 fine; 39 cells within min(1e-3, a tenth of the last digit) of a rounding boundary; 20 numeric cells not recomputed (labels)
+tier 0: PASS 
+abstract checks: 12 of 12 ['MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'MATCH', 'NOT CHECKED']
+snapshot_matches_source_on_disk: False (the synced checkout has Windows line ends; the snapshot is of the committed text, Unix line ends)

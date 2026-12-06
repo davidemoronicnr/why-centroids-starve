@@ -1,0 +1,66 @@
+{
+ "script": "at_scale/landscape_certificate.py",
+ "profile": "paper",
+ "n": 1000000,
+ "k": 16384,
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "arms": [
+  "lloyd25",
+  "L_rev",
+  "H_norev",
+  "L_norev",
+  "Hartigan25",
+  "pisces",
+  "hmeans"
+ ],
+ "versions": [
+  "lloyd20",
+  "raw"
+ ],
+ "sources": {
+  "lloyd25": "centroids/2026-11-22_sh_decompose/lloyd25_seed{s}.npy",
+  "L_rev": "centroids/2026-11-22_sh_decompose/L_rev_seed{s}.npy",
+  "H_norev": "centroids/2026-11-22_sh_decompose/H_norev_seed{s}.npy",
+  "L_norev": "centroids/2026-11-23_dgx_d1/L_norev_seed{s}_full.npy",
+  "Hartigan25": "centroids/2026-11-22_sh_decompose/Hartigan25_seed{s}.npy",
+  "pisces": "centroids/2026-11-22_baselines_cpu/pisces_seed{s}.npy",
+  "hmeans": "centroids/2026-11-22_baselines_cpu/hmeans_seed{s}.npy"
+ },
+ "thetas": [
+  1e-07,
+  1e-06,
+  1e-05,
+  0.0001,
+  0.001
+ ],
+ "rounds": 5,
+ "tol_rel": 1e-09,
+ "q1_tries": 50,
+ "kcand": 4,
+ "started": "2026-11-23T16:31:23",
+ "host": "laptop",
+ "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB",
+ "versions_sw": {
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "torch": "2.15.0+cu132"
+ },
+ "git_commit": "909b86b",
+ "git_dirty": false,
+ "data": {
+  "file": "data/deep1b/base.1B.fbin",
+  "fingerprints_match": {
+   "val": true,
+   "test": true,
+   "train_rows": true
+  },
+  "aux_sha256": "2a3b1c38a9cfb9c2beede4eef8df3be8a9a81c3044a72a48bcfcfa4075e08b73"
+ },
+ "centroids_folder": "centroids/2026-11-23_landscape_certificate"
+}

@@ -1,0 +1,153 @@
+Block 2 (29 Nov): cost-based revival on the tabular sets; T = 2; seeds [1, 2, 3, 4, 5]; NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB
+run 2026-11-29T10:41:04; code at git a420aaf (dirty: False); pinned Faiss 6074b69e; release faiss 1.16.0
+  step 0 shuttle k=256: L_norev seed 1 rerun train -0.000000 %, test +0.000000 %, starved 18 (stored 18) -> PASS
+  step 0 kddcup99 k=256: L_norev seed 1 rerun train -0.000000 %, test -0.000000 %, starved 44 (stored 44) -> PASS
+  step 0 covertype k=256: L_norev seed 1 rerun train +0.000000 %, test -0.000000 %, starved 11 (stored 11) -> PASS
+
+shuttle k = 256 (n = 38,000, d = 9): batch law throughput, B = 1024, alpha0 0.2646, 76 updates; backend triton
+  arm       revivals  starved % of k     train      test
+  C_cost         133           20.31   0.09396   0.45422
+  C_mass          39            1.17   1.89468   2.36891
+  C_none           0            7.03   0.22951   0.75493
+  R_mass          42            1.17   1.62939   2.16782
+  R_none           0            7.03   0.22951   0.75493
+  s:lloyd25                     8.20   0.25125   0.73849
+  s:L_rev                       1.17   1.94450   2.10423
+  s:L_norev                     7.03   0.23527   0.75366
+  s:H_norev                     6.64   0.22719   0.69309
+  T1 clause 1: max |C_none / R_none - 1| in train 0.00e+00; C_none vs stored L_norev max |train| 2.446 %, max |starved| 1; R_none vs stored L_norev max |train| 2.446 %, max |starved| 1 -> FAILS
+  test MSE, per-seed differences in %: stored L_rev vs stored L_norev, median +179.20; R_mass vs R_none +187.16 (+92.82 to +251.57)
+    C_cost vs C_none -45.99 (-55.04 to -20.25); C_cost vs C_mass -79.74 (-86.73 to -76.19); C_cost vs R_mass -77.32 (-85.07 to -76.68); C_cost vs stored H_norev -39.21 (-51.04 to -19.15)
+  train MSE, C_cost vs C_none -63.26 (-66.42 to -56.50) (no prediction)
+  damaged configuration: T1 clause 2, R_mass above R_none (median +187.16 %) -> HOLDS
+  T2: median |log(C_cost / C_none)| 0.6161 below median |log(C_cost / C_mass)| 1.5967 -> HOLDS
+
+shuttle k = 1024 (n = 38,000, d = 9): batch law throughput, B = 2048, alpha0 0.2604, 38 updates; backend triton
+  arm       revivals  starved % of k     train      test
+  C_cost         415           13.96   0.01679   0.15476
+  C_mass          93            0.29   0.52033   1.09752
+  C_none           0            0.78   0.23501   0.71231
+  R_mass          96            0.29   0.52014   1.09743
+  R_none           0            0.78   0.23501   0.71231
+  s:lloyd25                     0.39   0.20202   0.70461
+  s:L_rev                       0.29   0.50540   1.11091
+  s:L_norev                     0.88   0.23498   0.71016
+  s:H_norev                     0.39   0.19994   0.70257
+  T1 clause 1: max |C_none / R_none - 1| in train 0.00e+00; C_none vs stored L_norev max |train| 6.306 %, max |starved| 1; R_none vs stored L_norev max |train| 6.306 %, max |starved| 1 -> FAILS
+  test MSE, per-seed differences in %: stored L_rev vs stored L_norev, median +53.46; R_mass vs R_none +51.62 (+20.72 to +109.34)
+    C_cost vs C_none -77.27 (-80.12 to -56.42); C_cost vs C_mass -84.98 (-88.26 to -71.16); C_cost vs R_mass -85.01 (-88.28 to -71.15); C_cost vs stored H_norev -77.27 (-79.94 to -49.33)
+  train MSE, C_cost vs C_none -92.76 (-94.28 to -92.22) (no prediction)
+  damaged configuration: T1 clause 2, R_mass above R_none (median +51.62 %) -> HOLDS
+  T2: median |log(C_cost / C_none)| 1.4814 below median |log(C_cost / C_mass)| 1.8957 -> HOLDS
+
+kddcup99 k = 256 (n = 125,584, d = 116): batch law throughput, B = 4096, alpha0 0.5384, 62 updates; backend triton
+  arm       revivals  starved % of k     train      test
+  C_cost         428           35.16   7.33600   1.76696
+  C_mass         127            4.30  28.57278  21.22328
+  C_none           0           15.62   9.11510   5.80171
+  R_mass         127            5.47  28.68824  21.23645
+  R_none           0           15.62   9.11510   5.80171
+  s:lloyd25                    16.80  22.80272  15.93722
+  s:L_rev                       5.47  27.61636  19.26830
+  s:L_norev                    16.41   9.37367   5.81289
+  s:H_norev                    16.41   7.57758   5.27243
+  T1 clause 1: max |C_none / R_none - 1| in train 0.00e+00; C_none vs stored L_norev max |train| 9.063 %, max |starved| 3; R_none vs stored L_norev max |train| 9.063 %, max |starved| 3 -> FAILS
+  test MSE, per-seed differences in %: stored L_rev vs stored L_norev, median +227.76; R_mass vs R_none +227.03 (+153.38 to +294.26)
+    C_cost vs C_none -69.12 (-81.00 to -31.92); C_cost vs C_mass -91.37 (-92.06 to -82.99); C_cost vs R_mass -90.56 (-92.50 to -82.69); C_cost vs stored H_norev -63.17 (-70.64 to -30.29)
+  train MSE, C_cost vs C_none -17.98 (-36.54 to +6.14) (no prediction)
+  damaged configuration: T1 clause 2, R_mass above R_none (median +227.03 %) -> HOLDS
+  T2: median |log(C_cost / C_none)| 1.1749 below median |log(C_cost / C_mass)| 2.4505 -> HOLDS
+
+kddcup99 k = 1024 (n = 125,584, d = 116): batch law throughput, B = 4096, alpha0 0.2839, 62 updates; backend triton
+  arm       revivals  starved % of k     train      test
+  C_cost        1600           33.89   3.68005   0.67523
+  C_mass         146            0.98  15.11319   7.26781
+  C_none           0            5.37   4.95821   3.21076
+  R_mass         143            1.07  14.27698   7.60455
+  R_none           0            5.37   4.95821   3.21076
+  s:lloyd25                    26.66   8.07142   4.30852
+  s:L_rev                       1.17  14.78518   7.72483
+  s:L_norev                     5.18   4.95780   3.21323
+  s:H_norev                     7.23   2.75749   2.24313
+  T1 clause 1: max |C_none / R_none - 1| in train 0.00e+00; C_none vs stored L_norev max |train| 0.147 %, max |starved| 4; R_none vs stored L_norev max |train| 0.147 %, max |starved| 4 -> FAILS
+  test MSE, per-seed differences in %: stored L_rev vs stored L_norev, median +140.96; R_mass vs R_none +102.20 (+76.72 to +206.36)
+    C_cost vs C_none -78.98 (-84.06 to -75.39); C_cost vs C_mass -90.71 (-94.32 to -87.72); C_cost vs R_mass -90.98 (-93.52 to -87.83); C_cost vs stored H_norev -69.38 (-71.49 to -68.88)
+  train MSE, C_cost vs C_none -32.78 (-48.85 to +7.52) (no prediction)
+  damaged configuration: T1 clause 2, R_mass above R_none (median +102.20 %) -> HOLDS
+  T2: median |log(C_cost / C_none)| 1.5597 below median |log(C_cost / C_mass)| 2.3762 -> HOLDS
+
+kddcup99 k = 4096 (n = 125,584, d = 116): batch law throughput, B = 4096, alpha0 0.1497, 62 updates; backend triton
+  arm       revivals  starved % of k     train      test
+  C_cost        4558           42.43   1.07981   0.44738
+  C_mass         544            0.39   5.91411   1.59062
+  C_none           0            1.98   2.08192   1.32899
+  R_mass         551            0.32   5.93043   1.58012
+  R_none           0            1.98   2.08192   1.32899
+  s:lloyd25                     4.05   2.98453   1.57060
+  s:L_rev                       0.34   5.95742   1.58302
+  s:L_norev                     1.88   2.08093   1.35098
+  s:H_norev                     1.20   1.36541   1.17948
+  T1 clause 1: max |C_none / R_none - 1| in train 0.00e+00; C_none vs stored L_norev max |train| 6.461 %, max |starved| 9; R_none vs stored L_norev max |train| 6.461 %, max |starved| 9 -> FAILS
+  test MSE, per-seed differences in %: stored L_rev vs stored L_norev, median +14.75; R_mass vs R_none +18.90 (-6.78 to +96.56)
+    C_cost vs C_none -67.98 (-69.81 to -50.32); C_cost vs C_mass -72.60 (-85.89 to -57.97); C_cost vs R_mass -73.07 (-84.23 to -57.84); C_cost vs stored H_norev -61.82 (-68.59 to -46.69)
+  train MSE, C_cost vs C_none -47.07 (-78.25 to -12.40) (no prediction)
+  damaged configuration: T1 clause 2, R_mass above R_none (median +18.90 %) -> HOLDS
+  T2: median |log(C_cost / C_none)| 1.1390 below median |log(C_cost / C_mass)| 1.2946 -> HOLDS
+
+covertype k = 256 (n = 561,012, d = 54): batch law throughput, B = 16384, alpha0 0.9567, 70 updates; backend triton
+  arm       revivals  starved % of k     train      test
+  C_cost          25            0.39   3.62205  22.30147
+  C_mass          30            0.78   6.68841  26.01418
+  C_none           0            3.12   3.28092   3.31375
+  R_mass          31            0.78   6.62912  25.95574
+  R_none           0            3.12   3.28092   3.31375
+  s:lloyd25                     1.95   3.95785  22.64324
+  s:L_rev                       0.78   6.69723  26.04759
+  s:L_norev                     3.91   3.29027   3.32675
+  s:H_norev                     3.52   3.28616   3.31658
+  T1 clause 1: max |C_none / R_none - 1| in train 0.00e+00; C_none vs stored L_norev max |train| 0.831 %, max |starved| 2; R_none vs stored L_norev max |train| 0.831 %, max |starved| 2 -> FAILS
+  test MSE, per-seed differences in %: stored L_rev vs stored L_norev, median +678.28; R_mass vs R_none +677.35 (+667.81 to +743.83)
+    C_cost vs C_none +572.18 (+556.03 to +599.50); C_cost vs C_mass -14.29 (-16.80 to -9.47); C_cost vs R_mass -14.10 (-17.10 to -13.53); C_cost vs stored H_norev +571.61 (+400.26 to +591.02)
+  train MSE, C_cost vs C_none +10.38 (+9.16 to +14.88) (no prediction)
+  damaged configuration: T1 clause 2, R_mass above R_none (median +677.35 %) -> HOLDS
+  T2: median |log(C_cost / C_none)| 1.9054 below median |log(C_cost / C_mass)| 0.1542 -> FAILS
+
+covertype k = 1024 (n = 561,012, d = 54): batch law throughput, B = 16384, alpha0 0.5045, 70 updates; backend triton
+  arm       revivals  starved % of k     train      test
+  C_cost         122            0.10   2.17079  20.54839
+  C_mass          32            0.00   2.33741  20.93397
+  C_none           0            1.46   1.66489   1.70460
+  R_mass          32            0.10   2.34222  20.81457
+  R_none           0            1.46   1.66489   1.70460
+  s:lloyd25                     1.17   1.66574   1.70844
+  s:L_rev                       0.10   2.33294  20.81832
+  s:L_norev                     1.46   1.66437   1.69875
+  s:H_norev                     1.76   1.66246   1.70008
+  T1 clause 1: max |C_none / R_none - 1| in train 0.00e+00; C_none vs stored L_norev max |train| 0.446 %, max |starved| 1; R_none vs stored L_norev max |train| 0.446 %, max |starved| 1 -> FAILS
+  test MSE, per-seed differences in %: stored L_rev vs stored L_norev, median +1133.57; R_mass vs R_none +1129.60 (+1111.05 to +1154.84)
+    C_cost vs C_none +1119.20 (-12.00 to +1141.97); C_cost vs C_mass -1.50 (-92.75 to -0.72); C_cost vs R_mass -1.28 (-92.75 to -0.85); C_cost vs stored H_norev +1122.44 (-11.97 to +1136.46)
+  train MSE, C_cost vs C_none +29.86 (-10.83 to +33.42) (no prediction)
+  damaged configuration: T1 clause 2, R_mass above R_none (median +1129.60 %) -> HOLDS
+  T2: median |log(C_cost / C_none)| 2.5008 below median |log(C_cost / C_mass)| 0.0151 -> FAILS
+
+covertype k = 4096 (n = 561,012, d = 54): batch law throughput, B = 16384, alpha0 0.2660, 70 updates; backend triton
+  arm       revivals  starved % of k     train      test
+  C_cost         703            0.15   1.16354  13.27107
+  C_mass         109            0.05   1.43005  19.07304
+  C_none           0            0.10   0.77299   0.81126
+  R_mass         111            0.05   1.42982  19.07524
+  R_none           0            0.10   0.77299   0.81126
+  s:lloyd25                     0.29   0.76718   0.80733
+  s:L_rev                       0.05   1.43167  19.12242
+  s:L_norev                     0.12   0.77285   0.81028
+  s:H_norev                     0.10   0.76836   0.80947
+  T1 clause 1: max |C_none / R_none - 1| in train 0.00e+00; C_none vs stored L_norev max |train| 0.366 %, max |starved| 2; R_none vs stored L_norev max |train| 0.366 %, max |starved| 2 -> FAILS
+  test MSE, per-seed differences in %: stored L_rev vs stored L_norev, median +2247.13; R_mass vs R_none +2251.31 (+1920.97 to +2343.93)
+    C_cost vs C_none +1530.67 (-7.02 to +2348.66); C_cost vs C_mass -27.27 (-96.18 to +4.15); C_cost vs R_mass -28.41 (-96.19 to +4.14); C_cost vs stored H_norev +1539.22 (-6.40 to +2354.07)
+  train MSE, C_cost vs C_none +50.74 (-7.36 to +79.78) (no prediction)
+  damaged configuration: T1 clause 2, R_mass above R_none (median +2251.31 %) -> HOLDS
+  T2: median |log(C_cost / C_none)| 2.7916 below median |log(C_cost / C_mass)| 0.3185 -> FAILS
+
+T1 (the gate) over all configurations -> FAILS
+damaged configurations (stored L_rev > stored L_norev by more than 5 % in test MSE): ['shuttle 256', 'shuttle 1024', 'kddcup99 256', 'kddcup99 1024', 'kddcup99 4096', 'covertype 256', 'covertype 1024', 'covertype 4096']
+Decision: not readable; not read where T1 clause 1 fails: ['shuttle 256', 'shuttle 1024', 'kddcup99 256', 'kddcup99 1024', 'kddcup99 4096', 'covertype 256', 'covertype 1024', 'covertype 4096']

@@ -1,0 +1,62 @@
+== every tier 3 run, claims C1-C4 recomputed from result.json
+  jetson-agx-orin_2026-12-03T053831Z: exit 127, no result (error: './reproduce_central.sh: line 39: curl: command not found')
+  jetson-agx-orin_2026-12-03T053953Z: exit 127, no result (error: './reproduce_central.sh: line 39: curl: command not found')
+  jetson-agx-orin_2026-12-03T054332Z: exit 0; C1 True (29.0161 %), C2 True (0), C3 True (-0.7089 %), C4 True (+2.6316 %)
+  jetson-agx-orin_2026-12-03T095821Z: exit 0; C1 True (28.5217 %), C2 True (0), C3 True (-0.7183 %), C4 True (+2.5769 %)
+  jetson-agx-orin_2026-12-03T124911Z: exit 0; C1 True (28.5217 %), C2 True (0), C3 True (-0.7183 %), C4 True (+2.5769 %)
+  laptop-clean_2026-11-29T1043Z: exit 0; C1 True (28.2593 %), C2 True (0), C3 True (-0.7175 %), C4 True (+2.5631 %)
+  laptop-clean_2026-11-29T160107Z: exit 0; C1 True (28.2959 %), C2 True (0), C3 True (-0.7174 %), C4 True (+2.5629 %)
+  laptop-clean_2026-11-29T205915Z: exit 0; C1 True (28.2959 %), C2 True (0), C3 True (-0.7175 %), C4 True (+2.5628 %)
+  laptop-clean_2026-12-03T094807Z: exit 0; C1 True (28.2593 %), C2 True (0), C3 True (-0.7173 %), C4 True (+2.5631 %)
+  laptop-clean_2026-12-03T125257Z: exit 0; C1 True (28.2959 %), C2 True (0), C3 True (-0.7175 %), C4 True (+2.5629 %)
+  nvidia-a100_2026-12-03T102006Z: exit 0; C1 True (28.5645 %), C2 True (0), C3 True (-0.7088 %), C4 True (+2.5752 %)
+  nvidia-a100_2026-12-03T125152Z: exit 0; C1 True (28.5645 %), C2 True (0), C3 True (-0.7125 %), C4 True (+2.5771 %)
+  10 runs with a result; all four claims hold in 10
+
+== repeated runs on each machine, relative to its earliest run
+
+  NVIDIA A100-SXM4-40GB: 2 runs; earliest nvidia-a100_2026-12-03T102006Z (256 CPUs, torch 2.15.0+cu132)
+    nvidia-a100_2026-12-03T102006Z (256 CPUs):
+      lloyd25 train 0.362106819; lloyd25 paper 0.389253853; lloyd25 aux 0.385548853; lloyd25 starved +72
+      L_norev train 0.371431631; L_norev paper 0.396348207; L_norev aux 0.392807394; L_norev starved +4680
+      H_norev train 0.359540077; H_norev paper 0.387717973; H_norev aux 0.383805619; H_norev starved +0
+    nvidia-a100_2026-12-03T125152Z (256 CPUs):
+      lloyd25 train -0.00187 %; lloyd25 paper +0.01811 %; lloyd25 aux -0.00317 %; lloyd25 starved +0
+      L_norev train +0.00000 %; L_norev paper -0.00000 %; L_norev aux -0.00000 %; L_norev starved +0
+      H_norev train -0.00554 %; H_norev paper -0.02462 %; H_norev aux -0.01082 %; H_norev starved +0
+
+  NVIDIA GeForce RTX 3050 Ti Laptop GPU: 5 runs; earliest laptop-clean_2026-11-29T1043Z (8 CPUs, torch 2.15.0+cu132)
+    laptop-clean_2026-11-29T1043Z (8 CPUs):
+      lloyd25 train 0.362116182; lloyd25 paper 0.389301297; lloyd25 aux 0.385536787; lloyd25 starved +72
+      L_norev train 0.371397414; L_norev paper 0.396793581; L_norev aux 0.392391060; L_norev starved +4630
+      H_norev train 0.359517974; H_norev paper 0.387799729; H_norev aux 0.383524132; H_norev starved +0
+    laptop-clean_2026-11-29T160107Z (8 CPUs):
+      lloyd25 train -0.00000 %; lloyd25 paper -0.00154 %; lloyd25 aux +0.00025 %; lloyd25 starved +0
+      L_norev train -0.00019 %; L_norev paper -0.07074 %; L_norev aux +0.02824 %; L_norev starved +6
+      H_norev train +0.00015 %; H_norev paper +0.00158 %; H_norev aux -0.00133 %; H_norev starved +0
+    laptop-clean_2026-11-29T205915Z (8 CPUs):
+      lloyd25 train +0.00002 %; lloyd25 paper -0.00123 %; lloyd25 aux +0.00027 %; lloyd25 starved +0
+      L_norev train -0.00019 %; L_norev paper -0.07074 %; L_norev aux +0.02824 %; L_norev starved +6
+      H_norev train -0.00000 %; H_norev paper -0.00000 %; H_norev aux -0.00000 %; H_norev starved +0
+    laptop-clean_2026-12-03T094807Z (8 CPUs):
+      lloyd25 train -0.00003 %; lloyd25 paper -0.00172 %; lloyd25 aux +0.00021 %; lloyd25 starved +0
+      L_norev train -0.00000 %; L_norev paper +0.00000 %; L_norev aux +0.00000 %; L_norev starved +0
+      H_norev train +0.00015 %; H_norev paper +0.00158 %; H_norev aux -0.00133 %; H_norev starved +0
+    laptop-clean_2026-12-03T125257Z (8 CPUs):
+      lloyd25 train -0.00003 %; lloyd25 paper -0.00172 %; lloyd25 aux +0.00021 %; lloyd25 starved +0
+      L_norev train -0.00019 %; L_norev paper -0.07074 %; L_norev aux +0.02824 %; L_norev starved +6
+      H_norev train -0.00000 %; H_norev paper +0.00000 %; H_norev aux +0.00000 %; H_norev starved +0
+
+  Orin: 3 runs; earliest jetson-agx-orin_2026-12-03T054332Z (8 CPUs, torch 2.11.0)
+    jetson-agx-orin_2026-12-03T054332Z (8 CPUs):
+      lloyd25 train 0.362108941; lloyd25 paper 0.389349526; lloyd25 aux 0.385526080; lloyd25 starved +72
+      L_norev train 0.371638160; L_norev paper 0.396422231; L_norev aux 0.393010725; L_norev starved +4754
+      H_norev train 0.359541857; H_norev paper 0.387480435; H_norev aux 0.383730042; H_norev starved +0
+    jetson-agx-orin_2026-12-03T095821Z (12 CPUs):
+      lloyd25 train -0.00022 %; lloyd25 paper +0.00053 %; lloyd25 aux +0.00074 %; lloyd25 starved +0
+      L_norev train -0.05349 %; L_norev paper +0.01110 %; L_norev aux -0.10921 %; L_norev starved -81
+      H_norev train -0.00971 %; H_norev paper +0.01425 %; H_norev aux -0.05978 %; H_norev starved +0
+    jetson-agx-orin_2026-12-03T124911Z (12 CPUs):
+      lloyd25 train -0.00022 %; lloyd25 paper +0.00053 %; lloyd25 aux +0.00074 %; lloyd25 starved +0
+      L_norev train -0.05349 %; L_norev paper +0.01110 %; L_norev aux -0.10921 %; L_norev starved -81
+      H_norev train -0.00971 %; H_norev paper +0.01425 %; H_norev aux -0.05978 %; H_norev starved +0

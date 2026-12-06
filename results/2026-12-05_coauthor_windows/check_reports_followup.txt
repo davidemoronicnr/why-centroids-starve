@@ -1,0 +1,19 @@
+(a) abstract of tier 0, by status
+  pc-mari: {'MATCH': 11, 'NOT CHECKED': 1}
+  laptop, same snapshot: {'MATCH': 11, 'NOT CHECKED': 1}
+  NOT CHECKED: 'in under three passes' (quoted from the e-means paper (Bessa et al., both versions), not a result of this work)
+  the report's line: 297 table cells compared (347 numbers): 297 match, 0 do not; abstract: 12 of 12 fine; 39 cells within min(1e-3, a tenth of the last digit) of a rounding boundary; 20 numeric cells not recomputed (labels)
+
+(b) tier 2, relative difference of each training error from pc-mari_2026-12-05T201000Z
+  jetson-agx-orin_2026-12-03T054332Z aarch64  lloyd25 +0.0e+00, L_norev +2.2e-16, H_norev +2.2e-16; six decimals and starved equal: True
+  jetson-agx-orin_2026-12-03T095821Z aarch64  lloyd25 +0.0e+00, L_norev +2.2e-16, H_norev +2.2e-16; six decimals and starved equal: True
+  jetson-agx-orin_2026-12-03T124911Z aarch64  lloyd25 +0.0e+00, L_norev +2.2e-16, H_norev +2.2e-16; six decimals and starved equal: True
+  laptop-clean_2026-11-29T1043Z      x86_64   lloyd25 +0.0e+00, L_norev +0.0e+00, H_norev +0.0e+00; six decimals and starved equal: True
+  laptop-clean_2026-11-29T160107Z    x86_64   lloyd25 +0.0e+00, L_norev +0.0e+00, H_norev +0.0e+00; six decimals and starved equal: True
+  laptop-clean_2026-11-29T205915Z    x86_64   lloyd25 +0.0e+00, L_norev +0.0e+00, H_norev +0.0e+00; six decimals and starved equal: True
+  laptop-clean_2026-12-03T094807Z    x86_64   lloyd25 +0.0e+00, L_norev +0.0e+00, H_norev +0.0e+00; six decimals and starved equal: True
+  laptop-clean_2026-12-03T125257Z    x86_64   lloyd25 +0.0e+00, L_norev +0.0e+00, H_norev +0.0e+00; six decimals and starved equal: True
+  laptop-clean_2026-12-05T100534Z    x86_64   lloyd25 +0.0e+00, L_norev +0.0e+00, H_norev +0.0e+00; six decimals and starved equal: True
+  nvidia-a100_2026-12-03T102006Z     x86_64   lloyd25 +0.0e+00, L_norev +0.0e+00, H_norev +0.0e+00; six decimals and starved equal: True
+  nvidia-a100_2026-12-03T125152Z     x86_64   lloyd25 +0.0e+00, L_norev +0.0e+00, H_norev +0.0e+00; six decimals and starved equal: True
+  pc-yourname_2026-12-02T210154Z     AMD64    lloyd25 +0.0e+00, L_norev +0.0e+00, H_norev +0.0e+00; six decimals and starved equal: True

@@ -1,0 +1,19 @@
+snapshot of 3c50deccda2c8371a97d32f3c938d9302d896b8907153c614063c0841b1b324c ; tables identical to the snapshot of 143b86c2: True
+  MISMATCH abstract '0.1--0.2': Table 4, HK vs e-means, held-out: [-0.155, -0.133, -0.178]
+  verify/derived/derived_numbers.py: identical to its stored output
+  verify/derived/derived_pairs.py: identical to its stored output
+  297 table cells compared (347 numbers): 297 match, 0 do not; abstract: 11 of 12 fine; 39 cells within min(1e-3, a tenth of the last digit) of a rounding boundary; 20 numeric cells not recomputed (labels)
+tier 0: FAIL 0 table cells and 1 abstract numbers differ from the paper (listed)
+info: {"snapshot_of": "main.tex", "snapshot_sha256": "3c50deccda2c8371a97d32f3c938d9302d896b8907153c614063c0841b1b324c", "paper_source_on_disk_sha256": "3c50deccda2c8371a97d32f3c938d9302d896b8907153c614063c0841b1b324c", "snapshot_matches_source_on_disk": true}
+   MATCH | 13.6 | Without revival, 13.6, 28.7 and 36.5\%
+   MATCH | 28.7 | Without revival, 13.6, 28.7 and 36.5\%
+   MATCH | 36.5 | Without revival, 13.6, 28.7 and 36.5\%
+   MATCH | 0.5 | versus under 0.5\% for Lloyd
+   MATCH | 0.3--0.4 | losses are 0.3--0.4\% lower in training
+   PHRASE NOT FOUND | 0.1--0.2 | 0.1--0.2\% lower on held-out data
+   MATCH | 65,536; 262,144 | Gains persist on DEEP with 65,536 and 262,144 centroids
+   MATCH | 0.06--3.2 | 0.06--3.2\% lower
+   MATCH | 1.6e-4 | rising at most $1.6\times10^{-4}$
+   MATCH | 1e-6 | persistence bound below $10^{-6}$
+   MATCH | 7 | codebooks from seven methods
+   NOT CHECKED | about two passes | in about two passes

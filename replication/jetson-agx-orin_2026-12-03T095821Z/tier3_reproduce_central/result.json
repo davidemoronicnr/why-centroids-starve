@@ -1,0 +1,119 @@
+{
+ "meta": {
+  "script": "at_scale/reproduce_central.py",
+  "started": "2026-12-03T11:09:06",
+  "gpu": "Orin, 61.36 GiB",
+  "fingerprints": {
+   "val": true,
+   "test": true,
+   "train_rows": true
+  },
+  "versions": {
+   "python": "3.10.12",
+   "numpy": "2.2.6",
+   "faiss": "1.16.0",
+   "torch": "2.11.0",
+   "torch_cuda": "12.6"
+  },
+  "tolerances": {
+   "lloyd25": {
+    "train": 0.002,
+    "paper": 0.03,
+    "aux": 0.01,
+    "starved": 5
+   },
+   "L_norev": {
+    "train": 0.11,
+    "paper": 0.25,
+    "aux": 0.17,
+    "starved": 210
+   },
+   "H_norev": {
+    "train": 0.04,
+    "paper": 0.51,
+    "aux": 0.17,
+    "starved": 16
+   }
+  }
+ },
+ "results": {
+  "lloyd25": {
+   "train": 0.3621081334893211,
+   "paper": 0.38935160745411296,
+   "aux": 0.38552893507905434,
+   "starved": 72,
+   "seconds": 87.3
+  },
+  "L_norev": {
+   "train": 0.37143935646747467,
+   "paper": 0.39646621601931603,
+   "aux": 0.39258151807326985,
+   "starved": 4673,
+   "seconds": 57.3
+  },
+  "H_norev": {
+   "train": 0.3595069629005311,
+   "paper": 0.3875356525955597,
+   "aux": 0.3835006331967855,
+   "starved": 0,
+   "seconds": 59.2
+  }
+ },
+ "references": {
+  "lloyd25": {
+   "laptop": {
+    "train": 0.36211624194461056,
+    "paper": 0.3892965185155939,
+    "aux": 0.38553784391144075,
+    "starved": 72
+   },
+   "laptop_file": "results/2026-11-22_sh_decompose/runs.jsonl",
+   "a100": {
+    "train": 0.3621146767082456,
+    "paper": 0.38933409373679717,
+    "aux": 0.3855407113503837,
+    "starved": 72
+   },
+   "a100_file": "results/2026-11-23_dgx_d1/runs.part1.jsonl"
+  },
+  "L_norev": {
+   "laptop": {
+    "train": 0.37139741391056097,
+    "paper": 0.39679358069887827,
+    "aux": null,
+    "starved": 4630
+   },
+   "laptop_file": "results/2026-11-22_sh_paper/runs.jsonl",
+   "a100": {
+    "train": 0.37143169861164166,
+    "paper": 0.39634907977055034,
+    "aux": 0.3928075335661968,
+    "starved": 4680
+   },
+   "a100_file": "results/2026-11-23_dgx_d1/runs.part1.jsonl"
+  },
+  "H_norev": {
+   "laptop": {
+    "train": 0.35951851160318793,
+    "paper": 0.387805854892383,
+    "aux": 0.3835190224742546,
+    "starved": 0
+   },
+   "laptop_file": "results/2026-11-22_sh_decompose/runs.jsonl",
+   "a100": {
+    "train": 0.35952076567328106,
+    "paper": 0.38755694712153554,
+    "aux": 0.38372216271849885,
+    "starved": 0
+   },
+   "a100_file": "results/2026-11-23_dgx_d1/runs.part2.jsonl"
+  }
+ },
+ "claims": {
+  "C1 L_norev starves >= 25 %": true,
+  "C2 H_norev starves < 0.1 %": true,
+  "C3 H_norev train >= 0.6 % below lloyd25": true,
+  "C4 L_norev train >= 2 % above lloyd25": true
+ },
+ "within_tolerance": false
+}

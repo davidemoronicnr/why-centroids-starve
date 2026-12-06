@@ -1,0 +1,54 @@
+{
+ "script": "at_scale/s0_compare.py",
+ "profile": "reduced",
+ "n": 250000,
+ "k": 4096,
+ "T": 3,
+ "d": 96,
+ "seeds": [
+  99
+ ],
+ "variants": [
+  "ref",
+  "mirror",
+  "ref_ulp",
+  "ours",
+  "aligned",
+  "mirror-tail",
+  "lloyd25"
+ ],
+ "started": "2026-11-21T16:11:20",
+ "host": "laptop",
+ "cpu": "x86_64",
+ "threads": 4,
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "faiss": "1.16.0"
+ },
+ "git_commit": "8603496",
+ "git_dirty": true,
+ "data": {
+  "file": "data/deep1b/base.1B.fbin",
+  "fingerprints_match": {
+   "val": true,
+   "test": true,
+   "train_rows": true
+  },
+  "n_test": 5000
+ },
+ "library": {
+  "B": 16384,
+  "alpha0": 0.3665460416967571,
+  "init_mass": 1.52587890625e-05,
+  "delta": 0.0001,
+  "tau": 0.1,
+  "check_every": 5
+ },
+ "paper": {
+  "B": 16384,
+  "alpha0": 0.36784362946779947,
+  "init_mass": 1e-10,
+  "delta": 0.0078125
+ }
+}

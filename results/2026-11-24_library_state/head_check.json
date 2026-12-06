@@ -1,0 +1,82 @@
+{
+ "meta": {
+  "pin": "6074b69e98a736f5be370c69043b346370a1b3be",
+  "faiss": "1.16.0",
+  "torch": "2.15.0+cu132",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "native": {
+   "accumulate_cluster_sums": false,
+   "accumulate_removal_stats": false,
+   "update_removal_axes": false
+  },
+  "date": "2026-11-24 16:48:31 +0100"
+ },
+ "cases": [
+  {
+   "case": "np_default",
+   "ok": false,
+   "error": "AttributeError: module 'faiss' has no attribute 'accumulate_removal_stats'",
+   "trace": "Traceback (most recent call last):\n  File \"./at_scale/library_head_check.py\", line 73, in run\n    m.train(x)\n  File \"./third_party/faiss_e_means_6074b69e/e_means/e_means.py\", line 763, in train\n    return self._train_rows(x, init_centroids)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"./third_party/faiss_e_means_6074b69e/e_means/e_means.py\", line 831, in _train_rows\n    self.update(self._accumulate(x, batch))\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'faiss' has no attribute 'accumulate_removal_stats'\n",
+   "seconds": 0.04
+  },
+  {
+   "case": "np_mass",
+   "ok": false,
+   "error": "AttributeError: module 'faiss' has no attribute 'accumulate_removal_stats'",
+   "trace": "Traceback (most recent call last):\n  File \"./at_scale/library_head_check.py\", line 73, in run\n    m.train(x)\n  File \"./third_party/faiss_e_means_6074b69e/e_means/e_means.py\", line 763, in train\n    return self._train_rows(x, init_centroids)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"./third_party/faiss_e_means_6074b69e/e_means/e_means.py\", line 831, in _train_rows\n    self.update(self._accumulate(x, batch))\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'faiss' has no attribute 'accumulate_removal_stats'\n",
+   "seconds": 0.04
+  },
+  {
+   "case": "np_off",
+   "ok": false,
+   "error": "AttributeError: module 'faiss' has no attribute 'accumulate_cluster_sums'",
+   "trace": "Traceback (most recent call last):\n  File \"./at_scale/library_head_check.py\", line 73, in run\n    m.train(x)\n  File \"./third_party/faiss_e_means_6074b69e/e_means/e_means.py\", line 763, in train\n    return self._train_rows(x, init_centroids)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"./third_party/faiss_e_means_6074b69e/e_means/e_means.py\", line 831, in _train_rows\n    self.update(self._accumulate(x, batch))\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAttributeError: module 'faiss' has no attribute 'accumulate_cluster_sums'\n",
+   "seconds": 0.04
+  },
+  {
+   "case": "t_default",
+   "ok": true,
+   "unused_threshold": null,
+   "n_splits": 224,
+   "backend": "triton",
+   "closing_handover": "second_nearest",
+   "seconds": 7.35
+  },
+  {
+   "case": "t_mass",
+   "ok": true,
+   "unused_threshold": 0.1,
+   "n_splits": 252,
+   "backend": "triton",
+   "closing_handover": null,
+   "seconds": 0.87
+  },
+  {
+   "case": "q_default",
+   "ok": true,
+   "unused_threshold": null,
+   "n_splits": 221,
+   "backend": "triton",
+   "closing_handover": "search",
+   "seconds": 4.24
+  },
+  {
+   "case": "rel_np",
+   "ok": true,
+   "unused_threshold": 0.1,
+   "n_splits": 253,
+   "backend": "faiss",
+   "closing_handover": null,
+   "seconds": 0.12
+  },
+  {
+   "case": "rel_q",
+   "ok": true,
+   "unused_threshold": 0.1,
+   "n_splits": 248,
+   "backend": "triton",
+   "closing_handover": null,
+   "seconds": 0.33
+  }
+ ]
+}

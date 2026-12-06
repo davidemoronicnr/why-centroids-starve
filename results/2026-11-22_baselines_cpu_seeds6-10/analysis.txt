@@ -1,0 +1,22 @@
+External baselines on the CPU: DEEP*, n = 1,000,000, k = 16,384, T = 3; seeds [6, 7, 8, 9, 10]; 3 threads on 11th Gen Intel(R) Core(TM) i7-11370H @ 3.30GHz
+run 2026-11-22T18:03:45 on laptop; faiss 1.16.0, numpy 2.5.5, numba 0.68.1; huggingface.co/Nabidnur/PISCES commit c09a3f48ced3bdadce2f3402cc67c0609006cd82; github.com/heldernoid/hmeans commit f7a11428f5597acdf1e76979a4bad5dee78f6608; code at git 67dd976; data fingerprints match: {'val': True, 'test': True, 'train_rows': True}
+GPU references: results/2026-11-22_sh_paper
+
+Medians over the seeds (range). starved = clusters below 5 % of the mean size; times in seconds
+method       n  train MSE  test paper  test aux  starved  empty  splits   fit s  score s  peak MB
+emeans_cpu   5   0.360726    0.388361  0.384148        0      0    6827    72.1     24.1      890
+pisces       5   0.359529    0.386557  0.383011        0      0   14437    42.7     24.5      890
+
+Per-seed relative differences, % (median, range); same start where the method takes one
+  pisces     vs emeans_cpu  train_mse       -0.319 (-0.337 to -0.313)
+  pisces     vs emeans_cpu  test_mse_paper  -0.396 (-0.733 to -0.155)
+  pisces     vs emeans_cpu  test_mse_aux    -0.298 (-0.323 to -0.277)
+
+P2  emeans_cpu against L_rev of S-H (seeds [6, 7, 8, 9, 10]): train -0.002 (-0.029 to +0.020) % (median within 0.05 %?), test +0.079 (-0.317 to +0.152) % (median within 0.1 %?) -> HOLDS
+P3  pisces against emeans_cpu, test (paper) -0.396 (-0.733 to -0.155) %: median in [-0.35, -0.19] and 5 of 5 seeds below -> FAILS; (reported) test aux -0.298 (-0.323 to -0.277) %, train -0.319 (-0.337 to -0.313) %
+
+No prediction: H (H_norev, GPU) against pisces and hmeans
+  pisces  vs H_norev of S-H           paired (seeds [6, 7, 8, 9, 10]) train_mse       +0.014 (-0.008 to +0.021) %
+  pisces  vs H_norev of S-H           paired (seeds [6, 7, 8, 9, 10]) test_mse_paper  -0.237 (-0.531 to -0.080) %
+  hmeans  vs H_norev of S-H           medians (h-means 0 seeds, H 10) train_mse       +nan %
+  hmeans  vs H_norev of S-H           medians (h-means 0 seeds, H 10) test_mse_paper  +nan %

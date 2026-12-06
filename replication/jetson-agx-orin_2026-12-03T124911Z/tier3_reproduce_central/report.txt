@@ -1,0 +1,20 @@
+Reproduction of seed 1 on Orin, 61.36 GiB (faiss 1.16.0, torch 2.11.0)
+arm      measure    this run     laptop      diff     tol             A100      diff
+lloyd25  train      0.362108   0.362116  -0.0022%  0.002%  OUT    0.362115  -0.0018%
+lloyd25  paper      0.389352   0.389297  +0.0142%   0.03%   ok    0.389334  +0.0045%
+lloyd25  aux        0.385529   0.385538  -0.0023%   0.01%   ok    0.385541  -0.0031%
+lloyd25  starved          72         72  +0.0000      5   ok          72  +0.0000
+L_norev  train      0.371439   0.371397  +0.0113%   0.11%   ok    0.371432  +0.0021%
+L_norev  paper      0.396466   0.396794  -0.0825%   0.25%   ok    0.396349  +0.0296%
+L_norev  aux        0.392582   0.392808* -0.0575%   0.17%   ok    0.392808  -0.0575%
+L_norev  starved        4673       4630 +43.0000    210   ok        4680  -7.0000
+H_norev  train      0.359507   0.359519  -0.0032%   0.04%   ok    0.359521  -0.0038%
+H_norev  paper      0.387536   0.387806  -0.0697%   0.51%   ok    0.387557  -0.0055%
+H_norev  aux        0.383501   0.383519  -0.0048%   0.17%   ok    0.383722  -0.0577%
+H_norev  starved           0          0  +0.0000     16   ok           0  +0.0000
+(* no laptop value: compared with the A100's run)
+C1 L_norev starves >= 25 %: HOLDS
+C2 H_norev starves < 0.1 %: HOLDS
+C3 H_norev train >= 0.6 % below lloyd25: HOLDS
+C4 L_norev train >= 2 % above lloyd25: HOLDS
+Numbers within tolerance of the laptop's runs: FAIL; central claims: PASS

@@ -1,0 +1,17 @@
+  verify/derived/derived_numbers.py: identical to its stored output
+  verify/derived/derived_pairs.py: identical to its stored output
+  297 table cells compared (347 numbers): 297 match, 0 do not; abstract: 12 of 12 fine; 39 cells within min(1e-3, a tenth of the last digit) of a rounding boundary; 20 numeric cells not recomputed (labels)
+tier 0: PASS None
+info: {"snapshot_of": "main.tex", "snapshot_sha256": "143b86c24ac7f8e41dfe48d08e67831c05bb5692aa8644172bdb8bf068ff402e", "paper_source_on_disk_sha256": "43574b90ee38a355632ff6ad33557dfc6cfe02a4764b6865191f21a8503b7b2c", "snapshot_matches_source_on_disk": false}
+   MATCH | 13.6 | 13.6475 | Table 4, NC without revival, starved (SIFT1M): 13.6475 % rounds to 13.6
+   MATCH | 28.7 | 28.6804 | Table 4, NC without revival, starved (DEEP1M): 28.6804 % rounds to 28.7
+   MATCH | 36.5 | 36.4624 | Table 4, NC without revival, starved (SPACEV-1M): 36.4624 % rounds to 36.5
+   MATCH | 0.5 | 0.4395 | Table 4, Lloyd starved, largest 0.439 %
+   MATCH | 0.3--0.4 | [0.3, 0.3, 0.4] | Table 4, HK vs e-means, train: [-0.324, -0.329, -0.396]
+   MATCH | 0.1--0.2 | [0.1, 0.2, 0.2] | Table 4, HK vs e-means, held-out: [-0.155, -0.133, -0.178]
+   MATCH | 65,536; 262,144 | [65536, 262144] | Table 3: HK below e-means in train and aux at both sizes
+   MATCH | 0.06--3.2 | [0.0642, 3.1585] | Table 9, depth, smallest and largest median
+   MATCH | 1.6e-4 | 0.00015671842314285178 | Table 9, barrier, largest over methods and seeds
+   MATCH | 1e-6 | 9.342886253088835e-07 | Table 9, Hartigan 25, largest barrier; the fixed-point check of Section 5.4 is results/2026-11-24_lcert_fixed_
+   MATCH | 7 | 7 | Table 9 rows
+   NOT CHECKED | about two passes | None | quoted from the e-means paper (Bessa et al.), not a result of this work

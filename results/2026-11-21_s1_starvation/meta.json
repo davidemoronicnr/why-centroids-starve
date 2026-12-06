@@ -1,0 +1,139 @@
+{
+ "script": "at_scale/s1_starvation.py",
+ "profile": "paper",
+ "n": 1000000,
+ "k": 16384,
+ "T": 3,
+ "d": 96,
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "variants": [
+  "epoch",
+  "epoch_own",
+  "iid",
+  "full",
+  "lloyd25",
+  "alpha_x0.25",
+  "alpha_x0.5",
+  "alpha_x2",
+  "alpha_x4",
+  "batch_x0.25",
+  "batch_x0.5",
+  "batch_x2",
+  "batch_x4"
+ ],
+ "law": {
+  "B": 65536,
+  "alpha0": 0.3608988199706412
+ },
+ "sweep": {
+  "alpha_x0.25": {
+   "B": 65536,
+   "alpha0": 0.9365795813213541,
+   "factor": 0.25,
+   "path": "alpha"
+  },
+  "alpha_x0.5": {
+   "B": 65536,
+   "alpha0": 0.6114600370296753,
+   "factor": 0.5,
+   "path": "alpha"
+  },
+  "alpha_x2": {
+   "B": 65536,
+   "alpha0": 0.19834503198272144,
+   "factor": 2.0,
+   "path": "alpha"
+  },
+  "alpha_x4": {
+   "B": 65536,
+   "alpha0": 0.1043466772504958,
+   "factor": 4.0,
+   "path": "alpha"
+  },
+  "batch_x0.25": {
+   "B": 16384,
+   "alpha0": 0.3608988199706412,
+   "factor": 0.25,
+   "path": "batch"
+  },
+  "batch_x0.5": {
+   "B": 32768,
+   "alpha0": 0.3608988199706412,
+   "factor": 0.5,
+   "path": "batch"
+  },
+  "batch_x2": {
+   "B": 131072,
+   "alpha0": 0.3608988199706412,
+   "factor": 2.0,
+   "path": "batch"
+  },
+  "batch_x4": {
+   "B": 262144,
+   "alpha0": 0.3608988199706412,
+   "factor": 4.0,
+   "path": "batch"
+  }
+ },
+ "checkpoints": [
+  1,
+  2,
+  3,
+  4,
+  6,
+  8,
+  12,
+  16,
+  24,
+  32,
+  48,
+  64,
+  96,
+  128
+ ],
+ "lloyd_checkpoints": [
+  1,
+  2,
+  3,
+  4,
+  6,
+  8,
+  12,
+  16,
+  24,
+  25
+ ],
+ "starved_threshold_rows": 3.0517578125,
+ "started": "2026-11-21T22:53:06",
+ "host": "laptop",
+ "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB, capability 8.6",
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "faiss": "1.16.0",
+  "torch": "2.15.0+cu132",
+  "triton": "3.9.0"
+ },
+ "git_commit": "2ff06b5",
+ "git_dirty": false,
+ "data": {
+  "file": "data/deep1b/base.1B.fbin",
+  "fingerprints_match": {
+   "val": true,
+   "test": true,
+   "train_rows": true
+  },
+  "n_test": 5000
+ }
+}

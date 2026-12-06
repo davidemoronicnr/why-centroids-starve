@@ -1,0 +1,18 @@
+snapshot of d3bce14c4b0a9594d8095ec2d43466670f47efbffa897e97dd2afd533284bbed ; tables identical to the snapshot of c7a26f20: True; abstract identical: True
+  verify/derived/derived_numbers.py: identical to its stored output
+  verify/derived/derived_pairs.py: identical to its stored output
+  297 table cells compared (347 numbers): 297 match, 0 do not; abstract: 12 of 12 fine; 39 cells within min(1e-3, a tenth of the last digit) of a rounding boundary; 20 numeric cells not recomputed (labels)
+tier 0: PASS 
+  MATCH | Without revival, 13.6, 28.7 and 36.5\%
+  MATCH | Without revival, 13.6, 28.7 and 36.5\%
+  MATCH | Without revival, 13.6, 28.7 and 36.5\%
+  MATCH | versus under 0.5\% for Lloyd
+  MATCH | losses are 0.3--0.4\% lower in training
+  MATCH | 0.1--0.2\% on held-out data
+  MATCH | Gains persist on DEEP with 65,536 and 262,144 centroids
+  MATCH | 0.06--3.2\% lower
+  MATCH | rising at most $1.6\times10^{-4}$
+  MATCH | persistence bound below $10^{-6}$
+  MATCH | codebooks from seven methods
+  NOT CHECKED | in under three passes
+snapshot_matches_source_on_disk: False (the synced checkout has Windows line ends; the snapshot is of the committed text, Unix line ends)

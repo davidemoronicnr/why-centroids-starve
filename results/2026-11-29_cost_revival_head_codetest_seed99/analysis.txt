@@ -1,0 +1,54 @@
+Step 3 of 29 Nov 2026 (cost-based revival, rule of PR 5975 at b14b3d69): analysis of 2026-11-29_cost_revival_head_codetest_seed99, profile codetest, seeds [99], code at d7b7f0d, NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB.
+Relative differences in %, paired by seed. Held-out: DEEP1M aux rows (paper rows in brackets), SPACEV-1M and SIFT1M the 100,000 held-out rows, tabular the test rows.
+
+== deep1m k=4096
+  G   C_none_head vs stored C_none, train, largest |rel|: 0.0e+00 -> holds
+  rep C_cost_rep vs stored C_cost (added): largest |rel| train 0.0000, held-out 0.0000; same revivals in 1 of 1 seeds
+  seed  revivals head / C_cost  train vs C_cost  held-out vs C_cost  (paper rows)  starved head
+    99        2121 / 2121              +0.0000            +0.0000  (+0.0000)             0
+  C_cost_head vs C_none_head: train median -3.297 (-3.297 to -3.297), held-out median -2.533 (-2.533 to -2.533); stored C_cost vs C_none held-out median -2.533
+  (code test: within 0.19 % in every seed: True; not a prediction)
+
+== spacev k=4096
+  G   C_none_head vs stored C_none, train, largest |rel|: 0.0e+00 -> holds
+  rep C_cost_rep vs stored C_cost (added): largest |rel| train 0.0000, held-out 0.0000; same revivals in 1 of 1 seeds
+  seed  revivals head / C_cost  train vs C_cost  held-out vs C_cost  starved head
+    99        2870 / 2870              +0.0000            +0.0000             0
+  C_cost_head vs C_none_head: train median -4.036 (-4.036 to -4.036), held-out median -3.009 (-3.009 to -3.009); stored C_cost vs C_none held-out median -3.009
+  (code test: within 0.19 % in every seed: True; not a prediction)
+
+== sift1m k=4096
+  G   C_none_head vs stored C_none, train, largest |rel|: 0.0e+00 -> holds
+  rep C_cost_rep vs stored C_cost (added): largest |rel| train 0.0000, held-out 0.0000; same revivals in 1 of 1 seeds
+  seed  revivals head / C_cost  train vs C_cost  held-out vs C_cost  starved head
+    99        1681 / 1681              +0.0000            +0.0000             1
+  C_cost_head vs C_none_head: train median -2.297 (-2.297 to -2.297), held-out median -1.625 (-1.625 to -1.625); stored C_cost vs C_none held-out median -1.625
+  (code test: within 0.19 % in every seed: True; not a prediction)
+
+== covertype k=256
+  G   C_none_head vs stored C_none, train, largest |rel|: 0.0e+00 -> holds
+  rep C_cost_rep vs stored C_cost (added): largest |rel| train 0.0000, held-out 0.0000; same revivals in 1 of 1 seeds
+  seed  revivals head / C_cost  train vs C_cost  held-out vs C_cost  starved head
+    99          40 / 40                +0.0000            +0.0000             1
+  C_cost_head vs C_none_head: train median +10.875 (+10.875 to +10.875), held-out median +578.160 (+578.160 to +578.160); stored C_cost vs C_none held-out median +578.160
+
+== kddcup99 k=256
+  G   C_none_head vs stored C_none, train, largest |rel|: 0.0e+00 -> holds
+  rep C_cost_rep vs stored C_cost (added): largest |rel| train 0.0000, held-out 0.0000; same revivals in 1 of 1 seeds
+  seed  revivals head / C_cost  train vs C_cost  held-out vs C_cost  starved head
+    99         352 / 395               +0.2760            +9.9173            91
+  C_cost_head vs C_none_head: train median -40.561 (-40.561 to -40.561), held-out median -78.773 (-78.773 to -78.773); stored C_cost vs C_none held-out median -80.689
+
+== shuttle k=256
+  G   C_none_head vs stored C_none, train, largest |rel|: 0.0e+00 -> holds
+  rep C_cost_rep vs stored C_cost (added): largest |rel| train 0.0000, held-out 0.0000; same revivals in 1 of 1 seeds
+  seed  revivals head / C_cost  train vs C_cost  held-out vs C_cost  starved head
+    99         148 / 148               +0.0000            +0.0000            60
+  C_cost_head vs C_none_head: train median -61.554 (-61.554 to -61.554), held-out median -58.226 (-58.226 to -58.226); stored C_cost vs C_none held-out median -58.226
+
+== Reading
+G: holds in every configuration
+Tabular sets (no direction predicted):
+  covertype k=256: C_cost_head raises the test error against C_none_head (median +578.2 %); stored C_cost against C_none: raises (+578.2 %)
+  kddcup99 k=256: C_cost_head lowers the test error against C_none_head (median -78.8 %); stored C_cost against C_none: lowers (-80.7 %)
+  shuttle k=256: C_cost_head lowers the test error against C_none_head (median -58.2 %); stored C_cost against C_none: lowers (-58.2 %)

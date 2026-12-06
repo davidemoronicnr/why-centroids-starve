@@ -1,0 +1,11 @@
+Descriptive 2 x 2 (sampling noise x revival) at the paper's setting (DEEP* 1M, k = 16,384, T = 3), assembled from
+two registered runs with the same starts (seeds 1-5) and the same code path (the authors' GPU class in FP32, driven
+batch by batch): S1 (results/2026-11-21_s1_starvation) for the two cells without revival and Lloyd, S2
+(results/2026-11-22_s2_revival_anatomy) for the two cells with revival at tau = 0.1. Not step S3: T = 5, the 20 extra
+Lloyd iterations and S3's reworded prediction are not part of it. Derived from the stored runs; no new run.
+cell                        train MSE  test MSE  train vs Lloyd  test vs Lloyd  starved at end
+mini-batches + revival       0.360671  0.388031         -0.382%        -0.476%           0.00%
+mini-batches, no revival     0.371558  0.396513         +2.620%        +1.770%          28.83%
+full data + revival          0.363476  0.390082         +0.376%        +0.126%           0.00%
+full data, no revival        0.363683  0.390395         +0.434%        +0.189%           0.44%
+Lloyd, 25 iterations         0.362090  0.389470         +0.000%        +0.000%           0.44%

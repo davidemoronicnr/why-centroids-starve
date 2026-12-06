@@ -1,0 +1,39 @@
+S3: DEEP*, n = 1,000,000, k = 16,384, T = [3, 5]; the authors' GPU class (FP32) on NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB; seeds [1, 2, 3, 4, 5]
+run 2026-11-22T12:18:00 on laptop; torch 2.15.0+cu132, faiss 1.16.0 (PyPI wheel faiss-cpu, not built from source); code at git 80de3ae; data fingerprints match: {'val': True, 'test': True, 'train_rows': True}
+lloyd25 (the reference): train 0.362094, test 0.389484; after 20 more (Lloyd 45): train 0.361901; starved 0.44 %; audit r 997, r_P 469
+
+T = 3: per-seed relative differences against lloyd25, medians (range); +20 = after 20 more Lloyd iterations, against Lloyd 45
+cell         n             train vs Lloyd              test vs Lloyd       train +20 vs Lloyd45  starved  revivals  audit r    r_P
+mb_rev       5  -0.394 (-0.407 to -0.367)  -0.421 (-0.587 to -0.246)  -0.679 (-0.700 to -0.669)    0.01%      6875      770    263
+mb_norev     5  +2.619 (+2.563 to +2.639)  +1.783 (+1.655 to +1.924)  +2.107 (+2.068 to +2.134)   28.83%         0     5348   4947
+full_rev     5  +0.376 (+0.369 to +0.396)  +0.126 (+0.087 to +0.181)  -0.020 (-0.028 to -0.005)    0.00%       188     1130    455
+full_norev   5  +0.434 (+0.427 to +0.462)  +0.185 (+0.163 to +0.237)  +0.043 (+0.036 to +0.052)    0.44%         0     1217    555
+iid_rev      5  +1.752 (+1.729 to +1.771)  +1.018 (+0.725 to +1.120)  -0.512 (-0.529 to -0.498)    0.11%      7436     2431    708
+wl_rev       5  -0.468 (-0.484 to -0.450)  -0.448 (-0.701 to -0.238)  -0.743 (-0.769 to -0.727)    0.01%      2466      809    290
+H_rev        5  -0.716 (-0.721 to -0.699)  -0.608 (-0.670 to -0.366)  -0.859 (-0.869 to -0.833)    0.00%        13      331     98
+
+T = 5: per-seed relative differences against lloyd25, medians (range); +20 = after 20 more Lloyd iterations, against Lloyd 45
+cell         n             train vs Lloyd              test vs Lloyd       train +20 vs Lloyd45  starved  revivals  audit r    r_P
+mb_rev       5  -1.027 (-1.041 to -1.017)  -0.738 (-0.816 to -0.464)  -1.060 (-1.079 to -1.041)    0.00%      7492      456    152
+mb_norev     5  +2.125 (+2.065 to +2.161)  +1.579 (+1.516 to +1.782)  +2.002 (+1.946 to +2.022)   30.10%         0     5314   5042
+full_rev     5  +0.136 (+0.135 to +0.150)  +0.034 (+0.009 to +0.097)  -0.017 (-0.026 to -0.004)    0.00%       188     1018    415
+full_norev   5  +0.203 (+0.190 to +0.213)  +0.109 (+0.069 to +0.113)  +0.040 (+0.035 to +0.051)    0.44%         0     1105    519
+iid_rev      5  +1.065 (+1.044 to +1.076)  +0.480 (+0.273 to +0.560)  -0.784 (-0.797 to -0.781)    0.02%      8417     1805    470
+wl_rev       5  -1.066 (-1.080 to -1.058)  -0.652 (-0.888 to -0.532)  -1.095 (-1.114 to -1.090)    0.00%      3148      474    154
+H_rev        5  -1.275 (-1.285 to -1.259)  -0.650 (-0.900 to -0.615)  -1.264 (-1.277 to -1.254)    0.00%        11      183     53
+
+1   T = 3: mb_rev below Lloyd in train (-0.394 %) and test (-0.421 %); mb_norev (+2.619 %), full_rev (+0.376 %), full_norev (+0.434 %) above -> HOLDS
+Kill T = 3: full_rev against mb_rev, train MSE, median per seed +0.769 % (killed if within 0.1 %)
+1   T = 5: mb_rev below Lloyd in train (-1.027 %) and test (-0.738 %); mb_norev (+2.125 %), full_rev (+0.136 %), full_norev (+0.203 %) above -> HOLDS
+Kill T = 5: full_rev against mb_rev, train MSE, median per seed +1.186 % (killed if within 0.1 %)
+-> prediction 1 HOLDS at both T; kill not triggered
+2   T = 3: mb_rev after 20 more Lloyd iterations against Lloyd 45: -0.679 % -> HOLDS
+2   T = 5: mb_rev after 20 more Lloyd iterations against Lloyd 45: -1.060 % -> HOLDS
+3   T = 3: iid_rev against Lloyd in train: +1.752 % -> FAILS
+3   T = 5: iid_rev against Lloyd in train: +1.065 % -> FAILS
+4   T = 3: audit r: lloyd25 997, mb_rev 770, full_rev 1130, full_norev 1217, mb_norev 5348 (its starved clusters 4723) -> FAILS; kill of the audit's reading (mb_rev within a factor 1.5 of Lloyd): TRIGGERED
+4   T = 5: audit r: lloyd25 997, mb_rev 456, full_rev 1018, full_norev 1105, mb_norev 5314 (its starved clusters 4932) -> HOLDS; kill of the audit's reading (mb_rev within a factor 1.5 of Lloyd): not triggered
+5   T = 3: gain over Lloyd, mb_rev +0.394 %, wl_rev +0.468 % (ratio 1.19) -> the gain does not need the cold start
+5   T = 5: gain over Lloyd, mb_rev +1.027 %, wl_rev +1.066 % (ratio 1.04) -> the gain does not need the cold start (reported; the rule is read at T = 3)
+6   T = 3: H_rev against mb_rev: train -0.320 %, test -0.120 % -> FAILS
+6   T = 5: H_rev against mb_rev: train -0.248 %, test -0.115 % -> FAILS

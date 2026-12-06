@@ -1,0 +1,8 @@
+n=100000, k=1024, d=32 (Zipf mixture of 2000 Gaussians), n/k = 98; law: B, alpha0 for T=5 -> (8192, 0.5325415284705035)
+Lloyd 25 epochs: train 9.0691 test 9.4526  (13.4s)   after 5 epochs: train 9.3137
+e-means T=5              train 8.7211 test 9.1318  revived 133  (2.7s per run; peak window 22 pts/cluster, 60 updates)
+  no revival             train 9.0049 test 9.3831  revived 0  (2.8s per run; peak window 22 pts/cluster, 60 updates)
+  independent batches    train 8.8284 test 9.2309  revived 150  (2.6s per run; peak window 22 pts/cluster, 60 updates)
+  full data (no noise)   train 9.0428 test 9.4275  revived 8  (31.7s per run; peak window 22 pts/cluster, 60 updates)
+  no finalisation        train 8.7254 test 9.1355  revived 133  (2.7s per run; peak window 22 pts/cluster, 60 updates)
+e-means T=3              train 8.7133 test 9.1086  revived 188  (1.7s per run; peak window 23 pts/cluster, 72 updates)

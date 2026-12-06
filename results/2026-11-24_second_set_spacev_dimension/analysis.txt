@@ -1,0 +1,4 @@
+D of spacev: Lloyd 25 at k = 16,384 from the seed-1 start; train MSE 6934.14; starved 63 (0.38 %); 74.8 s
+  clusters with at least 20 rows: 15,050 (median 59.0 rows)   plugin: 29.64 (23.45-35.65)   gauss: 63.80 (54.56-72.66)   ustat: 63.83 (54.67-72.48)
+  clusters with at least 200 rows: 103 (median 242.0 rows)   plugin: 50.97 (44.24-56.57)   gauss: 64.61 (53.98-74.04)   ustat: 65.57 (55.67-74.97)
+D by the two estimators of the paper: plug-in (>= 200 rows) 50.97, U-statistic (>= 20 rows) 63.83  ->  E1 applies

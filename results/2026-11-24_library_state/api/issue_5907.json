@@ -1,0 +1,83 @@
+{
+  "url": "https://api.github.com/repos/facebookresearch/faiss/issues/5907",
+  "repository_url": "https://api.github.com/repos/facebookresearch/faiss",
+  "labels_url": "https://api.github.com/repos/facebookresearch/faiss/issues/5907/labels{/name}",
+  "comments_url": "https://api.github.com/repos/facebookresearch/faiss/issues/5907/comments",
+  "events_url": "https://api.github.com/repos/facebookresearch/faiss/issues/5907/events",
+  "html_url": "https://github.com/facebookresearch/faiss/issues/5907",
+  "id": 6344509594,
+  "node_id": "I_kwDOBNds_c8AAAABeimImg",
+  "number": 5907,
+  "title": "e-means: dead-cluster revival overwrites real small clusters when k is small",
+  "user": {
+    "login": "rzr1331",
+    "id": 17563124,
+    "node_id": "MDQ6VXNlcjE3NTYzMTI0",
+    "avatar_url": "https://avatars.githubusercontent.com/u/17563124?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/rzr1331",
+    "html_url": "https://github.com/rzr1331",
+    "followers_url": "https://api.github.com/users/rzr1331/followers",
+    "following_url": "https://api.github.com/users/rzr1331/following{/other_user}",
+    "gists_url": "https://api.github.com/users/rzr1331/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/rzr1331/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/rzr1331/subscriptions",
+    "organizations_url": "https://api.github.com/users/rzr1331/orgs",
+    "repos_url": "https://api.github.com/users/rzr1331/repos",
+    "events_url": "https://api.github.com/users/rzr1331/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/rzr1331/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "labels": [
+
+  ],
+  "state": "open",
+  "locked": false,
+  "assignees": [
+
+  ],
+  "milestone": null,
+  "comments": 0,
+  "created_at": "2026-11-12T06:47:23Z",
+  "updated_at": "2026-11-12T06:47:40Z",
+  "closed_at": null,
+  "assignee": null,
+  "author_association": "NONE",
+  "issue_field_values": [
+
+  ],
+  "type": null,
+  "status": null,
+  "active_lock_reason": null,
+  "sub_issues_summary": {
+    "total": 0,
+    "completed": 0,
+    "percent_completed": 0
+  },
+  "issue_dependencies_summary": {
+    "blocked_by": 0,
+    "total_blocked_by": 0,
+    "blocking": 0,
+    "total_blocking": 0
+  },
+  "body": "# Summary\n\nWith few clusters, the dead-cluster revival of `NumpyEmeans` (`contrib/e_means`) removes centroids\nthat sit on real, well-separated small clusters. The mass threshold is 0.1x the mean, which at k=8\nis 250 of 20,000 rows, so a 120-row cluster counts as dead for the whole run and its centroid is\nmoved.\n\nThis is outside the regime of the paper (k in the thousands), where revival helps. It is related to\n#5854, which switched revival off for d <= 2; the cases here are at d = 8-32 and depend on cluster\nstructure rather than dimension.\n\n# Platform\n\nOS: Ubuntu 24.04\n\nFaiss version: `faiss-cpu` 1.13.0 from PyPI, with `contrib/e_means` copied from a checkout of `main`\n(`base.py` and `e_means.py` as of 2b648f06, unchanged on `main` today), as the e-means README\ndescribes. Python 3.9, NumPy 2.0.2.\n\nInstalled from: pip\n\nRunning on:\n- [x] CPU\n- [ ] GPU\n\nInterface:\n- [ ] C++\n- [x] Python\n\n# Reproduction instructions\n\nSeven equal clusters plus one distant cluster with 0.6% of the rows, k=8, started from the true\ncentres (about a second):\n\n```python\nimport numpy as np\nfrom faiss.contrib.e_means import NumpyEmeans\n\nrng = np.random.RandomState(0)\nd, n, small = 8, 20000, 120                       # the small cluster holds 0.6% of the rows\ncenters = rng.uniform(-10, 10, (7, d))\nv = rng.randn(d)\ncenters = np.vstack([centers, 40 * v / np.linalg.norm(v)]).astype(\"float32\")\nsizes = [(n - small) // 7] * 7 + [small]\nx = np.concatenate([c + rng.randn(m, d) for c, m in zip(centers, sizes)]).astype(\"float32\")\n\n\ndef mse(c):\n    dist = (x * x).sum(1)[:, None] - 2.0 * x @ c.T + (c * c).sum(1)[None, :]\n    return float(dist.min(1).mean())\n\n\nprint(\"MSE at the true centres:            %.3f\" % mse(centers))\nfor name, kw in ((\"NumpyEmeans, defaults\", {}),\n                 (\"NumpyEmeans, unused_threshold=0\", dict(unused_threshold=0.0))):\n    m = NumpyEmeans(d, 8, seed=0, **kw)\n    c, _ = m.train(x, init_centroids=centers)\n    gap = np.linalg.norm(c - centers[7], axis=1).min()\n    print(\"%-34s  MSE %.3f, splits %d, nearest centroid to the small cluster: %.1f away\"\n          % (name, mse(c), m.n_splits, gap))\n```\n\n```\nMSE at the true centres:            7.960\nNumpyEmeans, defaults               MSE 15.801, splits 1, nearest centroid to the small cluster: 35.6 away\nNumpyEmeans, unused_threshold=0     MSE 7.957, splits 0, nearest centroid to the small cluster: 0.2 away\n```\n\n## How often, on settings built to expose it\n\nTraining MSE against Lloyd from the same start, e-means at its defaults (5 epochs), 10 seeds per\nsetting (5 and 3 for the two largest):\n\n| start | runs | ended at >= 1.2x Lloyd, defaults | with `unused_threshold=0` |\n|---|---|---|---|\n| k-means++ (7 synthetic settings) | 63 | 37 | 1 |\n| true centres (8 settings) | 75 | 66 | 0 |\n\nThese settings are regression cases (separated components, a rare component near the threshold,\nk equal to the number of components), not an estimate for data in general. `unused_threshold=0`\nis not a general answer: from random-row starts it costs 15-91% on five clustered settings.\n\n## Question\n\nIs this behaviour intended for the quantisation use case, and would you want it handled beyond the\nexisting `unused_threshold` setting? Two candidates are measured in\nhttps://github.com/rzr1331/emeans-revival-proposal (code, per-seed records, limits):\n\n- no new code: `unused_threshold = 10 * k / n` (dead = fewer than 10 rows): 37 -> 4 and 66 -> 25;\n- an opt-in rule that revives a low-mass centroid only if its rows are not well separated from\n  the next centroid, and picks donors by within-cluster error: 37 -> 1 and 66 -> 0, with 10-68%\n  lower MSE from random-row starts on six clustered settings.\n\nOn DEEP 1M (k=16,384, CPU NumPy class, 3 seeds) the opt-in rule is 0.15% worse on test MSE. A\nvariant that applies it only when the mass threshold is at least 10 rows is level there (+0.00%\nand +0.02% at 3 and 5 epochs), so neither is an improvement on the paper's benchmark and both\nwould stay off by default. I can open a draft PR for `NumpyEmeans` if that is useful.\n",
+  "closed_by": null,
+  "reactions": {
+    "url": "https://api.github.com/repos/facebookresearch/faiss/issues/5907/reactions",
+    "total_count": 0,
+    "+1": 0,
+    "-1": 0,
+    "laugh": 0,
+    "hooray": 0,
+    "confused": 0,
+    "heart": 0,
+    "rocket": 0,
+    "eyes": 0
+  },
+  "timeline_url": "https://api.github.com/repos/facebookresearch/faiss/issues/5907/timeline",
+  "performed_via_github_app": null,
+  "state_reason": null,
+  "pinned_comment": null
+}

@@ -1,0 +1,38 @@
+== class TorchBackend: methods at b14b3d69 19, identical at v1.16.1 15, changed ['__init__', 'fork_query', 'update', 'capture_state'], absent none, new ['prepare_assignment', 'mask_assignment', 'invalidate_assignment']
+  --- TorchBackend.__init__
+    +        self._assignment = None
+  --- TorchBackend.fork_query
+    -        return copy.copy(self)
+    +        query = copy.copy(self)
+    +        query.invalidate_assignment(release=True)
+    +        return query
+  --- TorchBackend.update
+    +        *,
+    +        wide=False,
+  --- TorchBackend.capture_state
+    -    def capture_state(self):
+    +    def capture_state(self, *, frozen=False):
+== class TritonBackend: methods at b14b3d69 11, identical at v1.16.1 10, changed ['update'], absent none, new none
+  --- TritonBackend.update
+    -        self, centroids, usage, ids, sums, counts, alpha, decay, replace_usage
+    +        self, centroids, usage, ids, sums, counts, alpha, decay, replace_usage, *, wide=False
+== class CuteBackend: methods at b14b3d69 13, identical at v1.16.1 9, changed ['__init__', 'finish_query', 'capture_state', 'capture_bindings'], absent none, new ['_norm_view', 'prepare_assignment', 'mask_assignment', 'invalidate_assignment']
+  --- CuteBackend.__init__
+    +        self._offset_view = self._masked_view = None
+  --- CuteBackend.finish_query
+    -        if isinstance(backend, CuteBackend):
+    +        if isinstance(backend, CuteBackend) and self._assignment is None:
+  --- CuteBackend.capture_state
+    -    def capture_state(self):
+    +    def capture_state(self, *, frozen=False):
+    -        if state is not None:
+    +        if state is not None and not frozen:
+  --- CuteBackend.capture_bindings
+    -        return tuple(state.bindings.values()) if state is not None else ()
+    +        if state is None:
+    +            return ()
+    +        views = tuple(view for view in (self._offset_view, self._masked_view)
+    +                      if view is not None and view.centroids is state.centroids)
+    +        bindings = tuple(state.bindings.values())
+    +        return views + bindings
+classes only at v1.16.1: ['_AssignmentView']

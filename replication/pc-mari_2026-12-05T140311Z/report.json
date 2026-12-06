@@ -1,0 +1,196 @@
+{
+ "label": "pc-mari",
+ "utc": "2026-12-05T140311Z",
+ "environment": {
+  "os": "Windows 11",
+  "machine": "AMD64",
+  "wsl": false,
+  "python": "3.13.0",
+  "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "cpu_count": 8,
+  "packages": {
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "torch": null,
+   "faiss": null,
+   "triton": null,
+   "pytest": "9.2.0"
+  },
+  "gpu": null
+ },
+ "tiers": {
+  "1": {
+   "status": "PASS",
+   "reason": "3 skipped: test_kish.test_kish_recursion_matches_explicit_weights (needs the Python package 'torch' (No module named 'torch')); test_kish.test_kish_weight_formula (needs the Python package 'torch' (No module named 'torch')); test_two_implementations.test_two_implementations (needs the Python package 'torch' (No module named 'torch'))",
+   "tests": [
+    {
+     "test": "test_kish.test_kish_recursion_matches_explicit_weights",
+     "status": "SKIPPED",
+     "message": "needs the Python package 'torch' (No module named 'torch')",
+     "output": "",
+     "seconds": 0.0
+    },
+    {
+     "test": "test_kish.test_kish_weight_formula",
+     "status": "SKIPPED",
+     "message": "needs the Python package 'torch' (No module named 'torch')",
+     "output": "",
+     "seconds": 0.0
+    },
+    {
+     "test": "test_identities.test_hartigan_factor",
+     "status": "PASS",
+     "message": null,
+     "output": "factor m/(m+1) gives tr Sigma: Monte Carlo 6.76255 +- 0.01198, theory 6.75000, z = +1.05",
+     "seconds": 2.3
+    },
+    {
+     "test": "test_identities.test_new_row",
+     "status": "PASS",
+     "message": null,
+     "output": "new row, E|x - c|^2 = tr Sigma (1 + 1/m): Monte Carlo 7.41885 +- 0.01314, theory 7.40508, z = +1.05",
+     "seconds": 1.6
+    },
+    {
+     "test": "test_identities.test_row_in_centroid",
+     "status": "PASS",
+     "message": null,
+     "output": "row in the centroid, tr Sigma (1 + 1/m - 2a): Monte Carlo 5.47207 +- 0.00967, theory 5.48474, z = -1.31",
+     "seconds": 1.6
+    },
+    {
+     "test": "test_section5.test_certificate_never_below_exact_merge_level",
+     "status": "PASS",
+     "message": null,
+     "output": "certificate: 11 cases of probe 12b (part 2), certified level never below the exact merge level; recomputed merge levels and barriers equal the stored ones",
+     "seconds": 83.0
+    },
+    {
+     "test": "test_section5.test_lemma1_and_deletion_cost",
+     "status": "PASS",
+     "message": null,
+     "output": "Lemma 1 / eq. (delta): largest |F(C \\ j) - F(C) - delta_j| / F(C) = 4.7e-16 over 25 instances",
+     "seconds": 0.1
+    },
+    {
+     "test": "test_section5.test_tie_example_merges_at_two_ninths",
+     "status": "PASS",
+     "message": null,
+     "output": "tie example: minima at 1/6, saddle at 2/9 = 0.222222; merge level on a grid of step 1/600: 0.222222",
+     "seconds": 3.0
+    },
+    {
+     "test": "test_two_implementations.test_two_implementations",
+     "status": "SKIPPED",
+     "message": "needs the Python package 'torch' (No module named 'torch')",
+     "output": "",
+     "seconds": 0.0
+    },
+    {
+     "test": "test_probe_compare.test_altered_copies",
+     "status": "PASS",
+     "message": null,
+     "output": "10 altered copies fail at the altered line (a missing line included); 3 copies with the time or a residual changed within its bound pass",
+     "seconds": 0.0
+    },
+    {
+     "test": "test_probe_compare.test_outputs_of_other_machines_pass",
+     "status": "PASS",
+     "message": null,
+     "output": "pass: test_theory_orin.txt (4.3e-11, 1.8e-09, 1.1e-15, 6.2e-10, 6.0e-16); test_theory_laptop.txt (4.3e-11, 1.7e-09, 1.3e-15, 6.2e-10, 6.0e-16); test_theory_laptop_narrow.txt (4.3e-11, 1.8e-09, 1.0e-15, 6.2e-10, 3.7e-16)",
+     "seconds": 0.0
+    },
+    {
+     "test": "test_probe_compare.test_stored_output_against_itself",
+     "status": "PASS",
+     "message": null,
+     "output": "stored output against itself: 18 lines, 5 residuals within their bounds (4.3e-11, 1.7e-09, 1.3e-15, 6.2e-10, 6.0e-16)",
+     "seconds": 0.0
+    },
+    {
+     "test": "test_report_scrub.test_macos_report_holds_no_private_string",
+     "status": "PASS",
+     "message": null,
+     "output": "",
+     "seconds": 0.0
+    },
+    {
+     "test": "test_report_scrub.test_old_scrub_missed_the_windows_path",
+     "status": "PASS",
+     "message": null,
+     "output": "",
+     "seconds": 0.0
+    },
+    {
+     "test": "test_report_scrub.test_scrub_of_plain_text_keeps_other_words",
+     "status": "PASS",
+     "message": null,
+     "output": "",
+     "seconds": 0.0
+    },
+    {
+     "test": "test_report_scrub.test_windows_report_holds_no_private_string",
+     "status": "PASS",
+     "message": null,
+     "output": "",
+     "seconds": 0.0
+    },
+    {
+     "test": "probes/test_theory.py (output against probes/test_theory.txt, by content)",
+     "status": "PASS",
+     "message": null,
+     "differences": [],
+     "residuals": [
+      {
+       "line": 1,
+       "kind": "F(saddle)",
+       "stored": "4.3e-11",
+       "new": "4.3e-11",
+       "bound": 1e-07,
+       "within": true
+      },
+      {
+       "line": 5,
+       "kind": "F(saddle)",
+       "stored": "1.7e-09",
+       "new": "1.7e-09",
+       "bound": 1e-07,
+       "within": true
+      },
+      {
+       "line": 5,
+       "kind": "Lloyd(minimum)",
+       "stored": "1.3e-15",
+       "new": "1.3e-15",
+       "bound": 1e-13,
+       "within": true
+      },
+      {
+       "line": 6,
+       "kind": "F(saddle)",
+       "stored": "6.2e-10",
+       "new": "6.2e-10",
+       "bound": 1e-07,
+       "within": true
+      },
+      {
+       "line": 6,
+       "kind": "Lloyd(minimum)",
+       "stored": "6.0e-16",
+       "new": "6.0e-16",
+       "bound": 1e-13,
+       "within": true
+      }
+     ],
+     "bounds": {
+      "F(saddle)": 1e-07,
+      "Lloyd(minimum)": 1e-13
+     },
+     "output_file": "tier1_test_theory_output.txt",
+     "seconds": 466.1
+    }
+   ],
+   "seconds": 557.9
+  }
+ }
+}

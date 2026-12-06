@@ -1,0 +1,41 @@
+Table 6 (methods at the paper's setting), ratio of medians against Lloyd, %: train / test 5k / aux 100k
+  e-means (CPU, seeds 1-5)     -0.389  -0.494  -0.389
+  PISCES (seeds 1-5)           -0.703  -0.725  -0.667
+  h-means (seeds 1-5)          -0.864  -0.428  -0.441
+  e-means (GPU path, 10 seeds) -0.381  -0.433  -0.371
+  HK, no revival (10 seeds)    -0.707  -0.523  -0.476
+  decayed count, no revival (5) -0.357  -0.593  -0.688
+  h-means' size + revival (10) -0.618  -0.604  -0.567
+  Hartigan exact, 25 passes (10) -1.672  -0.677  -0.631
+  Hartigan exact, 3 passes (10) -0.162  -0.128  -0.135
+  PISCES, test rows, to four decimals: -0.7248 (so -0.72 in Table 6; the second draft had -0.73, rounded twice)
+
+PISCES against HK on the auxiliary rows, ratio of medians (5 against 10 seeds): -0.192 %
+
+k = 65,536 on the A100 (results/2026-11-23_dgx_d2/analysis.txt), ratio of medians against Lloyd, %: train / test 5k / aux
+  e-means                      -0.398  -0.506  -0.409
+  NC, no revival               +2.624  +1.712  +1.850
+  HK, no revival               -0.759  -0.642  -0.511
+
+No cold start, no revival (results/2026-11-22_s1b_cold_start/analysis.txt, warm_lloyd) against Lloyd 25 (results/2026-11-22_sh_paper/analysis.txt), ratio of medians: train +0.254 %, test +0.228 %
+
+Critical window on DEEP against D: 54.7 and 56.3 rows; D = 31.2 (plug-in, clusters of 200+ rows, k = 16,384) to 43.6 (U-statistic, clusters of 20+ rows): ratios 1.25 to 1.80
+Window per centroid of the recipe at its peak step: (2 - a) B / (a k) with a = 0.360899, B = 65,536, k = 16,384: 18.2
+Derived band for the instability of an even split, in units of D: 1/pi = 0.32 to pi/2 = 1.57
+Share of the final starvation already present after update 1: 33,174 / 46,892 = 70.7 %
+Cost per update, HK against NC on the same path: laptop 20 %, A100 21 %
+
+Section 5, from results/2026-11-23_landscape_certificate/ (analysis.txt, paired.txt, resolution.json), version lloyd20
+  mean error of one cluster, F/k: 6.10e-05 F, that is 610 in units of 1e-7 F; term of one median row: 1.36e-07 F, that is 1.4
+  largest barrier over all methods and seeds (h-means, paired.txt): 1.567e-04 F = 2.6 F/k
+  largest barrier of Lloyd, NC without revival and Hartigan (Hartigan, 9.343e-07 F): 6.9 median rows, 1.5 % of F/k
+  barrier of Lloyd's codebook, median 6.17e-07 F: 4.5 median rows; of NC without revival, largest 2.235e-07 F: 1.6 median rows
+  depth below Hartigan's minima, 0.0780 to 0.0971 % of F: 13 to 16 F/k
+  smallest ratio depth / barrier over the 35 codebooks (PISCES, b_seq / d = 0.217): 4.6
+  cheapest certified move against Lloyd's (medians 8.02e-07, 7.43e-07 against 6.17e-07): HK 1.30, Hartigan 1.20
+  training errors of the seven codebooks (medians): smallest gap 0.07 % (PISCES, h-means), largest 3.80 % (NC, no revival, Hartigan 25)
+  Hartigan's persistence bound: largest barrier 9.343e-07 F plus F(C_0) - F(M) <= 3.0e-14 F (results/2026-11-24_lcert_fixed_point/summary.txt)
+
+Section 4.4, k = 262,144 (results/2026-11-23_dgx_d3/runs.part*.jsonl): starved clusters under HK without revival 0, 2, 3 of 262,144;
+  under NC without revival 81,102 to 81,200: 30.94 to 30.98 % of k; clusters revived at the first check with at most one row
+  in the first batch (field revivals.first_check_nj_le1, seeds 1-3): 0.890, 0.891, 0.892

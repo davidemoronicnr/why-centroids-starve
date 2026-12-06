@@ -1,0 +1,46 @@
+S-H, profile reduced: DEEP*, n = 250,000, k = 4,096, T = 3; emeans_np.py with the library's choices (B = 16,384, alpha0 = 0.366546); seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+run 2026-11-22T06:45:03 on laptop with 4 threads; numpy 2.5.5, faiss 1.16.0 (PyPI wheel faiss-cpu, not built from source); code at git 894e91b; data fingerprints match: {'val': True, 'test': True, 'train_rows': True}
+
+Medians over the seeds (range in brackets); starved = less than 5 % of the mean size, % of k
+variant  seeds starved: start after u=1             at the end  revivals  train MSE  test MSE train, +20 Lloyd test, +20 Lloyd
+L_rev       10           0.40     20.86    0.00 (0.00 to 0.02)      1620   0.403198  0.432469         0.401764        0.431922
+L_norev     10           0.40     20.86 26.37 (25.17 to 27.08)         0   0.414918  0.442308         0.412591        0.440952
+H_rev       10           0.40     20.86    0.00 (0.00 to 0.00)         2   0.401960  0.432348         0.401153        0.432126
+H_norev     10           0.40     20.86    0.00 (0.00 to 0.00)         0   0.401980  0.432271         0.401171        0.432096
+lloyd25     10           0.40       nan    0.24 (0.12 to 0.29)         0   0.404552  0.434345         0.404361        0.434248
+relative to lloyd25 from the same starts, per seed: median (range)
+    L_rev    train_mse          -0.344 % (-0.376 to -0.274)
+    L_rev    test_mse           -0.421 % (-0.702 to -0.203)
+    L_rev    train_mse_after20  -0.638 % (-0.662 to -0.577)
+    L_norev  train_mse          +2.558 % (+2.450 to +2.659)
+    L_norev  test_mse           +1.774 % (+1.606 to +2.043)
+    L_norev  train_mse_after20  +2.048 % (+1.904 to +2.115)
+    H_rev    train_mse          -0.659 % (-0.692 to -0.609)
+    H_rev    test_mse           -0.495 % (-0.811 to -0.218)
+    H_rev    train_mse_after20  -0.786 % (-0.831 to -0.736)
+    H_norev  train_mse          -0.655 % (-0.682 to -0.605)
+    H_norev  test_mse           -0.468 % (-0.783 to -0.315)
+    H_norev  train_mse_after20  -0.788 % (-0.809 to -0.757)
+
+1   H without revival at most a fifth of L's starved fraction (medians): H 0.00 %, L 26.37 % -> HOLDS
+Kill  H without revival at least half of L's: not killed
+2   H with revival fires at most a third of L's revivals (medians): H 2, L 1620 -> HOLDS
+3   cost of removing revival (train MSE, per seed, median): H +0.001 % (-0.012 to +0.024), L +2.919 % (+2.783 to +3.029); at most a third of L's -> HOLDS
+    (no prediction) train_mse: H_rev against L_rev -0.305 % (-0.419 to -0.245); H_norev against L_rev -0.304 % (-0.395 to -0.252)
+    (no prediction) test_mse: H_rev against L_rev +0.010 % (-0.396 to +0.095); H_norev against L_rev -0.010 % (-0.301 to +0.058)
+
+Time course: median starved, % of k, at each checkpoint (u = update; closing = closing means)
+  L_rev    0:0.40  1:20.86  2:22.94  3:23.66  4:23.91  6:2.00  8:2.36  12:0.43  16:0.10  24:0.13  32:0.00  48:0.00  closing:0.00
+  L_norev  0:0.40  1:20.86  2:22.94  3:23.66  4:23.91  6:24.45  8:25.28  12:26.46  16:27.31  24:28.38  32:27.51  48:26.45  closing:26.37
+  H_rev    0:0.40  1:20.86  2:3.65  3:0.32  4:0.06  6:0.00  8:0.00  12:0.00  16:0.00  24:0.00  32:0.00  48:0.00  closing:0.00
+  H_norev  0:0.40  1:20.86  2:3.65  3:0.32  4:0.06  6:0.00  8:0.00  12:0.00  16:0.00  24:0.00  32:0.00  48:0.00  closing:0.00
+
+Revivals of L_rev per check (median over the seeds where the check revived any): 5:1129  10:257  15:118  20:48  25:41  30:15  35:4  40:2  45:1
+  share of revived clusters that received at most one row in the first batch: median 0.712 (all clusters: 0.288)
+Revivals of H_rev per check (median over the seeds where the check revived any): 5:1  10:2  15:1
+  share of revived clusters that received at most one row in the first batch: median 0.500 (all clusters: 0.288)
+
+Kish effective size m at the end, L_rev: median over the seeds of the median over clusters 93.7, of the 10 % quantile 47.6
+Kish effective size m at the end, L_norev: median over the seeds of the median over clusters 98.4, of the 10 % quantile 1.5
+Kish effective size m at the end, H_rev: median over the seeds of the median over clusters 90.8, of the 10 % quantile 57.7
+Kish effective size m at the end, H_norev: median over the seeds of the median over clusters 90.7, of the 10 % quantile 57.7

@@ -1,0 +1,45 @@
+(A) 636 (minimum, alpha, B) cells from 106 spurious minima; 12 runs each
+    persistence / birth: min 7.30e-10, median 2.38e-06, max 2.51e-01
+    E_th / birth: min 6.84e-04, max 1.14e-01
+
+    r = persistence / E_th      cells   mean escape fraction   (left basin, any direction)
+    [    0,  0.25)             576        0.847                0.897
+    [ 0.25,   0.5)               5        0.250                0.583
+    [  0.5,     1)               8        0.542                0.646
+    [    1,     2)               4        0.312                0.688
+    [    2,     4)              12        0.000                0.389
+    [    4,     8)               7        0.000                0.488
+    [    8,    16)               7        0.000                0.190
+    [   16,    32)               7        0.000                0.190
+    [   32, 1000000000.0)              10        0.000                0.000
+
+    AUC for predicting 'escapes in >= half of the runs' (higher = better predictor):
+      persistence / E_th          : 0.761
+      persistence alone           : 0.766
+      persistence / loss          : 0.781
+      1/E_th alone (temperature)  : 0.569
+      excess loss of the minimum (W - W0)/W0, sign flipped: 0.595
+    per (alpha, B): threshold r at which escape fraction crosses 0.5 (logistic fit in log r)
+      all cells: r50 = 0.16, slope 0.25
+      alpha=0.1  B=30   theta=E_th/loss median 0.0048  cells 106  mean escape 0.754  r50 = 0.06
+      alpha=0.1  B=120  theta=E_th/loss median 0.0010  cells 106  mean escape 0.795  r50 = 0.09
+      alpha=0.3  B=30   theta=E_th/loss median 0.0162  cells 106  mean escape 0.750  r50 = 0.05
+      alpha=0.3  B=120  theta=E_th/loss median 0.0034  cells 106  mean escape 0.778  r50 = 0.15
+      alpha=0.9  B=30   theta=E_th/loss median 0.0751  cells 106  mean escape 0.842  r50 = 453.12
+      alpha=0.9  B=120  theta=E_th/loss median 0.0158  cells 106  mean escape 0.749  r50 = 0.04
+
+(B) 1800 random initialisations over 30 datasets (k=3, n=600, B=64)
+    Lloyd to convergence                                       stuck (>1% above the exact optimum):  12.8%   mean excess 6.34%
+    e-means-like, 5 epochs, after finalisation                 stuck (>1% above the exact optimum):  11.1%   mean excess 5.14%
+       ... basin reached (Lloyd afterwards)                    stuck (>1% above the exact optimum):  10.6%   mean excess 4.97%
+    e-means-like, 25 epochs, after finalisation                stuck (>1% above the exact optimum):   9.3%   mean excess 4.43%
+       ... basin reached                                       stuck (>1% above the exact optimum):   9.3%   mean excess 4.43%
+    e-means-like, 25 epochs, + revival: basin                  stuck (>1% above the exact optimum):   7.4%   mean excess 4.01%
+    control: same schedule, full batch (no noise): basin       stuck (>1% above the exact optimum):  12.8%   mean excess 6.34%
+    control: mini-batch, constant step 0.05: basin             stuck (>1% above the exact optimum):  12.4%   mean excess 6.22%
+    datasets where Lloyd is stuck at least once: 12 of 30
+    stuck endpoints of lloyd                 : n= 231  persistence/optimum: median 0.0001, 10th pct 0.0000, share with persistence < 2% of optimum: 0.76
+    stuck endpoints of emeans_T5_basin       : n= 190  persistence/optimum: median 0.0136, 10th pct 0.0000, share with persistence < 2% of optimum: 0.69
+    stuck endpoints of emeans_T25_basin      : n= 167  persistence/optimum: median 0.0136, 10th pct 0.0000, share with persistence < 2% of optimum: 0.56
+    stuck endpoints of cold_T25_basin        : n= 224  persistence/optimum: median 0.0136, 10th pct 0.0000, share with persistence < 2% of optimum: 0.68
+    stuck endpoints of fullbatch_T25_basin   : n= 231  persistence/optimum: median 0.0001, 10th pct 0.0000, share with persistence < 2% of optimum: 0.76

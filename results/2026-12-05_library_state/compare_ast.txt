@@ -1,0 +1,88 @@
+== contrib/e_means/base.py: module constants identical: True (12); functions of b14b3d69: 38, identical 35, changed 3, absent 0; new at v1.16.1: 14
+    _resolve_unused_threshold                identical default threshold
+    _scheduled_alpha                         identical schedule
+    _EmeansBase._resolve_removal_revival     identical default revival
+    _EmeansBase.update                       CHANGED   update
+    _EmeansBase._finish_step                 CHANGED   step: check every five updates
+  changed, not printed: _EmeansBase.end_epoch
+  absent: none
+  --- diff of _EmeansBase.update
+    @@ -21,2 +21,2 @@
+    -            self._apply_statistics(
+    -                ids, sums, counts, objective, alpha, 1.0 - alpha, alpha == 1
+    +            self._commit_batch(
+    +                ids, sums, counts, objective, alpha, 1.0 - alpha, alpha == 1,
+  --- diff of _EmeansBase._finish_step
+    @@ -2 +2 @@
+    -        if (self._step + 1) % _CHECK_UNUSED_EVERY == 0:
+    +        if not self._revival_before_update and (self._step + 1) % _CHECK_UNUSED_EVERY == 0:
+== contrib/e_means/e_means_torch.py: module constants identical: True (2); functions of b14b3d69: 66, identical 56, changed 10, absent 0; new at v1.16.1: 23
+    Emeans._finish_step                      identical step
+    Emeans._initial_centroid_values          identical start: values and counts
+    Emeans._choose_splits                    identical revival: donors
+    Emeans._removal_pairs                    identical revival: pairs, net-gain condition
+    Emeans._removal_check                    identical revival: the check
+    Emeans._removal_candidates_device        identical revival: candidates
+    Emeans._apply_splits                     identical revival: the split
+    Emeans._handover_finish                  identical closing hand-over
+    Emeans._accumulate                       identical batch statistics
+    Emeans._accumulate_core                  CHANGED   batch statistics
+    Emeans._assign                           identical assignment
+  changed, not printed: Emeans.__init__, Emeans._removal_check_graph, Emeans.begin, Emeans._start_epoch, Emeans.finalize, Emeans._capture_operations_match, Emeans._capture_step, Emeans._train_rows, Emeans.assign
+  absent: none
+  --- diff of Emeans._accumulate_core
+    @@ -13 +13 @@
+    -                if n > 0 and self._logical_batch_size() > _FLOAT32_COUNT_LIMIT
+    +                if n > 0 and _wide_statistics(self._logical_batch_size())
+== contrib/e_means/torch_backend.py: module constants identical: True (0); functions of b14b3d69: 51, identical 42, changed 9, absent 0; new at v1.16.1: 7
+    _half_mean_offsets                       identical split placement
+    _separate_splits                         identical split placement
+    TorchBackend.assign                      identical assignment
+    TorchBackend.accumulate                  identical batch sums
+    TorchBackend.update                      CHANGED   EMA update
+    TorchBackend.split                       identical split
+    TritonBackend.assign                     identical assignment
+    TritonBackend.accumulate                 identical batch sums
+    TritonBackend.accumulate_removal         identical removal cost
+    TritonBackend.update                     CHANGED   EMA update
+    TritonBackend.split                      identical split
+  changed, not printed: TorchBackend.__init__, TorchBackend.fork_query, TorchBackend.capture_state, CuteBackend.__init__, CuteBackend.finish_query, CuteBackend.capture_state, CuteBackend.capture_bindings
+  absent: none
+  --- diff of TorchBackend.update
+    @@ -10,0 +11,2 @@
+    +        *,
+    +        wide=False,
+    @@ -13 +15,2 @@
+    -        sums, counts = sums.float(), counts.float()
+    +        raw_counts = counts
+    +        counts = counts.float()
+    @@ -15,6 +18,7 @@
+    -        # Fixed-shape masks avoid dynamic row selection/host reads. Inactive
+    -        # lanes divide zero by one; only touched lanes divide by statistics.
+    -        safe_counts = torch.where(touched, counts, 1)
+    -        mean = sums.clone()
+    -        mean.masked_fill_(~touched[:, None], 0)
+    -        mean /= safe_counts[:, None]
+    +        # Fixed-shape masks avoid dynamic row selection/host reads.
+    +        if wide:
+    +            mean = (sums.double() / torch.where(touched, raw_counts, 1).double()[:, None]).float()
+    +        else:
+    +            mean = sums.float().clone()
+    +            mean.masked_fill_(~touched[:, None], 0)
+    +            mean /= torch.where(touched, counts, 1)[:, None]
+    @@ -27,0 +32,5 @@
+    +        if wide:
+    +            step = torch.as_tensor(alpha, dtype=torch.float32, device=counts.device).double() * raw_counts.double()
+    +            exact_mass = retained.double() + step
+    +            weight = (step / torch.where(touched, exact_mass, 1)).float()
+    +            mass = exact_mass.float()
+  --- diff of TritonBackend.update
+    @@ -2 +2 @@
+    -        self, centroids, usage, ids, sums, counts, alpha, decay, replace_usage
+    +        self, centroids, usage, ids, sums, counts, alpha, decay, replace_usage, *, wide=False
+    @@ -8 +8 @@
+    -                sums, counts, centroids, usage, alpha, decay, replace_usage
+    +                sums, counts, centroids, usage, alpha, decay, replace_usage, wide=wide
+    @@ -12 +12 @@
+    -            centroids, usage, ids, sums, counts, alpha, decay, replace_usage
+    +            centroids, usage, ids, sums, counts, alpha, decay, replace_usage, wide=wide

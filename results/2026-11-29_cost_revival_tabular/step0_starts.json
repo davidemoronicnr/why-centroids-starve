@@ -1,0 +1,26 @@
+{
+ "shuttle": {
+  "k": 256,
+  "diff_train_pct": -9.963074809604677e-09,
+  "diff_test_pct": 4.5494719103089665e-10,
+  "starved": 18,
+  "stored_starved": 18,
+  "passed": true
+ },
+ "kddcup99": {
+  "k": 256,
+  "diff_train_pct": -2.238664809084412e-09,
+  "diff_test_pct": -7.637805943261355e-08,
+  "starved": 44,
+  "stored_starved": 44,
+  "passed": true
+ },
+ "covertype": {
+  "k": 256,
+  "diff_train_pct": 7.881695296418911e-10,
+  "diff_test_pct": -2.3443413876833574e-08,
+  "starved": 11,
+  "stored_starved": 11,
+  "passed": true
+ }
+}

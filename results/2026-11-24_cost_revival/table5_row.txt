@@ -1,0 +1,7 @@
+Ratios of medians (seeds 1-5) to Faiss k-means (faiss25 of results/2026-11-22_baselines_cpu), in %
+method                             revivals   train test 5,000 aux 100,000
+e-means (CPU, release; baselines)      6867   -0.39      -0.49       -0.39
+PISCES (CPU; baselines)               14444   -0.70      -0.72       -0.67
+R_mass (GPU, release train())          6930   -0.38      -0.48       -0.36
+C_mass (GPU, pinned, mass 0.1)         7012   -0.47      -0.50       -0.39
+C_cost (GPU, pinned, default)          8558   -0.86      -0.71       -0.68

@@ -1,0 +1,45 @@
+{
+ "script": "at_scale/sh_hartigan.py",
+ "profile": "reduced",
+ "n": 250000,
+ "k": 4096,
+ "T": 3,
+ "seeds": [
+  99
+ ],
+ "variants": [
+  "L_norev",
+  "H_norev"
+ ],
+ "library_choices": {
+  "B": 16384,
+  "alpha0": 0.3665460416967571,
+  "tail": "keep",
+  "init_mass": 1.52587890625e-05,
+  "delta": 0.0001,
+  "reset_last": false,
+  "draws": "faiss",
+  "tau": 0.1,
+  "revive_every": 5
+ },
+ "started": "2026-11-22T00:30:32",
+ "host": "laptop",
+ "threads": 2,
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "faiss": "1.16.0",
+  "faiss_install": "PyPI wheel faiss-cpu, not built from source"
+ },
+ "git_commit": "512a622",
+ "git_dirty": true,
+ "data": {
+  "file": "data/deep1b/base.1B.fbin",
+  "fingerprints_match": {
+   "val": true,
+   "test": true,
+   "train_rows": true
+  },
+  "n_test": 5000
+ }
+}

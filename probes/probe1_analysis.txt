@@ -1,0 +1,54 @@
+
+trial 0: k=2 n=40 vertices=41 edges=40 exact 0.00s grid(G=500, h=0.033) 0.6s
+  exact bars (birth, death) with persistence > 1% of the global minimum:
+     4.54665  inf
+  grid bars:
+     4.54685  inf
+  same number of bars; max |difference| = 1.95e-04 (0.00% of the global minimum)
+
+trial 1: k=2 n=40 vertices=41 edges=40 exact 0.00s grid(G=500, h=0.039) 0.5s
+  exact bars (birth, death) with persistence > 1% of the global minimum:
+     6.49231  inf
+  grid bars:
+     6.49255  inf
+  same number of bars; max |difference| = 2.40e-04 (0.00% of the global minimum)
+
+trial 2: k=2 n=40 vertices=41 edges=40 exact 0.00s grid(G=500, h=0.032) 0.5s
+  exact bars (birth, death) with persistence > 1% of the global minimum:
+     3.70675  inf
+  grid bars:
+     3.70679  inf
+  same number of bars; max |difference| = 3.92e-05 (0.00% of the global minimum)
+
+trial 3: k=3 n=30 vertices=496 edges=930 exact 0.01s grid(G=110, h=0.148) 1.2s
+  exact bars (birth, death) with persistence > 1% of the global minimum:
+     1.11363  inf
+     3.01395  3.12224
+     3.07105  3.09716
+  grid bars:
+     1.11715  inf
+     3.01554  3.12060
+     3.07417  3.09769
+  same number of bars; max |difference| = 3.52e-03 (0.32% of the global minimum)
+
+trial 4: k=3 n=30 vertices=496 edges=930 exact 0.01s grid(G=110, h=0.159) 1.4s
+  exact bars (birth, death) with persistence > 1% of the global minimum:
+     2.07023  inf
+     2.30405  2.92162
+  grid bars:
+     2.07105  inf
+     2.30528  2.92070
+  same number of bars; max |difference| = 1.23e-03 (0.06% of the global minimum)
+
+trial 5: k=3 n=30 vertices=496 edges=930 exact 0.01s grid(G=110, h=0.188) 1.4s
+  exact bars (birth, death) with persistence > 1% of the global minimum:
+     2.04386  inf
+     3.33349  4.03011
+     3.39512  3.47838
+  grid bars:
+     2.04837  inf
+     3.33500  4.02922
+     3.39645  3.47833
+  same number of bars; max |difference| = 4.51e-03 (0.22% of the global minimum)
+
+worst relative discrepancy over trials: 0.32%

@@ -1,0 +1,35 @@
+Block 2, option A: cost-based revival at 1,000,000 x 16,384, T = 3; seeds [1, 2, 3, 4, 5]; NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB
+run 2026-11-24T18:34:41 on laptop; code at git b78793d (dirty: False); pinned Faiss 6074b69e; release faiss 1.16.0; fingerprints {'val': True, 'test': True, 'train_rows': True}
+
+Medians over the seeds (range). starved = clusters below 5 % of the mean size
+arm       tau  revivals          starved  train MSE     paper       aux  fit s  backend, closing
+C_cost   None      8558      0 (0-0)   0.358984  0.386692  0.382925    1.2  triton, second_nearest
+C_mass    0.1      7012      0 (0-2)   0.360387  0.387523  0.384042    1.0  triton, None
+C_none    0.0         0   4727 (4609-4764)   0.371557  0.396657  0.392810    1.0  triton, None
+R_mass    0.1      6930      1 (0-1)   0.360728  0.387620  0.384168    1.0  triton, None
+R_none    0.0         0   4727 (4609-4764)   0.371557  0.396657  0.392810    1.0  triton, None
+
+Per-seed differences (train, paper, aux in %; starved in clusters): median (range)
+  C_none  vs R_none    train +0.000 (-0.000 to +0.000); paper +0.000 (+0.000 to +0.000); aux +0.000 (+0.000 to +0.000); starved +0.000 (+0.000 to +0.000)
+  C_mass  vs R_mass    train -0.091 (-0.123 to -0.073); paper +0.035 (-0.235 to +0.154); aux -0.030 (-0.059 to -0.015); starved -1.000 (-1.000 to +2.000)
+  C_cost  vs C_mass    train -0.384 (-0.401 to -0.379); paper -0.314 (-0.440 to -0.158); aux -0.303 (-0.359 to -0.262); starved +0.000 (-2.000 to +0.000)
+  C_cost  vs R_mass    train -0.491 (-0.503 to -0.452); paper -0.182 (-0.673 to -0.123); aux -0.324 (-0.388 to -0.297); starved -1.000 (-1.000 to +0.000)
+  C_none  vs L_norev   train +0.002 (-0.011 to +0.053); paper +0.013 (-0.107 to +0.149); starved -8.000 (-21.000 to +41.000)
+  R_none  vs L_norev   train +0.002 (-0.011 to +0.053); paper +0.013 (-0.107 to +0.149); starved -8.000 (-21.000 to +41.000)
+  R_mass  vs L_rev_lib train +0.017 (+0.003 to +0.018); paper -0.067 (-0.173 to +0.093); aux +0.038 (-0.013 to +0.074); starved +0.000 (-4.000 to +1.000)
+  C_cost  vs lloyd25   train -0.860 (-0.875 to -0.824); paper -0.752 (-1.080 to -0.613); aux -0.671 (-0.755 to -0.663); starved -72.000 (-85.000 to -63.000)
+  C_cost  vs H_norev   train -0.149 (-0.163 to -0.121); paper -0.231 (-0.372 to -0.038); aux -0.202 (-0.264 to -0.140); starved +0.000 (+0.000 to +0.000)
+  C_cost  vs pisces    train -0.152 (-0.175 to -0.140); paper +0.008 (-0.099 to +0.050); aux -0.017 (-0.047 to -0.005); starved +0.000 (+0.000 to +0.000)
+  C_mass  vs lloyd25   train -0.475 (-0.482 to -0.447); paper -0.456 (-0.643 to -0.318); aux -0.402 (-0.423 to -0.363); starved -70.000 (-85.000 to -63.000)
+  R_mass  vs lloyd25   train -0.374 (-0.385 to -0.359); paper -0.491 (-0.604 to -0.409); aux -0.367 (-0.402 to -0.344); starved -72.000 (-84.000 to -62.000)
+
+G1  C_none vs R_none per seed: |train| <= 0.11 % and |starved| <= 210: max |train| 0.0000 %, max |starved| 0 -> HOLDS
+G2  C_none vs stored L_norev per seed: max |train| 0.0525 %, max |starved| 41 -> HOLDS
+    R_none vs stored L_norev: train +0.002 (-0.011 to +0.053); reading: C_cost is READ
+K1  C_none starved 28.85 % within 28.7 +- 2 -> HOLDS
+K2  C_cost revivals 8558 > 3000 and starved 0.000 % < 0.5 -> HOLDS
+K3  C_cost vs lloyd25: train -0.860 % in [-0.9, -0.4], aux -0.671 % in [-0.8, -0.4] -> HOLDS
+K4  C_cost vs H_norev: train -0.149 % within +-0.2, aux -0.202 % in [-0.3, 0] -> HOLDS
+Decision: Stands  (K1 HOLDS, K2 HOLDS; rewrite clause False; weakened clause False)
+K5  C_mass below R_mass in train in every seed: 5 of 5 (-0.091 (-0.123 to -0.073) %) -> HOLDS
+K6  |C_none / R_none - 1| in train <= 1e-6 in every seed: max 1.11e-16 -> HOLDS

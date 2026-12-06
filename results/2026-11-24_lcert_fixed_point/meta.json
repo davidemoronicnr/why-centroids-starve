@@ -1,0 +1,24 @@
+{
+ "script": "at_scale/landscape_certificate_fixed_point.py",
+ "started": "2026-11-24T05:18:47",
+ "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+ "git_commit": "19dcb5d",
+ "git_dirty": true,
+ "codebooks": "./centroids/2026-11-23_landscape_certificate",
+ "arms": [
+  "L_norev",
+  "lloyd25",
+  "L_rev",
+  "H_norev",
+  "Hartigan25",
+  "pisces",
+  "hmeans"
+ ],
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ]
+}

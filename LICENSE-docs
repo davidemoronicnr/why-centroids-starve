@@ -1,0 +1,9 @@
+The documents (*.md, *.txt, *.png) and the stored outputs (results/, probes/*_results*.json,
+replication/) of this repository are licensed under the Creative Commons Attribution 4.0
+International licence (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+Copyright (c) 2026 the authors of "Why centroids starve". Attribution: cite the preprint
+(CITATION.cff).
+
+The data sets used by the scripts are not part of this repository and are not covered by
+this licence: their terms are those of their providers (README.md, "Data").

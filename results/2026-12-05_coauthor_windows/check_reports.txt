@@ -1,0 +1,57 @@
+folders: ['pc-mari_2026-12-05T140259Z', 'pc-mari_2026-12-05T140311Z', 'pc-mari_2026-12-05T201000Z']
+pc-mari_2026-12-05T140259Z: files ['report.json', 'report.txt']
+  Windows 11, AMD64, Intel64 Family 6 Model 140 Stepping 1, GenuineIntel, 8 CPUs, Python 3.13.0, gpu None, packages {'numpy': '2.5.5', 'scipy': '1.18.1', 'torch': None, 'faiss': None, 'triton': None, 'pytest': '9.2.0'}
+  tiers ['0']: ['PASS']
+  [yes] label pc-mari, Windows 11, one tier, PASS
+pc-mari_2026-12-05T140311Z: files ['report.json', 'report.txt', 'tier1_test_theory_output.txt']
+  Windows 11, AMD64, Intel64 Family 6 Model 140 Stepping 1, GenuineIntel, 8 CPUs, Python 3.13.0, gpu None, packages {'numpy': '2.5.5', 'scipy': '1.18.1', 'torch': None, 'faiss': None, 'triton': None, 'pytest': '9.2.0'}
+  tiers ['1']: ['PASS']
+  [yes] label pc-mari, Windows 11, one tier, PASS
+pc-mari_2026-12-05T201000Z: files ['report.json', 'report.txt']
+  Windows 11, AMD64, Intel64 Family 6 Model 140 Stepping 1, GenuineIntel, 8 CPUs, Python 3.13.0, gpu None, packages {'numpy': '2.5.5', 'scipy': '1.18.1', 'torch': None, 'faiss': None, 'triton': None, 'pytest': '9.2.0'}
+  tiers ['2']: ['PASS']
+  [yes] label pc-mari, Windows 11, one tier, PASS
+  [yes] tiers present: ['0', '1', '2']
+
+2. tier 0
+  pc-mari_2026-12-05T140259Z: snapshot {'snapshot_of': 'main_b1e3f9de.tex', 'snapshot_sha256': 'b1e3f9deafa932c039cdcc6fd1ba96237e262126e76316c2315732a4c5e13bda'}; the kit's: main_b1e3f9de.tex b1e3f9deafa932c039cdcc6fd1ba96237e262126e76316c2315732a4c5e13bda
+  [yes] the snapshot is the kit's (b1e3f9de)
+  cells 297, MATCH 297, mismatches 0; abstract 11 of 12; derived identical: [True, True]
+  [NO ] 297 of 297 cells, abstract 12 of 12, derived outputs identical
+
+3. tier 1
+  [yes] 17 tests, the same names in the same order as the laptop's of 5 Dec
+  SKIPPED: test_kish.test_kish_recursion_matches_explicit_weights: needs the Python package 'torch' (No module named 'torch')
+  SKIPPED: test_kish.test_kish_weight_formula: needs the Python package 'torch' (No module named 'torch')
+  SKIPPED: test_two_implementations.test_two_implementations: needs the Python package 'torch' (No module named 'torch')
+  [yes] the others PASS; 3 skipped, each for torch
+  probe residuals (kind, stored, new): [('F(saddle)', '4.3e-11', '4.3e-11'), ('F(saddle)', '1.7e-09', '1.7e-09'), ('Lloyd(minimum)', '1.3e-15', '1.3e-15'), ('F(saddle)', '6.2e-10', '6.2e-10'), ('Lloyd(minimum)', '6.0e-16', '6.0e-16')]; differences []
+  [yes] the five residuals equal the stored ones
+
+4. tier 2
+  pc-mari_2026-12-05T201000Z: reduced (250,000 rows, k = 4,096): the paper's setting takes about 45 minutes per Lloyd 25 on 4 cores
+  {'lloyd25': {'train_mse': 0.40473483269948834, 'starved': 10}, 'L_norev': {'train_mse': 0.41553098689387796, 'starved': 1126}, 'H_norev': {'train_mse': 0.402074692833576, 'starved': 0}}
+  [NO ] equal to jetson-agx-orin_2026-12-03T054332Z
+  [NO ] equal to jetson-agx-orin_2026-12-03T095821Z
+  [NO ] equal to jetson-agx-orin_2026-12-03T124911Z
+  [yes] equal to laptop-clean_2026-11-29T1043Z
+  [yes] equal to laptop-clean_2026-11-29T160107Z
+  [yes] equal to laptop-clean_2026-11-29T205915Z
+  [yes] equal to laptop-clean_2026-12-03T094807Z
+  [yes] equal to laptop-clean_2026-12-03T125257Z
+  [yes] equal to laptop-clean_2026-12-05T100534Z
+  [yes] equal to nvidia-a100_2026-12-03T102006Z
+  [yes] equal to nvidia-a100_2026-12-03T125152Z
+  [yes] equal to pc-yourname_2026-12-02T210154Z
+  [yes] compared with 12 other tier 2 runs
+
+5. private strings
+  [yes] pc-mari_2026-12-05T140259Z/report.json: none
+  [yes] pc-mari_2026-12-05T140259Z/report.txt: none
+  [yes] pc-mari_2026-12-05T140311Z/report.json: none
+  [yes] pc-mari_2026-12-05T140311Z/report.txt: none
+  [yes] pc-mari_2026-12-05T140311Z/tier1_test_theory_output.txt: none
+  [yes] pc-mari_2026-12-05T201000Z/report.json: none
+  [yes] pc-mari_2026-12-05T201000Z/report.txt: none
+
+all checks: NO

@@ -1,0 +1,5 @@
+The law's recipe (faiss 1.16.0, faiss.contrib.e_means.base._resolve_recipe(n, k, T=3, 'throughput')), computed on the laptop's CPU, 22 Nov 2026
+n    250,000 k   4,096 n/k  61.04: B    16,384 (B/k 4.000), alpha0 0.366546, window per centroid (2 - alpha0) B / (alpha0 k) 17.83, updates per epoch 16
+n  1,000,000 k  16,384 n/k  61.04: B    65,536 (B/k 4.000), alpha0 0.360899, window per centroid (2 - alpha0) B / (alpha0 k) 18.17, updates per epoch 16
+n  3,997,696 k  65,536 n/k  61.00: B   262,144 (B/k 4.000), alpha0 0.355431, window per centroid (2 - alpha0) B / (alpha0 k) 18.51, updates per epoch 16
+n 15,990,784 k 262,144 n/k  61.00: B 1,048,576 (B/k 4.000), alpha0 0.349955, window per centroid (2 - alpha0) B / (alpha0 k) 18.86, updates per epoch 16

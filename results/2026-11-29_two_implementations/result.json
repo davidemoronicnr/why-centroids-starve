@@ -1,0 +1,22 @@
+{
+ "gpu_driver": {
+  "train_mse": 0.40185711920114764,
+  "starved": 0,
+  "finite": true
+ },
+ "emeans_np": {
+  "train_mse": 0.4018226069987092,
+  "starved": 0,
+  "finite": true
+ },
+ "diff_train_pct": -0.008588177436563704,
+ "diff_starved": 0,
+ "setting": {
+  "n": 250000,
+  "k": 4096,
+  "T": 3,
+  "seed": 99,
+  "B": 16384,
+  "alpha0": 0.3665460416967571
+ }
+}

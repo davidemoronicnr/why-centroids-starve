@@ -1,0 +1,4 @@
+(1) tr(Sigma^2): formula 15.6655313467, brute force 15.6655313467;  (tr Sigma)^2: formula 47.4842388120, brute force 47.4842388120; estimates()['ustat'] = t1/t2: True
+(2) translation invariant: True
+(3) Monte Carlo means: tr(Sigma^2) 31.2676 (true 31.2600); (tr Sigma)^2 92.1537 (true 92.1600)
+(4) participation ratios of the spectra: [2.0, 4.0, 8.0, 16.0, 32.0, 64.0] for targets [2, 4, 8, 16, 32, 64]

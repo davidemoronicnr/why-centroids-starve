@@ -1,0 +1,4 @@
+5c5
+< 2. k=2 in the plane: same number of macroscopic bars as the brute-force grid in 3/3 trials; largest difference 0.5% of the optimum; max |F(saddle)-death|/death = 1.8e-09; max |Lloyd(minimum)-birth|/birth = 1.1e-15
+---
+> 2. k=2 in the plane: same number of macroscopic bars as the brute-force grid in 3/3 trials; largest difference 0.5% of the optimum; max |F(saddle)-death|/death = 1.7e-09; max |Lloyd(minimum)-birth|/birth = 1.3e-15

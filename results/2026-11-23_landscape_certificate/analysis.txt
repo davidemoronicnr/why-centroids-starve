@@ -1,0 +1,200 @@
+Landscape certificate: DEEP*, n = 1,000,000, k = 16,384; NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4.00 GiB; run 2026-11-23T16:31:23 on laptop; code at git 909b86b; profile paper
+thetas [1e-07, 1e-06, 1e-05, 0.0001, 0.001] (times F0), at most 5 rounds each; TOL 1e-09 F0; every assertion (L1-L4, b_seq <= b, incremental = exact loss) passed in every round recorded here (a failed assertion stops the run)
+codebooks recorded: 70
+
+Numerical resolution (lloyd25 seed 1 lloyd20):
+  exact2 repeated: identical = True; rows re-ranked by float64 4, rows with a float32 gap (2nd to 4th candidate) below 1e-4: 10
+  full float64 assignment against exact2: rows with another nearest 0, another second nearest 0; dF / F 0.00e+00; max |d delta_j| / F 1.87e-20
+  float32 nearest centroid + mse64 against exact2: rows differing 0, dF / F -3.07e-16
+  one Lloyd step repeated on the GPU: max |dc| 5.96e-08, dF / F 9.02e-14
+  median one-row deletion term (second - nearest) / n / F: 1.36e-07
+
+=== version lloyd20 (primary): medians over the seeds (range)
+fingerprints: train MSE of the loaded codebook against the stored one, max |rel| 1.7e-15; +20 against the stored +20, max |rel| 2.5e-06
+arm         seeds        F0  P_ub / F0                      Q1 deleted size      size quantile             
+L_norev         5 0.369559  9.26e-08 (6.48e-08 to 2.23e-07) 1 (1 to 1)           0.0000 (0.0000 to 0.0000) 
+lloyd25         5 0.361903  6.17e-07 (4.9e-07 to 7.7e-07)  29 (18 to 45)        0.0999 (0.0324 to 0.3048) 
+L_rev           5 0.359430  4.67e-07 (2.97e-07 to 5.27e-07) 22 (11 to 28)        0.0274 (0.0018 to 0.0621) 
+H_norev         5 0.358787  8.02e-07 (6.82e-07 to 9.69e-07) 52 (49 to 58)        0.4258 (0.3669 to 0.5355) 
+Hartigan25      5 0.356027  7.43e-07 (7.33e-07 to 9.34e-07) 55 (37 to 86)        0.4688 (0.1030 to 0.8662) 
+pisces          5 0.358213  1.28e-06 (1.06e-06 to 1.7e-06) 77 (57 to 123)       0.7828 (0.5076 to 0.9705) 
+hmeans          5 0.358458  3.69e-06 (3.02e-06 to 4.6e-06) 23 (14 to 85)        0.0118 (0.0002 to 0.8472) 
+
+depth d / F0 after each threshold (cumulative chain)
+arm         1e-07                       1e-06                       1e-05                       1e-04                       1e-03                      
+L_norev     5.46e-05 (0 to 7e-05)       0.00206 (0.00195 to 0.00223) 0.0313 (0.0307 to 0.0318)   0.0316 (0.031 to 0.032)     0.0316 (0.031 to 0.032)    
+lloyd25     0 (0 to 0)                  0.000179 (9.74e-05 to 0.000252) 0.00582 (0.00551 to 0.00599) 0.00604 (0.00576 to 0.00631) 0.00604 (0.00576 to 0.00632)
+L_rev       0 (0 to 0)                  0.000276 (0.000195 to 0.000335) 0.00269 (0.00243 to 0.00271) 0.0028 (0.00253 to 0.00281) 0.0028 (0.00253 to 0.00281)
+H_norev     0 (0 to 0)                  4.6e-05 (2.27e-05 to 0.000116) 0.00153 (0.00144 to 0.00154) 0.00158 (0.00146 to 0.0016) 0.00158 (0.00146 to 0.0016)
+Hartigan25  0 (0 to 0)                  5.49e-05 (3.48e-05 to 0.000163) 0.000816 (0.000714 to 0.000911) 0.000859 (0.00078 to 0.000971) 0.000859 (0.00078 to 0.000971)
+pisces      0 (0 to 0)                  0 (0 to 0)                  0.000627 (0.000591 to 0.000706) 0.000642 (0.000607 to 0.000734) 0.000642 (0.000607 to 0.000734)
+hmeans      0 (0 to 0)                  0 (0 to 0)                  0.00109 (0.00103 to 0.00115) 0.00109 (0.00103 to 0.00115) 0.00109 (0.00103 to 0.00115)
+
+b_seq / F0 (moves one at a time) after each threshold
+arm         1e-07                       1e-06                       1e-05                       1e-04                       1e-03                      
+L_norev     8.35e-08 (0 to 9.31e-08)    9.26e-08 (6.48e-08 to 2.23e-07) 9.26e-08 (6.48e-08 to 2.23e-07) 9.26e-08 (6.48e-08 to 2.23e-07) 9.26e-08 (6.48e-08 to 2.23e-07)
+lloyd25     0 (0 to 0)                  6.17e-07 (4.9e-07 to 7.7e-07) 6.17e-07 (4.9e-07 to 7.7e-07) 6.17e-07 (4.9e-07 to 7.7e-07) 6.17e-07 (4.9e-07 to 7.7e-07)
+L_rev       0 (0 to 0)                  4.67e-07 (2.97e-07 to 5.27e-07) 7.67e-06 (2.97e-07 to 7.45e-05) 7.67e-06 (2.97e-07 to 7.45e-05) 7.67e-06 (2.97e-07 to 7.45e-05)
+H_norev     0 (0 to 0)                  8.02e-07 (6.82e-07 to 9.69e-07) 0.000107 (8.29e-05 to 0.000125) 0.000107 (8.29e-05 to 0.000125) 0.000107 (8.29e-05 to 0.000125)
+Hartigan25  0 (0 to 0)                  7.43e-07 (7.33e-07 to 9.34e-07) 7.43e-07 (7.33e-07 to 9.34e-07) 7.43e-07 (7.33e-07 to 9.34e-07) 7.43e-07 (7.33e-07 to 9.34e-07)
+pisces      0 (0 to 0)                  0 (0 to 0)                  0.000121 (0.000106 to 0.000132) 0.000121 (0.000106 to 0.000132) 0.000121 (0.000106 to 0.000132)
+hmeans      0 (0 to 0)                  0 (0 to 0)                  0.000144 (0.000134 to 0.000157) 0.000144 (0.000134 to 0.000157) 0.000144 (0.000134 to 0.000157)
+
+b / F0 (the brief: sum of deletions per round) after each threshold
+arm         1e-07                       1e-06                       1e-05                       1e-04                       1e-03                      
+L_norev     8.35e-08 (0 to 1.89e-07)    8.97e-05 (6.22e-05 to 0.000145) 0.00637 (0.0063 to 0.00645) 0.00637 (0.0063 to 0.00645) 0.00637 (0.0063 to 0.00645)
+lloyd25     0 (0 to 0)                  4.18e-06 (2.32e-06 to 5.2e-06) 0.00264 (0.00245 to 0.00277) 0.00264 (0.00245 to 0.00277) 0.00264 (0.00245 to 0.00277)
+L_rev       0 (0 to 0)                  7.28e-06 (7.12e-06 to 8.57e-06) 0.00145 (0.00143 to 0.00148) 0.00145 (0.00143 to 0.00148) 0.00145 (0.00143 to 0.00148)
+H_norev     0 (0 to 0)                  9.69e-07 (7.61e-07 to 4.09e-06) 0.00108 (0.000991 to 0.00112) 0.00108 (0.000991 to 0.00112) 0.00108 (0.000991 to 0.00112)
+Hartigan25  0 (0 to 0)                  2.65e-06 (8.56e-07 to 4.94e-06) 0.000456 (0.000336 to 0.000527) 0.000456 (0.000336 to 0.000527) 0.000456 (0.000336 to 0.000527)
+pisces      0 (0 to 0)                  0 (0 to 0)                  0.000547 (0.000499 to 0.000578) 0.000547 (0.000499 to 0.000578) 0.000547 (0.000499 to 0.000578)
+hmeans      0 (0 to 0)                  0 (0 to 0)                  0.00106 (0.00105 to 0.00111) 0.00106 (0.00105 to 0.00111) 0.00106 (0.00105 to 0.00111)
+
+largest climb of one accepted round above its own start, (level_seq - F_start) / F0, and the same with the brief's level
+L_norev     sequential 0.000136 (0.000127 to 0.000155)   brief 0.00846 (0.00828 to 0.00853)
+lloyd25     sequential 0.000225 (0.000211 to 0.000236)   brief 0.00281 (0.0027 to 0.00289)
+L_rev       sequential 0.000275 (0.000269 to 0.000304)   brief 0.00175 (0.00163 to 0.00177)
+H_norev     sequential 0.000146 (0.00013 to 0.000204)   brief 0.00111 (0.00108 to 0.00116)
+Hartigan25  sequential 3.12e-05 (6.85e-06 to 3.9e-05)   brief 0.000499 (0.000459 to 0.000582)
+pisces      sequential 0.000121 (0.000106 to 0.000132)   brief 0.000547 (0.000499 to 0.000578)
+hmeans      sequential 0.000144 (0.000134 to 0.000157)   brief 0.00106 (0.00105 to 0.00111)
+
+at the largest threshold, over F0: b (the brief: sum of deletions per round), b_seq (moves one at a time), d, the control d_L (plain Lloyd, same iterations), d - d_L; accepted rounds, undone rounds, pairs moved, seconds per codebook
+L_norev     b 0.00637 (0.0063 to 0.00645)  b_seq 9.26e-08 (6.48e-08 to 2.23e-07)
+            d 0.0316 (0.031 to 0.032)  d_L 0.00016 (0.000121 to 0.000177)  d - d_L 0.0314 (0.0308 to 0.0319)
+            rounds 13 (11 to 14), undone 0 (0 to 0), pairs moved 5022 (4927 to 5079), seconds 584 (522 to 794)
+lloyd25     b 0.00264 (0.00245 to 0.00277)  b_seq 6.17e-07 (4.9e-07 to 7.7e-07)
+            d 0.00604 (0.00576 to 0.00632)  d_L 4.36e-05 (3.02e-05 to 5.82e-05)  d - d_L 0.00599 (0.00573 to 0.00627)
+            rounds 14 (11 to 16), undone 0 (0 to 0), pairs moved 951 (916 to 980), seconds 836 (664 to 1073)
+L_rev       b 0.00145 (0.00143 to 0.00148)  b_seq 7.67e-06 (2.97e-07 to 7.45e-05)
+            d 0.0028 (0.00253 to 0.00281)  d_L 3.23e-05 (2.31e-05 to 4.79e-05)  d - d_L 0.00276 (0.00251 to 0.00277)
+            rounds 13 (12 to 15), undone 0 (0 to 0), pairs moved 515 (473 to 529), seconds 879 (753 to 994)
+H_norev     b 0.00108 (0.000991 to 0.00112)  b_seq 0.000107 (8.29e-05 to 0.000125)
+            d 0.00158 (0.00146 to 0.0016)  d_L 1.53e-05 (5.79e-06 to 2.28e-05)  d - d_L 0.00156 (0.00145 to 0.00159)
+            rounds 10 (8 to 12), undone 0 (0 to 0), pairs moved 275 (268 to 286), seconds 467 (396 to 532)
+Hartigan25  b 0.000456 (0.000336 to 0.000527)  b_seq 7.43e-07 (7.33e-07 to 9.34e-07)
+            d 0.000859 (0.00078 to 0.000971)  d_L 0 (0 to 0)  d - d_L 0.000859 (0.00078 to 0.000971)
+            rounds 11 (9 to 13), undone 0 (0 to 0), pairs moved 161 (151 to 180), seconds 763 (661 to 879)
+pisces      b 0.000547 (0.000499 to 0.000578)  b_seq 0.000121 (0.000106 to 0.000132)
+            d 0.000642 (0.000607 to 0.000734)  d_L 8.74e-06 (8.34e-06 to 1.19e-05)  d - d_L 0.000634 (0.000598 to 0.000724)
+            rounds 8 (7 to 8), undone 0 (0 to 0), pairs moved 137 (133 to 150), seconds 601 (543 to 603)
+hmeans      b 0.00106 (0.00105 to 0.00111)  b_seq 0.000144 (0.000134 to 0.000157)
+            d 0.00109 (0.00103 to 0.00115)  d_L 6.53e-06 (5.69e-06 to 1.3e-05)  d - d_L 0.00109 (0.00102 to 0.00113)
+            rounds 4 (3 to 4), undone 0 (0 to 0), pairs moved 222 (211 to 228), seconds 388 (333 to 389)
+
+train and test MSE at the start and at the end of the chain (relative change, %)
+L_norev     train 0.369559 -> 0.357886 -3.158 (-3.198 to -3.099); paper 0.395342 -> 0.386245 -2.304 (-2.338 to -2.212); aux 0.391793 -> 0.382887 -2.300 (-2.318 to -2.239)
+lloyd25     train 0.361903 -> 0.359673 -0.604 (-0.632 to -0.576); paper 0.389364 -> 0.387567 -0.545 (-0.610 to -0.457); aux 0.385449 -> 0.383827 -0.451 (-0.460 to -0.418)
+L_rev       train 0.359430 -> 0.358424 -0.280 (-0.281 to -0.253); paper 0.387220 -> 0.386645 -0.167 (-0.241 to -0.127); aux 0.383708 -> 0.383092 -0.163 (-0.180 to -0.148)
+H_norev     train 0.358787 -> 0.358219 -0.158 (-0.160 to -0.146); paper 0.386979 -> 0.386473 -0.158 (-0.191 to -0.131); aux 0.383554 -> 0.383058 -0.121 (-0.137 to -0.110)
+Hartigan25  train 0.356027 -> 0.355708 -0.086 (-0.097 to -0.078); paper 0.386822 -> 0.386535 -0.109 (-0.172 to -0.065); aux 0.383073 -> 0.382812 -0.077 (-0.094 to -0.064)
+pisces      train 0.358213 -> 0.357983 -0.064 (-0.073 to -0.061); paper 0.386489 -> 0.386404 -0.022 (-0.049 to +0.000); aux 0.382689 -> 0.382594 -0.025 (-0.032 to -0.018)
+hmeans      train 0.358458 -> 0.358066 -0.109 (-0.115 to -0.103); paper 0.387627 -> 0.387298 -0.113 (-0.118 to -0.080); aux 0.383721 -> 0.383310 -0.109 (-0.111 to -0.096)
+
+outcomes (lloyd20)
+  T1  P_ub / F0 < 1e-5 for lloyd25 and L_norev in every seed: max 7.70e-07 (0 without a certified move) -> HOLDS
+  T2  median P_ub of H_norev 8.02e-07 against lloyd25's 6.17e-07: ratio 1.30 (>= 3?) -> FAILS
+  T2  median P_ub of Hartigan25 7.43e-07 against lloyd25's 6.17e-07: ratio 1.20 (>= 3?) -> FAILS
+  T3  medians of d at theta 0.001: L_norev 3.158e-02, lloyd25 6.038e-03, L_rev 2.800e-03, H_norev 1.582e-03, Hartigan25 8.593e-04, pisces 6.425e-04, hmeans 1.091e-03
+      order L_norev > lloyd25 > L_rev > H_norev > Hartigan25 -> HOLDS; pisces at or below H_norev: HOLDS
+  T4  L_norev d at theta 0.001: median 0.0316, min 0.0310 (median >= 0.015?) -> HOLDS
+  T5  L_norev d - d_L >= d / 2: median (d - d_L) / d 0.995 -> HOLDS
+  T7  Q1's deleted cluster among the 1 % smallest in every case: 8 of 35 -> FAILS; outside: [('lloyd25', 1, 0.04437255859375), ('lloyd25', 2, 0.3048095703125), ('lloyd25', 3, 0.03240966796875), ('lloyd25', 4, 0.09991455078125), ('lloyd25', 5, 0.1396484375), ('L_rev', 2, 0.0177001953125), ('L_rev', 3, 0.0419921875), ('L_rev', 4, 0.02740478515625), ('L_rev', 5, 0.06207275390625), ('H_norev', 1, 0.383056640625), ('H_norev', 2, 0.36688232421875), ('H_norev', 3, 0.4658203125), ('H_norev', 4, 0.5355224609375), ('H_norev', 5, 0.42584228515625), ('Hartigan25', 1, 0.53033447265625), ('Hartigan25', 2, 0.46881103515625), ('Hartigan25', 3, 0.4283447265625), ('Hartigan25', 4, 0.10296630859375), ('Hartigan25', 5, 0.8662109375), ('pisces', 1, 0.507568359375), ('pisces', 2, 0.72235107421875), ('pisces', 3, 0.78277587890625), ('pisces', 4, 0.83367919921875), ('pisces', 5, 0.97052001953125), ('hmeans', 1, 0.04779052734375), ('hmeans', 2, 0.01177978515625), ('hmeans', 3, 0.84716796875)]
+  Decision rule: pairs of lloyd25, L_rev, H_norev with non-overlapping ranges of d: L_rev/H_norev at 1e-06, lloyd25/L_rev at 1e-05, lloyd25/H_norev at 1e-05, L_rev/H_norev at 1e-05, lloyd25/L_rev at 0.0001, lloyd25/H_norev at 0.0001, L_rev/H_norev at 0.0001, lloyd25/L_rev at 0.001, lloyd25/H_norev at 0.001, L_rev/H_norev at 0.001
+      -> INFORMATIVE
+
+=== version raw (reported with the same criteria): medians over the seeds (range)
+fingerprints: train MSE of the loaded codebook against the stored one, max |rel| 1.7e-15
+arm         seeds        F0  P_ub / F0                      Q1 deleted size      size quantile             
+L_norev         5 0.371547  9.21e-08 (6.55e-08 to 2.18e-07) 1 (1 to 1)           0.0000 (0.0000 to 0.0000) 
+lloyd25         5 0.362094  6.17e-07 (4.89e-07 to 7.58e-07) 33 (18 to 46)        0.1400 (0.0328 to 0.3184) 
+L_rev           5 0.360660  2.14e-07 (1.28e-07 to 3.95e-07) 6 (3 to 19)          0.0001 (0.0000 to 0.0208) 
+H_norev         5 0.359513  7.76e-07 (7.12e-07 to 9.47e-07) 58 (49 to 67)        0.5347 (0.3619 to 0.6770) 
+Hartigan25      5 0.356028  7.35e-07 (2.82e-07 to 9.34e-07) 53 (18 to 58)        0.4283 (0.0016 to 0.5303) 
+pisces          5 0.359547  1.14e-06 (8.89e-07 to 1.65e-06) 76 (46 to 112)       0.7686 (0.3001 to 0.9500) 
+hmeans          5 0.358964  3.63e-06 (3.02e-06 to 4.56e-06) 24 (19 to 83)        0.0136 (0.0026 to 0.8328) 
+
+depth d / F0 after each threshold (cumulative chain)
+arm         1e-07                       1e-06                       1e-05                       1e-04                       1e-03                      
+L_norev     0.00247 (0 to 0.0037)       0.00724 (0.00633 to 0.0075) 0.0362 (0.036 to 0.037)     0.0365 (0.0363 to 0.0371)   0.0365 (0.0363 to 0.0371)  
+lloyd25     0 (0 to 0)                  0.000517 (0.000305 to 0.000649) 0.00638 (0.00598 to 0.00647) 0.00664 (0.00627 to 0.00682) 0.00664 (0.00629 to 0.00683)
+L_rev       0 (0 to 0)                  0.00342 (0.00321 to 0.00344) 0.00604 (0.00588 to 0.0061) 0.00616 (0.00601 to 0.00624) 0.00617 (0.00601 to 0.00624)
+H_norev     0 (0 to 0)                  0.0013 (0.00127 to 0.00201) 0.00348 (0.00334 to 0.00351) 0.00356 (0.00338 to 0.0036) 0.00356 (0.00338 to 0.0036)
+Hartigan25  0 (0 to 0)                  6.2e-05 (4.18e-05 to 0.000168) 0.000822 (0.000724 to 0.000915) 0.000865 (0.000792 to 0.000976) 0.000865 (0.000792 to 0.000976)
+pisces      0 (0 to 0)                  0 (0 to 0.00244)            0.00432 (0.00427 to 0.00435) 0.00438 (0.00435 to 0.0045) 0.00438 (0.00435 to 0.0045)
+hmeans      0 (0 to 0)                  0 (0 to 0)                  0.00244 (0.00241 to 0.00246) 0.00245 (0.00241 to 0.00246) 0.00245 (0.00241 to 0.00246)
+
+b_seq / F0 (moves one at a time) after each threshold
+arm         1e-07                       1e-06                       1e-05                       1e-04                       1e-03                      
+L_norev     8.42e-08 (0 to 9.41e-08)    9.21e-08 (6.55e-08 to 2.18e-07) 9.21e-08 (6.55e-08 to 2.18e-07) 9.21e-08 (6.55e-08 to 2.18e-07) 9.21e-08 (6.55e-08 to 2.18e-07)
+lloyd25     0 (0 to 0)                  6.17e-07 (4.89e-07 to 7.58e-07) 6.17e-07 (4.89e-07 to 7.58e-07) 6.17e-07 (4.89e-07 to 7.58e-07) 6.17e-07 (4.89e-07 to 7.58e-07)
+L_rev       0 (0 to 0)                  2.14e-07 (1.28e-07 to 3.95e-07) 2.14e-07 (1.28e-07 to 3.95e-07) 2.14e-07 (1.28e-07 to 3.95e-07) 2.14e-07 (1.28e-07 to 3.95e-07)
+H_norev     0 (0 to 0)                  7.76e-07 (7.12e-07 to 9.47e-07) 7.76e-07 (7.12e-07 to 9.47e-07) 7.76e-07 (7.12e-07 to 9.47e-07) 7.76e-07 (7.12e-07 to 9.47e-07)
+Hartigan25  0 (0 to 0)                  7.35e-07 (2.82e-07 to 9.34e-07) 7.35e-07 (2.82e-07 to 9.34e-07) 7.35e-07 (2.82e-07 to 9.34e-07) 7.35e-07 (2.82e-07 to 9.34e-07)
+pisces      0 (0 to 0)                  0 (0 to 9.1e-07)            0.000182 (8.89e-07 to 0.000212) 0.000182 (8.89e-07 to 0.000212) 0.000182 (8.89e-07 to 0.000212)
+hmeans      0 (0 to 0)                  0 (0 to 0)                  0.000151 (0.000144 to 0.000155) 0.000151 (0.000144 to 0.000155) 0.000151 (0.000144 to 0.000155)
+
+b / F0 (the brief: sum of deletions per round) after each threshold
+arm         1e-07                       1e-06                       1e-05                       1e-04                       1e-03                      
+L_norev     8.42e-08 (0 to 1.91e-07)    9.21e-08 (6.55e-08 to 0.000154) 0.00109 (0.000966 to 0.00217) 0.00109 (0.000966 to 0.00217) 0.00109 (0.000966 to 0.00217)
+lloyd25     0 (0 to 0)                  4.14e-06 (2.32e-06 to 7.16e-06) 0.00232 (0.00208 to 0.00257) 0.00232 (0.00208 to 0.00257) 0.00232 (0.00208 to 0.00257)
+L_rev       0 (0 to 0)                  7.26e-06 (5.01e-06 to 9.21e-06) 7.26e-06 (5.01e-06 to 9.21e-06) 7.26e-06 (5.01e-06 to 9.21e-06) 7.26e-06 (5.01e-06 to 9.21e-06)
+H_norev     0 (0 to 0)                  1.74e-06 (7.7e-07 to 3.1e-06) 1.74e-06 (7.7e-07 to 3.1e-06) 1.74e-06 (7.7e-07 to 3.1e-06) 1.74e-06 (7.7e-07 to 3.1e-06)
+Hartigan25  0 (0 to 0)                  2.65e-06 (9.34e-07 to 4.94e-06) 0.000432 (0.000332 to 0.000518) 0.000432 (0.000332 to 0.000518) 0.000432 (0.000332 to 0.000518)
+pisces      0 (0 to 0)                  0 (0 to 9.1e-07)            0.000924 (8.89e-07 to 0.000945) 0.000924 (8.89e-07 to 0.000945) 0.000924 (8.89e-07 to 0.000945)
+hmeans      0 (0 to 0)                  0 (0 to 0)                  0.00121 (0.00118 to 0.00124) 0.00121 (0.00118 to 0.00124) 0.00121 (0.00118 to 0.00124)
+
+largest climb of one accepted round above its own start, (level_seq - F_start) / F0, and the same with the brief's level
+L_norev     sequential 0.000141 (0.000129 to 0.000172)   brief 0.00847 (0.00831 to 0.00849)
+lloyd25     sequential 0.000224 (0.000211 to 0.000242)   brief 0.00284 (0.00271 to 0.00293)
+L_rev       sequential 0.000292 (0.000271 to 0.000303)   brief 0.00177 (0.00169 to 0.00182)
+H_norev     sequential 0.000157 (0.000106 to 0.000209)   brief 0.00116 (0.00113 to 0.00121)
+Hartigan25  sequential 3.34e-05 (6.85e-06 to 3.74e-05)   brief 0.000494 (0.000459 to 0.00058)
+pisces      sequential 0.000182 (0.000121 to 0.000212)   brief 0.000924 (0.000607 to 0.000945)
+hmeans      sequential 0.000151 (0.000144 to 0.000155)   brief 0.00121 (0.00118 to 0.00124)
+
+at the largest threshold, over F0: b (the brief: sum of deletions per round), b_seq (moves one at a time), d, the control d_L (plain Lloyd, same iterations), d - d_L; accepted rounds, undone rounds, pairs moved, seconds per codebook
+L_norev     b 0.00109 (0.000966 to 0.00217)  b_seq 9.21e-08 (6.55e-08 to 2.18e-07)
+            d 0.0365 (0.0363 to 0.0371)  d_L 0.00567 (0.00539 to 0.00575)  d - d_L 0.0311 (0.0305 to 0.0316)
+            rounds 13 (11 to 16), undone 0 (0 to 0), pairs moved 5058 (4961 to 5095), seconds 781 (671 to 943)
+lloyd25     b 0.00232 (0.00208 to 0.00257)  b_seq 6.17e-07 (4.89e-07 to 7.58e-07)
+            d 0.00664 (0.00629 to 0.00683)  d_L 0.000553 (0.000535 to 0.00061)  d - d_L 0.00602 (0.00576 to 0.00628)
+            rounds 13 (13 to 16), undone 0 (0 to 0), pairs moved 961 (935 to 996), seconds 772 (758 to 934)
+L_rev       b 7.26e-06 (5.01e-06 to 9.21e-06)  b_seq 2.14e-07 (1.28e-07 to 3.95e-07)
+            d 0.00617 (0.00601 to 0.00624)  d_L 0.00347 (0.00343 to 0.00354)  d - d_L 0.00273 (0.00247 to 0.00275)
+            rounds 13 (12 to 15), undone 0 (0 to 0), pairs moved 524 (493 to 538), seconds 765 (703 to 873)
+H_norev     b 1.74e-06 (7.7e-07 to 3.1e-06)  b_seq 7.76e-07 (7.12e-07 to 9.47e-07)
+            d 0.00356 (0.00338 to 0.0036)  d_L 0.00201 (0.00197 to 0.00202)  d - d_L 0.00155 (0.00141 to 0.00159)
+            rounds 10 (8 to 13), undone 0 (0 to 0), pairs moved 290 (275 to 296), seconds 602 (501 to 758)
+Hartigan25  b 0.000432 (0.000332 to 0.000518)  b_seq 7.35e-07 (2.82e-07 to 9.34e-07)
+            d 0.000865 (0.000792 to 0.000976)  d_L 5.83e-06 (4.36e-06 to 1.01e-05)  d - d_L 0.000859 (0.000782 to 0.000971)
+            rounds 11 (9 to 13), undone 0 (0 to 0), pairs moved 161 (151 to 180), seconds 661 (553 to 759)
+pisces      b 0.000924 (8.89e-07 to 0.000945)  b_seq 0.000182 (8.89e-07 to 0.000212)
+            d 0.00438 (0.00435 to 0.0045)  d_L 0.00369 (0.00361 to 0.00372)  d - d_L 0.000705 (0.00066 to 0.00081)
+            rounds 9 (7 to 10), undone 0 (0 to 0), pairs moved 219 (162 to 227), seconds 560 (441 to 615)
+hmeans      b 0.00121 (0.00118 to 0.00124)  b_seq 0.000151 (0.000144 to 0.000155)
+            d 0.00245 (0.00241 to 0.00246)  d_L 0.0013 (0.00128 to 0.00135)  d - d_L 0.00113 (0.00109 to 0.00117)
+            rounds 5 (4 to 6), undone 0 (0 to 0), pairs moved 252 (246 to 266), seconds 336 (283 to 393)
+
+train and test MSE at the start and at the end of the chain (relative change, %)
+L_norev     train 0.371547 -> 0.357948 -3.647 (-3.711 to -3.628); paper 0.396544 -> 0.386355 -2.570 (-2.577 to -2.549); aux 0.392928 -> 0.382950 -2.542 (-2.561 to -2.464)
+lloyd25     train 0.362094 -> 0.359670 -0.664 (-0.683 to -0.629); paper 0.389476 -> 0.387669 -0.541 (-0.605 to -0.459); aux 0.385538 -> 0.383830 -0.472 (-0.481 to -0.443)
+L_rev       train 0.360660 -> 0.358436 -0.617 (-0.624 to -0.601); paper 0.387693 -> 0.386644 -0.251 (-0.350 to -0.243); aux 0.384087 -> 0.383108 -0.265 (-0.288 to -0.251)
+H_norev     train 0.359513 -> 0.358238 -0.356 (-0.360 to -0.338); paper 0.387183 -> 0.386435 -0.240 (-0.249 to -0.193); aux 0.383711 -> 0.383056 -0.169 (-0.171 to -0.143)
+Hartigan25  train 0.356028 -> 0.355707 -0.087 (-0.098 to -0.079); paper 0.386828 -> 0.386535 -0.109 (-0.174 to -0.066); aux 0.383072 -> 0.382812 -0.077 (-0.095 to -0.064)
+pisces      train 0.359547 -> 0.357963 -0.438 (-0.450 to -0.435); paper 0.386653 -> 0.386339 -0.098 (-0.155 to -0.067); aux 0.382991 -> 0.382593 -0.106 (-0.118 to -0.101)
+hmeans      train 0.358964 -> 0.358089 -0.245 (-0.246 to -0.241); paper 0.387808 -> 0.387330 -0.139 (-0.157 to -0.108); aux 0.383862 -> 0.383316 -0.142 (-0.159 to -0.134)
+
+outcomes (raw)
+  T1  P_ub / F0 < 1e-5 for lloyd25 and L_norev in every seed: max 7.58e-07 (0 without a certified move) -> HOLDS
+  T2  median P_ub of H_norev 7.76e-07 against lloyd25's 6.17e-07: ratio 1.26 (>= 3?) -> FAILS
+  T2  median P_ub of Hartigan25 7.35e-07 against lloyd25's 6.17e-07: ratio 1.19 (>= 3?) -> FAILS
+  T3  medians of d at theta 0.001: L_norev 3.647e-02, lloyd25 6.635e-03, L_rev 6.168e-03, H_norev 3.561e-03, Hartigan25 8.651e-04, pisces 4.377e-03, hmeans 2.450e-03
+      order L_norev > lloyd25 > L_rev > H_norev > Hartigan25 -> HOLDS; pisces at or below H_norev: FAILS
+  T4  L_norev d at theta 0.001: median 0.0365, min 0.0363 (median >= 0.015?) -> HOLDS
+  T5  L_norev d - d_L >= d / 2: median (d - d_L) / d 0.846 -> HOLDS
+  T7  Q1's deleted cluster among the 1 % smallest in every case: 11 of 35 -> FAILS; outside: [('lloyd25', 1, 0.04449462890625), ('lloyd25', 2, 0.306396484375), ('lloyd25', 3, 0.03277587890625), ('lloyd25', 4, 0.31842041015625), ('lloyd25', 5, 0.1400146484375), ('L_rev', 5, 0.02081298828125), ('H_norev', 1, 0.3619384765625), ('H_norev', 2, 0.5595703125), ('H_norev', 3, 0.677001953125), ('H_norev', 4, 0.53472900390625), ('H_norev', 5, 0.406982421875), ('Hartigan25', 1, 0.53033447265625), ('Hartigan25', 2, 0.46893310546875), ('Hartigan25', 3, 0.4283447265625), ('Hartigan25', 4, 0.10296630859375), ('pisces', 1, 0.30010986328125), ('pisces', 2, 0.5218505859375), ('pisces', 3, 0.7685546875), ('pisces', 4, 0.83026123046875), ('pisces', 5, 0.95001220703125), ('hmeans', 1, 0.04864501953125), ('hmeans', 2, 0.01190185546875), ('hmeans', 3, 0.83282470703125), ('hmeans', 4, 0.01361083984375)]
+  Decision rule: pairs of lloyd25, L_rev, H_norev with non-overlapping ranges of d: lloyd25/L_rev at 1e-06, lloyd25/H_norev at 1e-06, L_rev/H_norev at 1e-06, lloyd25/H_norev at 1e-05, L_rev/H_norev at 1e-05, lloyd25/L_rev at 0.0001, lloyd25/H_norev at 0.0001, L_rev/H_norev at 0.0001, lloyd25/L_rev at 0.001, lloyd25/H_norev at 0.001, L_rev/H_norev at 0.001
+      -> INFORMATIVE
+
+T6  resolution: |dF| / F 0.0e+00, max |d delta| / F 1.9e-20 (both <= 1e-12?) -> HOLDS

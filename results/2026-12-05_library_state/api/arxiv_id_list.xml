@@ -1,0 +1,259 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/H6uXXcknRDtOvNN7MQAl9gACLVk</id>
+  <title>arXiv Query: search_query=&amp;id_list=2611.09501,2611.18238,2611.22065,2611.29241,2611.36708,2611.01207,2611.39057,2611.39066,2612.02602,2611.36503,2611.27910,2611.18529&amp;start=0&amp;max_results=20</title>
+  <updated>2026-12-05T08:47:04Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=20&amp;id_list=2611.09501,2611.18238,2611.22065,2611.29241,2611.36708,2611.01207,2611.39057,2611.39066,2612.02602,2611.36503,2611.27910,2611.18529" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>20</opensearch:itemsPerPage>
+  <opensearch:totalResults>12</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.22065v1</id>
+    <title>Two Counterexamples for e-means</title>
+    <updated>2026-11-17T01:42:16Z</updated>
+    <link href="https://arxiv.org/abs/2611.22065v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.22065v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>e-means (Bessa et al., 2026) combines exponential averaging and cluster revival. We give two counterexamples to its published recipe with higher final loss than standard k-means (Lloyd, 1982) from identical initial centers. Mass-based revival can destroy a global optimum and make the ratio of expected losses unbounded even with k-means++ seeding.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-17T01:42:16Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Zhenisbek Assylbekov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.36708v1</id>
+    <title>Revive What Pays: Evidence-Weighted Net-Gain Revival for Mini-Batch k-Means</title>
+    <updated>2026-11-26T22:48:08Z</updated>
+    <link href="https://arxiv.org/abs/2611.36708v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.36708v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Mini-batch k-means algorithms such as e-means periodically move rarely used centers to where they reduce the error more, a step called revival. The strongest rule so far, the cost-based revival proposed for the FAISS library, compares running estimates of the cost of removing a center and of the gain of splitting another. These estimates are precise for large, long-lived clusters and mostly noise for small or young ones, and the rule trusts them alike. We treat each move as a decision under uncertainty: a center is moved only if the predicted gain of the split it funds is more likely than not to exceed the predicted cost of its removal. Each estimate is shrunk toward the population of centers according to its evidence (Gamma-Poisson rates, empirical-Bayes cost ratios, and log-gains with a precision-weighted Paule-Mandel prior), and the decision uses posterior medians, which, unlike posterior means, give no credit to centers about which nothing is known. The rule has no tuning parameter. In a pre-registered study on 14 datasets, 34 dataset-size combinations and 20 previously unused seeds, it lowers the test error by 2.9% and the training error by 8.9% relative to cost-based revival, and by 5% and 7% with five epochs, where an earlier version based on posterior means broke down. With its decision in C++ it takes about 7% longer than cost-based revival; an automatic early end of the move phase, which stops revival once it has stopped paying, saves about 5% of the running time with five or ten epochs at a cost of at most 0.33% in error. The rule is a function of per-center statistics only and runs unchanged inside GPU e-means and o-means.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-26T22:48:08Z</published>
+    <arxiv:comment>29 pages, 4 figures. Code, protocols and run records: https://github.com/eyal-weiss/emeans-net-gain-revival (doi:10.5281/zenodo.24389631)</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Eyal Weiss</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.09501v2</id>
+    <title>e-means: outperforming k-means (in one-tenth the epochs)</title>
+    <updated>2026-11-27T19:28:58Z</updated>
+    <link href="https://arxiv.org/abs/2611.09501v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.09501v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Lloyd's k-means algorithm is a long-running standard for clustering, with applications in data analysis, retrieval, quantization and data curation. In this paper, we introduce an exponential moving average optimization procedure for k-means with mini-batch updates, powered by modern deep learning machinery and new insights. We also establish scaling laws on how decay rate and batch size impact final performance. This gives us a formulaic rule to fix them for multiple problem sizes and embedding datasets, without the need for any hyperparameter sweep. The resulting clustering algorithm, coined e-means, is much faster than Lloyd k-means and converges to lower losses, frequently even beating k-means++. On a wide array of embeddings datasets, it beats the loss of Lloyd k-means at 25 epochs in 0.7 to 1.6 epochs, which translates to 12-102x GPU wall-clock speedups compared to state-of-the-art k-means implementations. As an example, e-means partitions DINO10B, a dataset of 10 billion DINO embeddings, into 16 million clusters in only 1.5 epochs with approximate assignment, reaching a loss below Lloyd's at 25 epochs.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-06T14:22:43Z</published>
+    <arxiv:comment>Code : https://github.com/facebookresearch/faiss/tree/main/contrib/e_means Website : https://e-means.github.io</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Swann Bessa</name>
+    </author>
+    <author>
+      <name>Pierre-Emmanuel Mazaré</name>
+    </author>
+    <author>
+      <name>Gergely Szilvasy</name>
+    </author>
+    <author>
+      <name>Loic Cabannes</name>
+    </author>
+    <author>
+      <name>Hugo Touvron</name>
+    </author>
+    <author>
+      <name>David Picard</name>
+    </author>
+    <author>
+      <name>Matthijs Douze</name>
+    </author>
+    <author>
+      <name>Hervé Jégou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.18238v1</id>
+    <title>Small Is Not Dead: Distance-Aware Cluster Revival for e-means</title>
+    <updated>2026-11-13T14:32:35Z</updated>
+    <link href="https://arxiv.org/abs/2611.18238v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.18238v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>e-means (Bessa et al., 2026) is a recent mini-batch k-means algorithm, now part of the FAISS library, that reaches the error of Lloyd's algorithm about an order of magnitude faster on large embedding datasets. Every five mini-batches, it removes every cluster whose running point count falls below a tenth of the average and reuses its centre to split a large cluster. In the authors' ablation, removing this mechanism, called dead-cluster revival, raises the error more than removing any other component added to the moving-average update. The rule, however, considers only cluster size: it cannot distinguish a cluster that is small because it is redundant from one that covers a rare, isolated group of points, and on data with such groups it repeatedly removes centres whose removal is costly. We add a second condition, based on the distance between centres: a small cluster is removed only if its centre is close to another centre, relative to a running estimate of the mean squared error. When a centre equals the mean of its points, this squared distance is an upper bound on the average increase in squared error, per point of the cluster, caused by removing the centre. The condition costs one nearest-centre search for the small clusters every five mini-batches and adds no measurable running time. On the e-means paper's embedding benchmarks, it never prevents a removal, so the results are identical to those of FAISS. On datasets with small isolated groups not used during development, it reduces the test error after two epochs by roughly 10% to 80% relative to count-based revival, and it preserves the advantage of k-means++ initialization; on the other evaluation datasets, it stays within about 1% of the better of revival enabled and disabled. We also report two failure modes that the analysis predicts. This is a CPU proof of concept; GPU implementations are left to future work.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-13T14:32:35Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Eyal Weiss</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.18529v1</id>
+    <title>eDIAR: Training-Free Open-Speaker Streaming Diarization for Long Meetings and Large Archives via e-means</title>
+    <updated>2026-11-13T18:43:11Z</updated>
+    <link href="https://arxiv.org/abs/2611.18529v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.18529v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Meetings last up to an hour, and nobody knows in advance how many people will speak. Neural diarizers with a fixed number of output slots, such as Streaming Sortformer and Nemotron-3, are accurate and run online, but they cannot name more speakers than they have slots. We remove this limit without retraining. The slot head keeps deciding who is active and when speech overlaps, and speaker embeddings are clustered inside a single slot, with the official e-means algorithm, only after every slot has been used. In the streaming system, re-clustering is confined to a bounded window, labels are revised for a few seconds, and identities are anchored to the slots of the head. The resulting system has no limit on the number of speakers and stays accurate when speakers outnumber the slots, where fixed-slot models break down. On meetings that grow to an hour it stays far more accurate than Streaming Sortformer, which accumulates errors, and its cost per update does not grow with the meeting. The same recipe turns the four-slot Streaming Sortformer into an open-speaker system. Across recordings, e-means makes it affordable to link the speakers of a large archive frame by frame, a task that arises when conversational corpora are prepared, and it reaches the clustering quality of Lloyd's $k$-means several times faster. The method needs little tuning, and e-means runs with its default recipe from a few hundred to more than a million embeddings.</summary>
+    <category term="cs.SD" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-13T18:43:11Z</published>
+    <arxiv:comment>Demo &amp; Project page: https://kyudan1.github.io/eDIAR/</arxiv:comment>
+    <arxiv:primary_category term="cs.SD"/>
+    <author>
+      <name>Kyudan Jung</name>
+    </author>
+    <author>
+      <name>Jihwan Kim</name>
+    </author>
+    <author>
+      <name>Minwoo Lee</name>
+    </author>
+    <author>
+      <name>Eunji Shin</name>
+    </author>
+    <author>
+      <name>Jaegul Choo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.01207v1</id>
+    <title>A Batched Hartigan's $k$-Means Clustering</title>
+    <updated>2026-10-31T18:59:34Z</updated>
+    <link href="https://arxiv.org/abs/2611.01207v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.01207v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Hartigan's $k$-means algorithm has theoretical advantages over the standard Lloyd's variant, which has become synonymous with "$k$-means". Yet, Hartigan's algorithm is far slower in practice due to its inherently sequential calculations. We devise a Batched Hartigan's method that enables vectorized calculation by exploiting the triangle inequality to expose a set of parallel-safe updates and a smaller set of sequential updates. This makes Hartigan's method competitive with Lloyd's in execution speed for the first time.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-31T18:59:34Z</published>
+    <arxiv:comment>To appear in the 40th Conference on Neural Information Processing Systems (NeurIPS 2026)</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Edward Raff</name>
+    </author>
+    <author>
+      <name>Michael Slawinski</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.39066v1</id>
+    <title>Placing and Reallocating Cluster Centers with Language Models</title>
+    <updated>2026-11-28T19:48:32Z</updated>
+    <link href="https://arxiv.org/abs/2611.39066v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.39066v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We study whether a language model can use a small sample of unlabeled vectors to decide where to place cluster centers. Across 13 datasets, the model read three batches in sequence and proposed one set of initial centers. In 238 of 240 draws, these centers had lower squared error on the full dataset than the best of 20 greedy k-means++ starts. The median reduction was 22.91 percent. On eight published point clouds, Lloyd's algorithm reached 9.34 percent lower error in 55.6 percent fewer iterations on average than it did from a single greedy start. When the numerical method fitted 20 candidates on the same sample and selected the best, the model's mean advantage narrowed to 0.43 percent. We also asked the model to design rules for reallocating centers during online training. On two datasets of one million vectors each, its split rule achieved lower error at the first reallocation than a matched numerical rule in all 12 comparisons. A second rule weighed the benefit of splitting one cluster against the cost of removing a center elsewhere. After five epochs, this rule reduced distortion on held out data by 0.15 to 0.30 percent relative to native e-means, without calling the model during training.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-28T19:48:32Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Haokun Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.36503v1</id>
+    <title>Niche vs. Cliché: Grounded Visual Discovery of Design Motifs at a Century Scale</title>
+    <updated>2026-11-26T18:13:01Z</updated>
+    <link href="https://arxiv.org/abs/2611.36503v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.36503v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large design collections use a repeated vocabulary of visual motifs that can appear in different contexts and styles. This paper introduces a methodology to extract grounded detectors of visual design motifs from century-long datasets of 160,742 posters from 1888 to 2027 and 4,671,234 album covers from 1860 to 2026. Our key idea is to pair a VLM-grounding strategy with standard discriminative mining [45], built on top of powerful self-supervised features. Given dense clusters provided by DBSCAN on DINOv3 [44] features, the VLM names each cluster from its most typical posters, keeps the posters that show the name, and iteratively grows a linear SVM detector, adding only posters the VLM validates. This yields 3,037 named detectors holding 91,265 posters, providing better coverage and more specificity than other methods, as also evaluated on a small set of ground truth motifs. Our grounded motif detectors allow the tracking of design trends through time, genre, as well as enable the discovery of design outliers. Data, code and interactive figures are available at https://niche-cliche.github.io.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-26T18:13:01Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Ioannis Siglidis</name>
+    </author>
+    <author>
+      <name>Serge Belongie</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.39057v2</id>
+    <title>MA-Means: Bounded-Memory $k$-Means via Elastic Multi-Candidate Contraction, Coordinate-Wise Over-Relaxation, and Zero-Error Out-of-Core Bypass</title>
+    <updated>2026-12-01T11:10:21Z</updated>
+    <link href="https://arxiv.org/abs/2611.39057v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.39057v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Large-scale k-means faces a memory-convergence trilemma: full-batch Lloyd needs O(nKD) per step and traps in local minima; memoryless EMA solvers (Sculley's MBKM, Meta FAIR's e-means) match 25-epoch Lloyd at a fraction of the cost on uniform embeddings using scalar counts, but cannot cross uphill barriers, destroy rare modes under mass-gated revival, and do no out-of-core filtering; staleness methods hold an unbounded Theta(n) table. Extending the EMA scaling law beyond convex single-trajectory updates, MA-Means holds O(1)-in-n statistics (0.1-51 MB for n=1e4 to 1e10) on a fused Triton BF16 + C++17 pipeline, uniting (i) an elastic K-&gt;K'-&gt;K candidate pool that spans non-monotone barriers and contracts via Benzecri Ward merging plus O(K) distortion-aware revival; (ii) coordinate-wise Aitken over-relaxation (w&gt;1), proving the O(1/(T^2 rho_min)) optimality of fixed-basin linear EMA schedules yet eliminating moving-boundary bias in one step; and (iii) int8_chord checkpoints with zero-error transfer refusal. Across five public benchmarks (n up to 2e7, 10 seeds for Layer-2 and 5 for Layer-1, zero tuning) and 14 baselines, MA-Means wins 12 of 15 Layer-1 cells at 5 epochs (three 1M-row K=4096 cells are +0.05-0.07% MSE), including 1.69-1.78x equal-MSE speedup at 3 epochs vs. 5-epoch e-means on full 10M Deep10M. In Layer-2 BF16 it reaches equal MSE 1.32-1.90x faster, wins 10/10 seeds on ImageNet-CLIP (-0.61% MSE at K=1024, beating 25ep e-means and exact Hamerly; -0.26% at K=4096), cuts NYC-Taxi-20M MSE by 54.8-63.3% vs. e-means, eliminates 14.4-26.4% of out-of-core traffic with 0 false positives, and on one RTX 4090 runs 1.85x faster than e-means at n=100M with -0.7% to -1.0% MSE.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-28T19:35:24Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Meng Zhu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.29241v1</id>
+    <title>Fuzzy e-Means: Fuzzy c-Means on Large Data with Moving-Average Mini-Batch Updates</title>
+    <updated>2026-11-22T05:24:47Z</updated>
+    <link href="https://arxiv.org/abs/2611.29241v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.29241v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Fuzzy c-means (FCM) gives every point a degree of membership in every cluster. Its standard solver, alternating optimization (AO), needs a full pass over the data per iteration and often many iterations, while methods built for large data stop at a worse objective or still need tens of passes. We run FCM with the optimizer of e-means, a recent mini-batch k-means that keeps moving averages of the number and the sum of the points in each cluster and sets its batch size and step size by scaling laws. The optimizer carries over because an FCM centroid is also a weighted sum divided by a total weight, but this direct transfer fails in two ways: the e-means rule that relocates nearly empty clusters also removes the centroids of small, distant groups, and FCM started from random points can settle in poor local minima. Fuzzy e-means (e-FCM) therefore starts with one pass of e-means with hard assignments and then runs fuzzy moving-average passes without relocation. On 28 configurations with up to 109.5 million points and 16,384 clusters, e-FCM reaches the objective of 25 AO iterations in two to four passes when clusters hold several hundred points or more, 11 to 20 times faster than AO on one-million-point embedding sets with 1,024 clusters. It ends within 0.16% of converged AO on these sets and below converged AO where AO from random points lands in poor minima, but it is slower than AO on small low-dimensional problems, where an AO pass takes milliseconds. Finally, the common fuzzifier m=2 makes the centroids collapse or merge on most high-dimensional sets, and e-FCM can choose the fuzzifier by matching a known overlap at about two passes per candidate value.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-22T05:24:47Z</published>
+    <arxiv:comment>20 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Paritosh Tiwari</name>
+    </author>
+    <author>
+      <name>Punit Rathore</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2612.02602v1</id>
+    <title>ColPiPNN: Lifting Partition-Based Graph Construction for Scalable Multi-Vector Retrieval</title>
+    <updated>2026-12-01T19:00:16Z</updated>
+    <link href="https://arxiv.org/abs/2612.02602v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.02602v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-vector models such as ColBERT represent queries and documents as sets of token vectors, scored by Chamfer similarity, and achieve excellent retrieval accuracy. Multi-vector retrieval systems like PLAID and WARP rely on token-level inverted indexes (IVF). In single-vector search, by contrast, proximity graphs are the standard because they reach high recall while comparing far fewer candidates than IVF. This matters even more under Chamfer, which scores thousands of token pairs per comparison. However, Vamana-style graph building is very slow here because each insertion searches the partial graph using costly Chamfer scores. At query time, naive graph search remains slow under Chamfer even though it scores far fewer documents than IVF.
+  We present ColPiPNN, a native multi-vector graph index. To avoid document-level search at build, ColPiPNN extends PiPNN by partitioning token embeddings into overlapping leaves, aggregating (lifting) within-leaf matches into per-document shortlists, and pruning each with full-token Chamfer scores. At query time, it navigates on 1-bit codes of token-pooled documents with a coarse summary filter and reranks only the final candidates with high-precision Chamfer.
+  We evaluate ColPiPNN on 12 datasets against 8 baselines. To isolate our algorithmic gains, we re-engineered the baselines, speeding up builds by over 17$\times$ and queries by 13$\times$ on average. Against these strengthened baselines, ColPiPNN still builds 2.2$\times$ faster than the fastest competitor on average and achieves 4.5$\times$ higher query throughput at 90\% recall. On MSMARCOv2 (7.95B tokens), which no unmodified baseline can index within our memory or 12hr limit, ColPiPNN builds in 18.6 min on one machine and serves 7500 QPS at 90\% recall. ColPiPNN shows that native proximity graphs are a scalable foundation for billion-token multi-vector retrieval.</summary>
+    <category term="cs.IR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-01T19:00:16Z</published>
+    <arxiv:primary_category term="cs.IR"/>
+    <author>
+      <name>Kishen N Gowda</name>
+    </author>
+    <author>
+      <name>Laxman Dhulipala</name>
+    </author>
+    <author>
+      <name>Lars Gottesbüren</name>
+    </author>
+    <author>
+      <name>Rajesh Jayaram</name>
+    </author>
+    <author>
+      <name>Tobias Rubel</name>
+    </author>
+    <author>
+      <name>Richard Wen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.27910v2</id>
+    <title>Decision Columns as an Index: Interpretable Embeddings for Explainable Entity Matching and Search</title>
+    <updated>2026-12-02T23:00:15Z</updated>
+    <link href="https://arxiv.org/abs/2611.27910v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.27910v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Business data systems must determine whether records refer to the same entity and retrieve records satisfying requests whose decisive properties are implicit. As agents act on these records, both tasks require auditable reasons. Dense embeddings perform well but offer opaque coordinates, cannot be filtered by meaning, and require corpus re-encoding to add new properties. We propose interpretable embeddings built from decision columns: each column stores a decision model's calibrated answer to a natural-language question, with outcomes yes, no, or not stated. A record's embedding is its answers across an ordered set of questions. Similarity decomposes exactly into per-question contributions, and new questions add coordinates without altering existing ones.
+  On public product benchmarks, question-space retrieval matches dense candidate generation statistically in a retrieve-then-verify entity matcher, while providing exact explanations for accepted matches. Questions derived from retrieval failures triple mean reciprocal rank without re-encoding prior answers. For search, inferring the attributes of a suitable result outperforms encoding only the literal request, and combining question-space and dense scores improves retrieval, though not at our prespecified confidence threshold. A single small neural network predicts the full interpretable vector from an existing dense embedding, enabling corpus backfilling from a few thousand labeled rows at roughly 1/200 the cost. We position interpretable embeddings as a complementary, readable retrieval channel for explaining matches, filtering on attributes, and extending indexes as failures expose missing facts.</summary>
+    <category term="cs.IR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DB" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-20T17:48:55Z</published>
+    <arxiv:comment>25 pages, 7 figures, including appendices. Evaluations on WDC Products and STaRK-Amazon</arxiv:comment>
+    <arxiv:primary_category term="cs.IR"/>
+    <author>
+      <name>Aadharsh Kannan</name>
+    </author>
+    <author>
+      <name>Robert Bruckner</name>
+    </author>
+    <author>
+      <name>Philip A. Bernstein</name>
+    </author>
+  </entry>
+</feed>

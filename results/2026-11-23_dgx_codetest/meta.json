@@ -1,0 +1,54 @@
+{
+ "script": "at_scale/dgx_scale.py",
+ "profile": "codetest",
+ "n": 250000,
+ "k": 4096,
+ "T": 3,
+ "seeds": [
+  99
+ ],
+ "arms": [
+  "lloyd25",
+  "L_rev",
+  "L_norev",
+  "H_norev",
+  "H_rev"
+ ],
+ "measure": [
+  "full",
+  "light"
+ ],
+ "part": null,
+ "threads": 16,
+ "starts_file": null,
+ "compare_starts_file": null,
+ "centroids_folder": "centroids/2026-11-23_dgx_codetest",
+ "started": "2026-11-23T02:47:16",
+ "host": "dgx",
+ "gpu": "NVIDIA A100-SXM4-40GB, 39.49 GiB",
+ "driver": "580.196.07",
+ "cuda_visible_devices": "0",
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "faiss": "1.16.0",
+  "torch": "2.15.0+cu132",
+  "torch_cuda": "13.2",
+  "triton": "3.9.0"
+ },
+ "git_commit": "604f6f6",
+ "git_dirty": false,
+ "data": {
+  "file": "data/deep1b/base.1B.fbin",
+  "rows_in_file": 16100784,
+  "extra_rows_from": null,
+  "fingerprints_match": {
+   "val": true,
+   "test": true,
+   "train_rows": true
+  },
+  "n_test": 5000,
+  "aux_file": "data/deep1b/base.1B.rows_1010000_1109999.f32",
+  "aux_sha256": "2a3b1c38a9cfb9c2beede4eef8df3be8a9a81c3044a72a48bcfcfa4075e08b73"
+ }
+}

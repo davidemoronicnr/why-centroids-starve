@@ -1,0 +1,6 @@
+snapshot of c7a26f205d9af0bba565eaac84f294da572848950852d729b5a5b589c9f34bc5 ; tables identical to the snapshot of 3c50decc: True
+  verify/derived/derived_numbers.py: identical to its stored output
+  verify/derived/derived_pairs.py: identical to its stored output
+  297 table cells compared (347 numbers): 297 match, 0 do not; abstract: 12 of 12 fine; 39 cells within min(1e-3, a tenth of the last digit) of a rounding boundary; 20 numeric cells not recomputed (labels)
+tier 0: PASS 
+snapshot_matches_source_on_disk: False (the synced checkout has Windows line ends; the snapshot is of the committed text, Unix line ends)

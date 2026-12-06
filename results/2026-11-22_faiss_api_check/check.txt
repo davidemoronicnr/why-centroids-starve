@@ -1,0 +1,107 @@
+faiss API check, 2026-11-22T00:17:44+01:00
+
+== installed version and how it was installed ==
+faiss.__version__ = 1.16.0
+dist-info: .venv/lib/python3.12/site-packages/faiss_cpu-1.16.0.dist-info
+INSTALLER: pip
+direct_url.json (present only for installs from a URL, a VCS or a local tree): absent: installed from the package index, not built from source
+WHEEL tag: Tag: cp310-abi3-manylinux_2_27_x86_64 Tag: cp310-abi3-manylinux_2_28_x86_64 
+wheel file downloaded on 21 Nov for reading: faiss_cpu-1.16.0-cp310-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (PyPI)
+
+== class names exported by faiss.contrib.e_means ==
+__all__ = [
+    "Emeans",
+    "NumpyEmeans",
+    "QuantizedEmeans",
+    "DistributedEmeans",
+    "DistributedNumpyEmeans",
+    "EmeansShardedCentroids",
+    "EmeansShardedCentroidsIVF",
+]
+
+== constructor of NumpyEmeans (e_means.py) ==
+    def __init__(
+        self,
+        d,
+        k,
+        nepochs=5,
+        batch_size=None,
+        alpha0=None,
+        batch_law="auto",
+        seed=1234,
+        verbose=False,
+        assignment_chunk_size=None,
+        capture_assignments=True,
+        spherical=False,
+        *,
+        unused_threshold=None,
+        max_points_per_centroid=None,
+    ):
+
+== constructor of Emeans (e_means_torch.py) ==
+    def __init__(
+        self,
+        d,
+        k,
+        nepochs=5,
+        batch_size=None,
+        alpha0=None,
+        batch_law="auto",
+        seed=1234,
+        verbose=False,
+        assignment_chunk_size=None,
+        centroid_chunk_size=4096,
+        *,
+        assignment_backend="auto",
+        capture_assignments=True,
+        spherical=False,
+        unused_threshold=None,
+        max_points_per_centroid=None,
+    ):
+
+== defaults that depart from the paper (base.py) ==
+18:_ALPHA_MIN_FACTOR = 0.1
+21:_CHECK_UNUSED_EVERY = 5
+25:_INIT_USAGE = 2.0**-16
+28:_SPLIT_EPSILON = 1e-4
+31:_UNUSED_THRESHOLD = 0.1
+38:_NO_REVIVAL_MAX_D = 2
+46:_AUTO_QUALITY_MAX_D = 16
+54:_BATCH_LAWS = {
+55:    "throughput": (0.035134, 0.134749, 0.876473, 0.813344),
+56:    "quality": (0.00439175, 0.134749, 0.876473, 0.813344),
+64:_ALPHA_LAW = (0.8244, -0.4617, 0.9003, -0.4498, -0.1057)
+
+== how batch_law and unused_threshold resolve (base.py) ==
+def _resolve_batch_law(batch_law, d):
+    """Resolve ``batch_law="auto"`` to a fitted law, returning (law, reason).
+
+    Any other value is returned unchanged (an unknown name fails in
+    ``_resolve_recipe``).
+    """
+    if batch_law != "auto":
+        return batch_law, "requested"
+    if d <= _AUTO_QUALITY_MAX_D:
+        return "quality", "d <= %d" % _AUTO_QUALITY_MAX_D
+    return "throughput", "d > %d" % _AUTO_QUALITY_MAX_D
+
+
+def _resolve_unused_threshold(unused_threshold, d):
+    """Revival threshold tau for a run, picked from ``d`` if ``None``."""
+    if unused_threshold is None:
+        return 0.0 if d <= _NO_REVIVAL_MAX_D else _UNUSED_THRESHOLD
+    unused_threshold = float(unused_threshold)
+    if not unused_threshold >= 0:
+        raise ValueError("unused_threshold must be >= 0 (0 disables revival)")
+    return unused_threshold
+
+
+def _divisibility_error(recipe, n, batch, processes):
+
+== is there a cost-based revival in this release? (grep for cost / removal / second-nearest / gap) ==
+(no line above: no cost-based revival in faiss 1.16.0)
+
+== the two pull requests, from the GitHub API ==
+PR 5854: 'E-means: quality batch at d <= 16 and no revival at d <= 2 by default (#5854)'; state closed; merged_at None; created 2026-11-06T12:56:48Z; base main
+PR 5915: 'e-means: cost-based cluster revival'; state open; merged_at None; created 2026-11-12T17:56:43Z; base main
+release v1.16.0: v1.16.0 published 2026-11-10T16:03:21Z | body mentions #5854: True | mentions #5915: False

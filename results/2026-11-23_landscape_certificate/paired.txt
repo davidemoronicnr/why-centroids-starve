@@ -1,0 +1,83 @@
+=== version lloyd20
+1-2. barriers: b_seq / F0, the same in median one-row deletion terms (1.357e-07 F), b_seq / d, d / F0; medians (range) over the seeds, and the largest b_seq
+  L_norev     b_seq 9.26e-08 (6.48e-08 to 2.23e-07) = 0.7 (0.5 to 1.6) rows; b_seq / d 2.93e-06 (2.04e-06 to 7.21e-06); d 0.0316 (0.031 to 0.032); largest b_seq 2.235e-07
+  lloyd25     b_seq 6.17e-07 (4.9e-07 to 7.7e-07) = 4.5 (3.6 to 5.7) rows; b_seq / d 9.77e-05 (8.17e-05 to 0.000134); d 0.00604 (0.00576 to 0.00632); largest b_seq 7.699e-07
+  L_rev       b_seq 7.67e-06 (2.97e-07 to 7.45e-05) = 56.5 (2.2 to 549.0) rows; b_seq / d 0.00273 (0.000106 to 0.0294); d 0.0028 (0.00253 to 0.00281); largest b_seq 7.452e-05
+  H_norev     b_seq 0.000107 (8.29e-05 to 0.000125) = 789.1 (610.7 to 921.6) rows; b_seq / d 0.0668 (0.0524 to 0.0823); d 0.00158 (0.00146 to 0.0016); largest b_seq 1.251e-04
+  Hartigan25  b_seq 7.43e-07 (7.33e-07 to 9.34e-07) = 5.5 (5.4 to 6.9) rows; b_seq / d 0.000877 (0.000764 to 0.0011); d 0.000859 (0.00078 to 0.000971); largest b_seq 9.343e-07
+  pisces      b_seq 0.000121 (0.000106 to 0.000132) = 888.3 (781.5 to 971.1) rows; b_seq / d 0.171 (0.16 to 0.217); d 0.000642 (0.000607 to 0.000734); largest b_seq 1.318e-04
+  hmeans      b_seq 0.000144 (0.000134 to 0.000157) = 1064.5 (986.8 to 1154.7) rows; b_seq / d 0.134 (0.117 to 0.145); d 0.00109 (0.00103 to 0.00115); largest b_seq 1.567e-04
+  largest b_seq over all arms and seeds: 1.567e-04 (hmeans)
+
+3. gap closed by the chain of arm A towards the start of arm B, per seed: (F0_A - Fend_A) / (F0_A - F0_B)
+  lloyd25    towards L_rev      0.892 (0.829 to 0.924)  (seeds [1, 2, 3, 4, 5])
+  lloyd25    towards H_norev    0.705 (0.678 to 0.734)  (seeds [1, 2, 3, 4, 5])
+  L_rev      towards H_norev    1.57 (1.52 to 1.62)  (seeds [1, 2, 3, 4, 5])
+  L_norev    towards L_rev      1.15 (1.14 to 1.16)  (seeds [1, 2, 3, 4, 5])
+  lloyd25    towards Hartigan25 0.374 (0.357 to 0.387)  (seeds [1, 2, 3, 4, 5])
+
+4. chain end of arm A against chain end and start of arm B, per seed (relative difference, %): train; auxiliary test rows
+  end L_norev    vs end L_rev      train -0.145 (-0.161 to -0.136), aux -0.054 (-0.066 to -0.020);  vs start L_rev      train -0.422 (-0.438 to -0.398), aux -0.214 (-0.232 to -0.197)
+  end L_norev    vs end H_norev    train -0.095 (-0.100 to -0.079), aux -0.046 (-0.125 to +0.015);  vs start H_norev    train -0.243 (-0.256 to -0.238), aux -0.175 (-0.262 to -0.098)
+  end L_norev    vs end pisces     train -0.025 (-0.030 to -0.016), aux +0.082 (+0.032 to +0.106);  vs start pisces     train -0.091 (-0.094 to -0.079), aux +0.051 (+0.005 to +0.081)
+  end lloyd25    vs end L_rev      train +0.353 (+0.333 to +0.374), aux +0.181 (+0.159 to +0.230);  vs start L_rev      train +0.074 (+0.052 to +0.119), aux +0.031 (-0.004 to +0.050)
+  end L_rev      vs end H_norev    train +0.057 (+0.049 to +0.060), aux +0.009 (-0.061 to +0.052);  vs start H_norev    train -0.101 (-0.102 to -0.096), aux -0.121 (-0.197 to -0.059)
+  end H_norev    vs end pisces     train +0.065 (+0.063 to +0.075), aux +0.129 (+0.078 to +0.159);  vs start pisces     train +0.003 (-0.011 to +0.009), aux +0.097 (+0.059 to +0.141)
+  end Hartigan25 vs end H_norev    train -0.701 (-0.707 to -0.692), aux -0.070 (-0.086 to -0.037);  vs start H_norev    train -0.859 (-0.864 to -0.846), aux -0.191 (-0.222 to -0.150)
+
+6. depth d / F0 certified below a fixed barrier: d at the largest threshold with b_seq <= barrier (0 if none); medians (range) over the seeds
+  arm         b_seq <= 1e-06                  b_seq <= 1e-05                  b_seq <= 1e-04                 
+  L_norev     0.0316 (0.031 to 0.032)         0.0316 (0.031 to 0.032)         0.0316 (0.031 to 0.032)        
+  lloyd25     0.00604 (0.00576 to 0.00632)    0.00604 (0.00576 to 0.00632)    0.00604 (0.00576 to 0.00632)   
+  L_rev       0.000296 (0.000195 to 0.0028)   0.0028 (0.000195 to 0.00281)    0.0028 (0.00253 to 0.00281)    
+  H_norev     4.6e-05 (2.27e-05 to 0.000116)  4.6e-05 (2.27e-05 to 0.000116)  4.6e-05 (2.27e-05 to 0.00158)  
+  Hartigan25  0.000859 (0.00078 to 0.000971)  0.000859 (0.00078 to 0.000971)  0.000859 (0.00078 to 0.000971) 
+  pisces      0 (0 to 0)                      0 (0 to 0)                      0 (0 to 0)                     
+  hmeans      0 (0 to 0)                      0 (0 to 0)                      0 (0 to 0)                     
+
+5. fingerprints of the +20 codebooks against the stored +20 train MSE, max |rel| per arm
+  L_norev     2.5e-06 (5 seeds)
+  lloyd25     1.2e-13 (5 seeds)
+  L_rev       1.1e-13 (5 seeds)
+  H_norev     6.5e-09 (5 seeds)
+  Hartigan25  3.1e-16 (5 seeds)
+  pisces      no stored +20 value
+  hmeans      no stored +20 value
+
+=== version raw
+1-2. barriers: b_seq / F0, the same in median one-row deletion terms (1.357e-07 F), b_seq / d, d / F0; medians (range) over the seeds, and the largest b_seq
+  L_norev     b_seq 9.21e-08 (6.55e-08 to 2.18e-07) = 0.7 (0.5 to 1.6) rows; b_seq / d 2.53e-06 (1.77e-06 to 6e-06); d 0.0365 (0.0363 to 0.0371); largest b_seq 2.176e-07
+  lloyd25     b_seq 6.17e-07 (4.89e-07 to 7.58e-07) = 4.5 (3.6 to 5.6) rows; b_seq / d 9.02e-05 (7.43e-05 to 0.000121); d 0.00664 (0.00629 to 0.00683); largest b_seq 7.583e-07
+  L_rev       b_seq 2.14e-07 (1.28e-07 to 3.95e-07) = 1.6 (0.9 to 2.9) rows; b_seq / d 3.43e-05 (2.07e-05 to 6.55e-05); d 0.00617 (0.00601 to 0.00624); largest b_seq 3.954e-07
+  H_norev     b_seq 7.76e-07 (7.12e-07 to 9.47e-07) = 5.7 (5.2 to 7.0) rows; b_seq / d 0.000216 (0.0002 to 0.00028); d 0.00356 (0.00338 to 0.0036); largest b_seq 9.470e-07
+  Hartigan25  b_seq 7.35e-07 (2.82e-07 to 9.34e-07) = 5.4 (2.1 to 6.9) rows; b_seq / d 0.000804 (0.000356 to 0.00108); d 0.000865 (0.000792 to 0.000976); largest b_seq 9.343e-07
+  pisces      b_seq 0.000182 (8.89e-07 to 0.000212) = 1340.7 (6.6 to 1559.7) rows; b_seq / d 0.0404 (0.000203 to 0.0481); d 0.00438 (0.00435 to 0.0045); largest b_seq 2.117e-04
+  hmeans      b_seq 0.000151 (0.000144 to 0.000155) = 1112.4 (1058.5 to 1141.2) rows; b_seq / d 0.062 (0.0584 to 0.0635); d 0.00245 (0.00241 to 0.00246); largest b_seq 1.549e-04
+  largest b_seq over all arms and seeds: 2.117e-04 (pisces)
+
+3. gap closed by the chain of arm A towards the start of arm B, per seed: (F0_A - Fend_A) / (F0_A - F0_B)
+  lloyd25    towards L_rev      1.7 (1.6 to 1.73)  (seeds [1, 2, 3, 4, 5])
+  lloyd25    towards H_norev    0.93 (0.893 to 0.959)  (seeds [1, 2, 3, 4, 5])
+  L_rev      towards H_norev    1.93 (1.89 to 1.94)  (seeds [1, 2, 3, 4, 5])
+  L_norev    towards L_rev      1.25 (1.24 to 1.26)  (seeds [1, 2, 3, 4, 5])
+  lloyd25    towards Hartigan25 0.397 (0.379 to 0.406)  (seeds [1, 2, 3, 4, 5])
+
+4. chain end of arm A against chain end and start of arm B, per seed (relative difference, %): train; auxiliary test rows
+  end L_norev    vs end L_rev      train -0.129 (-0.153 to -0.124), aux -0.041 (-0.051 to -0.004);  vs start L_rev      train -0.747 (-0.770 to -0.729), aux -0.298 (-0.333 to -0.269)
+  end L_norev    vs end H_norev    train -0.079 (-0.089 to -0.069), aux -0.027 (-0.119 to +0.047);  vs start H_norev    train -0.428 (-0.444 to -0.419), aux -0.198 (-0.287 to -0.101)
+  end L_norev    vs end pisces     train -0.004 (-0.012 to +0.013), aux +0.094 (+0.056 to +0.135);  vs start pisces     train -0.445 (-0.459 to -0.424), aux -0.010 (-0.062 to +0.034)
+  end lloyd25    vs end L_rev      train +0.348 (+0.330 to +0.367), aux +0.190 (+0.150 to +0.226);  vs start L_rev      train -0.273 (-0.289 to -0.236), aux -0.068 (-0.105 to -0.061)
+  end L_rev      vs end H_norev    train +0.057 (+0.048 to +0.064), aux +0.014 (-0.068 to +0.051);  vs start H_norev    train -0.298 (-0.300 to -0.290), aux -0.157 (-0.237 to -0.096)
+  end H_norev    vs end pisces     train +0.077 (+0.070 to +0.082), aux +0.126 (+0.081 to +0.175);  vs start pisces     train -0.364 (-0.380 to -0.355), aux +0.020 (-0.026 to +0.057)
+  end Hartigan25 vs end H_norev    train -0.705 (-0.710 to -0.692), aux -0.064 (-0.091 to -0.036);  vs start H_norev    train -1.058 (-1.064 to -1.043), aux -0.232 (-0.260 to -0.184)
+
+6. depth d / F0 certified below a fixed barrier: d at the largest threshold with b_seq <= barrier (0 if none); medians (range) over the seeds
+  arm         b_seq <= 1e-06                  b_seq <= 1e-05                  b_seq <= 1e-04                 
+  L_norev     0.0365 (0.0363 to 0.0371)       0.0365 (0.0363 to 0.0371)       0.0365 (0.0363 to 0.0371)      
+  lloyd25     0.00664 (0.00629 to 0.00683)    0.00664 (0.00629 to 0.00683)    0.00664 (0.00629 to 0.00683)   
+  L_rev       0.00617 (0.00601 to 0.00624)    0.00617 (0.00601 to 0.00624)    0.00617 (0.00601 to 0.00624)   
+  H_norev     0.00356 (0.00338 to 0.0036)     0.00356 (0.00338 to 0.0036)     0.00356 (0.00338 to 0.0036)    
+  Hartigan25  0.000865 (0.000792 to 0.000976) 0.000865 (0.000792 to 0.000976) 0.000865 (0.000792 to 0.000976)
+  pisces      0 (0 to 0.00438)                0 (0 to 0.00438)                0 (0 to 0.00438)               
+  hmeans      0 (0 to 0)                      0 (0 to 0)                      0 (0 to 0)                     
+

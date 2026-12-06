@@ -1,0 +1,61 @@
+Section 4.7, cost-based revival (results/2026-11-24_cost_revival/runs.jsonl; seeds 1-5; DEEP1M, k = 16,384)
+  medians: arm, revivals, starved clusters (range), train, test 5,000, aux 100,000
+    C_cost   8558      0 (0-0) = 0.00 % of k  0.358984  0.386692  0.382925
+    C_mass   7012      0 (0-2) = 0.00 % of k  0.360387  0.387523  0.384042
+    C_none      0   4727 (4609-4764) = 28.85 % of k  0.371557  0.396657  0.392810
+    R_mass   6930      1 (0-1) = 0.01 % of k  0.360728  0.387620  0.384168
+    R_none      0   4727 (4609-4764) = 28.85 % of k  0.371557  0.396657  0.392810
+  control: largest |C_none / R_none - 1| in training error: 1.11e-16
+  control: C_none against the stored NC without revival (2026-11-22_sh_paper), train: +0.002 (-0.011 to +0.053); largest |.|: 0.0525 %
+  per-seed differences, %: median (range)
+    cost-based against Lloyd 25
+      train -0.860 (-0.875 to -0.824)   test -0.752 (-1.080 to -0.613)   aux -0.671 (-0.755 to -0.663)
+    cost-based against HK without revival
+      train -0.149 (-0.163 to -0.121)   test -0.231 (-0.372 to -0.038)   aux -0.202 (-0.264 to -0.140)
+    cost-based against PISCES
+      train -0.152 (-0.175 to -0.140)   test +0.008 (-0.099 to +0.050)   aux -0.017 (-0.047 to -0.005)
+    cost-based against mass-based, same path, release
+      train -0.491 (-0.503 to -0.452)   test -0.182 (-0.673 to -0.123)   aux -0.324 (-0.388 to -0.297)
+    mass-based, new split against old split
+      train -0.091 (-0.123 to -0.073)   test +0.035 (-0.235 to +0.154)   aux -0.030 (-0.059 to -0.015)
+    NOT REGISTERED: cost-based against the decayed-count variant, no revival
+      train -0.499 (-0.515 to -0.476)   test -0.112 (-0.231 to +0.103)   aux +0.005 (-0.026 to +0.012)
+  cost-based below HK in every seed: train True, test True, aux True
+  starved clusters of the decayed-count variant at the end (seeds 1-5): [0, 0, 0, 0, 0]
+
+Table 6, ratios of medians to Faiss k-means (results/2026-11-22_baselines_cpu, seeds 1-5), %: train / test / aux
+    e-means, release (CPU)                         -0.3891  -0.4939  -0.3884
+    PISCES (CPU)                                   -0.7033  -0.7248  -0.6671
+    h-means (CPU)                                  -0.8642  -0.4283  -0.4410
+    cost-based revival (GPU, commit 6074b69e)      -0.8588  -0.7148  -0.6840
+    mass-based, new split (GPU, commit 6074b69e)   -0.4712  -0.5015  -0.3945
+    mass-based, release, library path (GPU)        -0.3772  -0.4765  -0.3616
+  revivals per run (medians): PISCES 14444, cost-based 8558
+
+Section 4.5, SPACEV-1M (results/2026-11-24_second_set_spacev/runs.jsonl; seeds 1-5; held-out = test_mse_aux)
+    lloyd25  starved at the end   0.38 % (0.31 to 0.46)   revivals     0
+    L_norev  starved at the end  36.46 % (35.86 to 36.63)   revivals     0
+    H_norev  starved at the end   0.00 % (0.00 to 0.00)   revivals     0
+    L_rev    starved at the end   0.02 % (0.01 to 0.07)   revivals  9966
+    H_rev    starved at the end   0.00 % (0.00 to 0.00)   revivals    26
+    e-means against Lloyd 25:            train -0.307 (-0.331 to -0.287)   held-out -0.426 (-0.490 to -0.399)
+    HK without revival against e-means:  train -0.396 (-0.407 to -0.369)   held-out -0.178 (-0.187 to -0.096)
+    HK without revival below e-means in every seed: train True, held-out True
+    L_norev  starved after update  1: 25.44  2: 28.05  3: 29.04  4: 29.72  6: 31.10  8: 32.56  12: 35.25  16: 36.41  24: 38.77  32: 37.52  48: 36.51
+    H_norev  starved after update  1: 25.44  2: 4.03  3: 0.39  4: 0.06  6: 0.04  8: 0.03  12: 0.01  16: 0.00  24: 0.00  32: 0.00  48: 0.00
+
+Section 4.5, SIFT1M (results/2026-11-24_second_set_sift1m/runs.jsonl; seeds 1-5; held-out = test_mse_aux)
+    lloyd25  starved at the end   0.28 % (0.21 to 0.35)   revivals     0
+    L_norev  starved at the end  13.65 % (13.60 to 14.09)   revivals     0
+    H_norev  starved at the end   0.00 % (0.00 to 0.00)   revivals     0
+    L_rev    starved at the end   0.00 % (0.00 to 0.00)   revivals  5334
+    H_rev    starved at the end   0.00 % (0.00 to 0.00)   revivals    24
+    e-means against Lloyd 25:            train -0.322 (-0.331 to -0.307)   held-out -0.261 (-0.279 to -0.182)
+    HK without revival against e-means:  train -0.324 (-0.341 to -0.296)   held-out -0.155 (-0.199 to -0.057)
+    HK without revival below e-means in every seed: train True, held-out True
+    L_norev  starved after update  1: 12.21  2: 14.64  3: 15.28  4: 15.43  6: 15.52  8: 15.56  12: 15.56  16: 15.48  24: 15.67  32: 14.48  48: 13.73
+    H_norev  starved after update  1: 12.21  2: 3.27  3: 0.46  4: 0.12  6: 0.02  8: 0.01  12: 0.01  16: 0.00  24: 0.00  32: 0.00  48: 0.00
+
+Excess of starved clusters of NC without revival over Lloyd 25, points of k, against D (plug-in / U-statistic):
+    SIFT1M 13.65 - 0.28 = 13.37 (D 23.4 / 30.9);  DEEP1M 28.66 - 0.45 = 28.21 (D 31.2 / 43.6);  SPACEV-1M 36.46 - 0.38 = 36.08 (D 51.0 / 63.8)
+    (DEEP1M: ten seeds on the laptop, results/2026-11-22_sh_paper/analysis.txt; on the A100, five seeds, 28.68 and 0.44)

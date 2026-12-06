@@ -1,0 +1,15 @@
+Derived from results/2026-11-22_sh_paper/runs.jsonl on 2026-11-22T18:00:36, for the comparison with the CPU baselines: medians over seeds 1-5 (the seeds of the baselines) and over all 10.
+lt10 = clusters with fewer than 10 rows; imbalance = k sum(n_j^2) / n^2.
+
+seeds 1-5
+  L_rev    n  5  imbalance 1.1859  lt10     30  train 0.360644  test 0.388002
+  L_norev  n  5  imbalance 1.8070  lt10   5144  train 0.371558  test 0.396794
+  H_rev    n  5  imbalance 1.1859  lt10      0  train 0.359521  test 0.387384
+  H_norev  n  5  imbalance 1.1850  lt10      0  train 0.359513  test 0.387183
+  lloyd25  n  5  imbalance 1.2323  lt10    226  train 0.362094  test 0.389474
+seeds 1-10
+  L_rev    n 10  imbalance 1.1858  lt10     27  train 0.360685  test 0.388037
+  L_norev  n 10  imbalance 1.8048  lt10   5147  train 0.371518  test 0.396653
+  H_rev    n 10  imbalance 1.1853  lt10      0  train 0.359518  test 0.387521
+  H_norev  n 10  imbalance 1.1850  lt10      0  train 0.359515  test 0.387438
+  lloyd25  n 10  imbalance 1.2297  lt10    226  train 0.362077  test 0.389472

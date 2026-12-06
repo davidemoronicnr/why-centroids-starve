@@ -1,0 +1,8 @@
+BF16, manual recipe: driven loop == train(): True | max |diff| 0.0
+BF16, law recipe:    driven loop == train(): True | max |diff| 0.0
+  train(): train 0.415062 test 0.442641 <5%mean  1114 <10  1232
+  driven:  train 0.415062 test 0.442641 <5%mean  1114 <10  1232
+FP32 epoch      train 0.415318 test 0.442405 <5%mean  1127 <10  1227    0.6s
+FP32 epoch_own  train 0.415321 test 0.442431 <5%mean  1126 <10  1227    0.9s
+FP32 iid        train 0.423006 test 0.447924 <5%mean  1237 <10  1342    0.6s
+FP32 full       train 0.406148 test 0.434361 <5%mean    11 <10    38    9.9s

@@ -1,0 +1,10 @@
+two blobs 12 apart (sd 2 and 0.5), k = 8, n = 6000; EMA: B = 256, 25 epochs, alpha0 from the law, cosine, shuffled epochs
+columns: number of runs with 0 / 1 / 2 centroids on the small blob after the final assignment step; median loss / best
+   share w  points   share of one of two centroids / mean share   TRAP start (2 on the small blob)                         OPTIMUM start (1 on the small blob)
+                                                                  with revival            without revival              with revival            without revival
+   0.01     62       0.04                                         15/ 34/  0  loss 1.162   0/ 49/  0  loss 1.000       45/ 55/  0  loss 1.174   0/100/  0  loss 1.000
+   0.02     124      0.08                                          0/ 95/  0  loss 1.001   0/  2/ 93  loss 1.132        0/100/  0  loss 1.001   0/100/  0  loss 1.001
+   0.03     198      0.12                                          0/ 95/  0  loss 1.000   0/  6/ 89  loss 1.139        0/100/  0  loss 1.000   0/100/  0  loss 1.000
+   0.05     297      0.20                                          0/ 97/  2  loss 1.000   0/  9/ 90  loss 1.131        0/100/  0  loss 1.000   0/100/  0  loss 1.000
+   0.08     472      0.32                                          0/ 14/ 85  loss 1.138   0/  4/ 95  loss 1.138        0/100/  0  loss 1.000   0/100/  0  loss 1.000
+   0.12     721      0.48                                          0/  1/ 98  loss 1.120   0/  0/ 99  loss 1.120        0/100/  0  loss 1.000   0/100/  0  loss 1.000
